@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "american_miniature",
   "species": "horse",
   "name": "American Miniature",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 2, "jump": 1, "health": 4, "pull": 1 },
   "pools": [
     {
@@ -117,6 +119,13 @@
     {
       "locus": "acan",
       "evidence": "published",
+      "alleles": [
+        { "allele": "D1", "frequency": 0.03 },
+        { "allele": "D2", "frequency": 0.09 },
+        { "allele": "D4", "frequency": 0.03 },
+        { "allele": "N", "frequency": 0.83 },
+        { "allele": "D3s", "frequency": 0.02 }
+      ],
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 69.4106 },
         { "alleles": ["D4", "N"], "percent": 5.0176 },
@@ -130,10 +139,15 @@
         { "alleles": ["D2", "D2"], "percent": 0.8161 },
         { "alleles": ["D1", "N"], "percent": 5.0176 },
         { "alleles": ["D1", "D4"], "percent": 0.1814 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "sample_size": 361,
+      "year": 2018,
+      "note": "361 horses submitted for private testing, Eberth et al. 2018; allele frequencies D1 0.03, D2 0.09, D3* 0.02 and D4 0.03, together about 0.16; genotype shares worked out from them assuming random mating, with the three nonviable pairs, 0.75% of conceptions, left out.",
+      "cites": ["omia-001271"]
     }
   ],
   "citations": [
-    { "source": "omia", "label": "OMIA 001271-9796: Dwarfism, ACAN-related (allele frequencies in Miniature Horses, Eberth et al. 2018; the acan pool is the Miniature Horse table of genes/acan.json)", "url": "https://omia.org/OMIA001271/9796/", "verified": false }
+    { "id": "omia-001271", "source": "omia", "label": "OMIA 001271-9796: Dwarfism, ACAN-related (allele frequencies in Miniature Horses, Eberth et al. 2018; the acan pool is the Miniature Horse table of genes/acan.json)", "url": "https://omia.org/OMIA001271/9796/", "verified": false }
   ]
 }

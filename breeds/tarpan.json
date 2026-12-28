@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "tarpan",
   "species": "horse",
   "name": "Tarpan",
   "country": "russia",
+  "country_code": "RU",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 4, "health": 10, "pull": 4 },
   "pools": [
     {

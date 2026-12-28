@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "hucul_pony",
   "species": "horse",
   "name": "Hucul Pony",
   "country": "romania",
+  "country_code": "RO",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 10, "pull": 5 },
   "pools": [
     {

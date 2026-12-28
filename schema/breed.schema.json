@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/breed.schema.json",
   "title": "Open Equine Genetics breed file, formats 1 and 2",
-  "description": "The shape of one breeds/<id>.json file, as described in knowledge/format.txt, BREEDS. Format 2 is approved and not yet applied to the breed files. It checks shape only; tools/validate.mjs checks that every pool names a real locus and real pairs, and that pools and strain shares sum to 100.",
+  "description": "The shape of one breeds/<id>.json file, as described in knowledge/format.txt, BREEDS. Every breed file is format 2; format 1 is the format of the tagged version v0.1.0 and is still accepted. It checks shape only; tools/validate.mjs checks that every pool names a real locus and real pairs, and that pools and strain shares sum to 100.",
   "type": "object",
   "required": ["format"],
   "properties": { "format": { "enum": [1, 2] } },

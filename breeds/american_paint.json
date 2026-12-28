@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "american_paint",
   "species": "horse",
   "name": "American Paint",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 6, "pull": 5 },
   "pools": [
     {

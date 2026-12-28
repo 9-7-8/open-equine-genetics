@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "spotted_saddle_horse",
   "species": "horse",
   "name": "Spotted Saddle Horse",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 4, "health": 8, "pull": 4 },
   "pools": [
     {

@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "karabair",
   "species": "horse",
   "name": "Karabair",
   "country": "uzbekistan",
+  "country_code": "UZ",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 9, "pull": 5 },
   "pools": [
     {

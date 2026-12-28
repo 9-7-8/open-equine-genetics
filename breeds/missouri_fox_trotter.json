@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "missouri_fox_trotter",
   "species": "horse",
   "name": "Missouri Fox Trotter",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 8, "pull": 4 },
   "pools": [
     {

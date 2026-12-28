@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "croatian_coldblood",
   "species": "horse",
   "name": "Croatian Coldblood",
   "country": "croatia",
+  "country_code": "HR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 9, "pull": 8 },
   "pools": [
     {

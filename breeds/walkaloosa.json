@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "walkaloosa",
   "species": "horse",
   "name": "Walkaloosa",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 4, "health": 8, "pull": 4 },
   "pools": [
     {

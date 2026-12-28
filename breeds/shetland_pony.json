@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "shetland_pony",
   "species": "horse",
   "name": "Shetland Pony",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 9, "pull": 5 },
   "pools": [
     {

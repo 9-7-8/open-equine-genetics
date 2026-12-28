@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "gotland_pony",
   "species": "horse",
   "name": "Gotland Pony",
   "country": "sweden",
+  "country_code": "SE",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 6, "health": 10, "pull": 3 },
   "pools": [
     {

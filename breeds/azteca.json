@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "azteca",
   "species": "horse",
   "name": "Azteca",
   "country": "mexico",
+  "country_code": "MX",
+  "reviewed": false,
   "description": "Mexico's own horse, made in 1972 from Iberian stock and Quarter Horses. Compact, powerfully built, and usually a solid dark colour or grey.",
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 8, "health": 8, "pull": 5 },
   "pools": [

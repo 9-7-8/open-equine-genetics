@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "henson_horse",
   "species": "horse",
   "name": "Henson Horse",
   "country": "france",
+  "country_code": "FR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 5, "health": 9, "pull": 4 },
   "pools": [
     {

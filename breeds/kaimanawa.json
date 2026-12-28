@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "kaimanawa",
   "species": "horse",
   "name": "Kaimanawa",
   "country": "new_zealand",
+  "country_code": "NZ",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 5, "health": 10, "pull": 4 },
   "pools": [
     {

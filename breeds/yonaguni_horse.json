@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "yonaguni_horse",
   "species": "horse",
   "name": "Yonaguni Horse",
   "country": "japan",
+  "country_code": "JP",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 3, "health": 9, "pull": 3 },
   "pools": [
     {

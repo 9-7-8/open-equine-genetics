@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "connemara_pony",
   "species": "horse",
   "name": "Connemara Pony",
   "country": "ireland",
+  "country_code": "IE",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 8, "health": 8, "pull": 5 },
   "pools": [
     {

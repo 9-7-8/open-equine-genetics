@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "fjord",
   "species": "horse",
   "name": "Norwegian Fjord",
   "country": "norway",
+  "country_code": "NO",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 3, "health": 9, "pull": 7 },
   "pools": [
     {

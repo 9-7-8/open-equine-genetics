@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "mongolian",
   "species": "horse",
   "name": "Mongolian Horse",
   "country": "mongolia",
+  "country_code": "MN",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 4, "health": 10, "pull": 4 },
   "pools": [
     {

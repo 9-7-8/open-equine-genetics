@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "andalusian",
   "species": "horse",
   "name": "Andalusian",
   "country": "spain",
+  "country_code": "ES",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 8, "health": 5, "pull": 5 },
   "pools": [
     {

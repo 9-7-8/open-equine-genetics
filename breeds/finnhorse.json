@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "finnhorse",
   "species": "horse",
   "name": "Finnhorse",
   "country": "finland",
+  "country_code": "FI",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 10, "pull": 8 },
   "pools": [
     {

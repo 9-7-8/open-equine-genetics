@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "haflinger",
   "species": "horse",
   "name": "Haflinger",
   "country": "austria",
+  "country_code": "AT",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 5, "health": 8, "pull": 6 },
   "pools": [
     {

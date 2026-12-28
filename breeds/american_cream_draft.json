@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "american_cream_draft",
   "species": "horse",
   "name": "American Cream Draft",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 2, "health": 5, "pull": 9 },
   "pools": [
     {

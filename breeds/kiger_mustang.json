@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "kiger_mustang",
   "species": "horse",
   "name": "Kiger Mustang",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 10, "pull": 4 },
   "pools": [
     {

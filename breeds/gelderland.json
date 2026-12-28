@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "gelderland",
   "species": "horse",
   "name": "Gelderlander",
   "country": "netherlands",
+  "country_code": "NL",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 6, "health": 8, "pull": 6 },
   "pools": [
     {

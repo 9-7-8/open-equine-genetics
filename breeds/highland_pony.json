@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "highland_pony",
   "species": "horse",
   "name": "Highland Pony",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 10, "pull": 6 },
   "pools": [
     {

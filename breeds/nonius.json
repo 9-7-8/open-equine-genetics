@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "nonius",
   "species": "horse",
   "name": "Nonius",
   "country": "hungary",
+  "country_code": "HU",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 4, "health": 8, "pull": 7 },
   "pools": [
     {

@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "akhal_teke",
   "species": "horse",
   "name": "Akhal-Teke",
   "country": "turkmenistan",
+  "country_code": "TM",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 9, "jump": 5, "health": 8, "pull": 4 },
   "pools": [
     {

@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "hequ",
   "species": "horse",
   "name": "Hequ",
   "country": "china",
+  "country_code": "CN",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 4, "health": 10, "pull": 5 },
   "pools": [
     {

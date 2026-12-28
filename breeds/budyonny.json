@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "budyonny",
   "species": "horse",
   "name": "Budyonny",
   "country": "russia",
+  "country_code": "RU",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 8, "jump": 7, "health": 8, "pull": 5 },
   "pools": [
     {

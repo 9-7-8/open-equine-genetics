@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "suffolk_punch",
   "species": "horse",
   "name": "Suffolk Punch",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 2, "health": 5, "pull": 10 },
   "pools": [
     {

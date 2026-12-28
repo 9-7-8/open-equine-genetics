@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "montenegrin_hilly_horse",
   "species": "horse",
   "name": "Montenegrin Domestic Hilly Horse",
   "country": "montenegro",
+  "country_code": "ME",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 9, "pull": 4 },
   "pools": [
     {

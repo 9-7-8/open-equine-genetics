@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "anglo_arabian",
   "species": "horse",
   "name": "Anglo-Arabian",
   "country": "france",
+  "country_code": "FR",
+  "reviewed": false,
   "description": "Arabian endurance crossed onto Thoroughbred scope, fixed as a breed of its own in France. Tall, rangy and grey more often than not.",
   "scores": { "evidence": "abstracted", "speed": 8, "jump": 8, "health": 8, "pull": 4 },
   "pools": [

@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "morgan",
   "species": "horse",
   "name": "Morgan",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 6, "health": 8, "pull": 6 },
   "pools": [
     {

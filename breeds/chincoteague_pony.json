@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "chincoteague_pony",
   "species": "horse",
   "name": "Chincoteague Pony",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "description": "A small, weatherproof salt-marsh pony off a barrier island, and the most reliably pinto thing running wild. Blue eyes are common.",
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 9, "pull": 3 },
   "pools": [

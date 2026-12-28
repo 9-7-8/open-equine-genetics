@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "gypsy_vanner",
   "species": "horse",
   "name": "Gypsy Vanner",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 3, "health": 7, "pull": 7 },
   "pools": [
     {

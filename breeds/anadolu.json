@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "anadolu",
   "species": "horse",
   "name": "Anadolu",
   "country": "turkey",
+  "country_code": "TR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 9, "pull": 4 },
   "pools": [
     {

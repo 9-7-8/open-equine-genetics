@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "irish_draught",
   "species": "horse",
   "name": "Irish Draught",
   "country": "ireland",
+  "country_code": "IE",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 7, "health": 8, "pull": 8 },
   "pools": [
     {

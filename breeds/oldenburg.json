@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "oldenburg",
   "species": "horse",
   "name": "Oldenburg",
   "country": "germany",
+  "country_code": "DE",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 9, "health": 7, "pull": 5 },
   "pools": [
     {

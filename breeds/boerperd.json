@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "boerperd",
   "species": "horse",
   "name": "Boerperd",
   "country": "south_africa",
+  "country_code": "ZA",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 5, "health": 9, "pull": 4 },
   "pools": [
     {

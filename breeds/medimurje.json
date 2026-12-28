@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "medimurje",
   "species": "horse",
   "name": "Medimurje Horse",
   "country": "croatia",
+  "country_code": "HR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 8, "pull": 8 },
   "pools": [
     {

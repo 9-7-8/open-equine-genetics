@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "falabella",
   "species": "horse",
   "name": "Falabella",
   "country": "argentina",
+  "country_code": "AR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 2, "jump": 1, "health": 3, "pull": 1 },
   "pools": [
     {

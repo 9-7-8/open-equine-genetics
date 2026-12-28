@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "kentucky_mountain_saddle_horse",
   "species": "horse",
   "name": "Kentucky Mountain Saddle Horse",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 5, "health": 8, "pull": 4 },
   "pools": [
     {

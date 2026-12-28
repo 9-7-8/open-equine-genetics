@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "icelandic_horse",
   "species": "horse",
   "name": "Icelandic Horse",
   "country": "iceland",
+  "country_code": "IS",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 10, "pull": 5 },
   "pools": [
     {

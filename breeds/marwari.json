@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "marwari",
   "species": "horse",
   "name": "Marwari",
   "country": "india",
+  "country_code": "IN",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 9, "pull": 4 },
   "pools": [
     {

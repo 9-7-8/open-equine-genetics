@@ -1,18 +1,29 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "friesian",
   "species": "horse",
   "name": "Friesian",
   "country": "netherlands",
+  "country_code": "NL",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 4, "pull": 7 },
   "pools": [
     {
       "locus": "b3galnt2",
       "evidence": "published",
+      "alleles": [
+        { "allele": "hcp", "frequency": 0.085 },
+        { "allele": "N", "frequency": 0.915 }
+      ],
       "genotypes": [
         { "alleles": ["hcp", "N"], "percent": 16.99 },
         { "alleles": ["N", "N"], "percent": 83.01 }
-      ]
+      ],
+      "derived": "alleles_from_genotypes",
+      "sample_size": 865,
+      "year": 2015,
+      "note": "147 carriers and 718 clear among 865 horses, Ducro et al. 2015; allele frequency 0.085.",
+      "cites": ["ducro-2015"]
     },
     {
       "locus": "extension",
@@ -49,6 +60,6 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "PMC4600337: Ducro et al. 2015 (the b3galnt2 pool is its Friesian table)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4600337/", "verified": false }
+    { "id": "ducro-2015", "source": "pubmed", "label": "PMC4600337: Ducro et al. 2015 (the b3galnt2 pool is its Friesian table)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4600337/", "verified": false }
   ]
 }

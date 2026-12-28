@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "domestic_mountain_pony",
   "species": "horse",
   "name": "Domestic Mountain Pony",
   "country": "bosnia_and_herzegovina",
+  "country_code": "BA",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 4, "health": 10, "pull": 3 },
   "pools": [
     {

@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "arabian",
   "species": "horse",
   "name": "Arabian",
   "country": "saudi_arabia",
+  "country_code": "SA",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 6, "health": 9, "pull": 4 },
   "pools": [
     {

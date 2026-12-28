@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "clydesdale",
   "species": "horse",
   "name": "Clydesdale",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 5, "pull": 10 },
   "pools": [
     {

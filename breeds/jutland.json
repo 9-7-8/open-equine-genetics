@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "jutland",
   "species": "horse",
   "name": "Jutland",
   "country": "denmark",
+  "country_code": "DK",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 9, "pull": 9 },
   "pools": [
     {

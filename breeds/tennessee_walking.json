@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "tennessee_walking",
   "species": "horse",
   "name": "Tennessee Walking Horse",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 7, "pull": 4 },
   "pools": [
     {

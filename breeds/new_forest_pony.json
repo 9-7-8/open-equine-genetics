@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "new_forest_pony",
   "species": "horse",
   "name": "New Forest Pony",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 6, "health": 8, "pull": 5 },
   "pools": [
     {

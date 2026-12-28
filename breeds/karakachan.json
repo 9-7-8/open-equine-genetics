@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "karakachan",
   "species": "horse",
   "name": "Karakachan Horse",
   "country": "bulgaria",
+  "country_code": "BG",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 10, "pull": 4 },
   "pools": [
     {

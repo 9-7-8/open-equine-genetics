@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "debao_pony",
   "species": "horse",
   "name": "Debao Pony",
   "country": "china",
+  "country_code": "CN",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 3, "health": 9, "pull": 3 },
   "pools": [
     {

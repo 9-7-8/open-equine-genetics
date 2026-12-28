@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "fell_pony",
   "species": "horse",
   "name": "Fell Pony",
   "country": "united_kingdom",
+  "country_code": "GB",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 5, "health": 9, "pull": 6 },
   "pools": [
     {

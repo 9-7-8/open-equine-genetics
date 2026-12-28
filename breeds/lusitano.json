@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "lusitano",
   "species": "horse",
   "name": "Lusitano",
   "country": "portugal",
+  "country_code": "PT",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 8, "health": 6, "pull": 5 },
   "pools": [
     {

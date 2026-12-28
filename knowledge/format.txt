@@ -5,11 +5,12 @@ parser can read it. No field depends on a game, an engine or a programming langu
 each is there because any reader of the data (a colour calculator, a teaching tool, a
 breeding simulator) needs it.
 
-Format 3 was approved by the owner on 2026-12-27 (knowledge/decisions.txt). The files
-are being moved to it locus by locus. UNTIL THE MOVE IS FINISHED, format 2 and format 3
-files stand side by side in genes/, and every check and every reader takes both. What a
-format 2 file lacks is listed under FORMAT 2 near the end. A reader that meets a format
-number it does not know must refuse the file, not guess.
+Format 3 was approved by the owner on 2026-12-27 (knowledge/decisions.txt), and every
+file in genes/ is in it since 2026-12-28. Format 2 is the format of the tagged version
+v0.1.0; the checks and the readers still take a format 2 file, so that the tag can be
+read with today's tools. What a format 2 file lacks is listed under FORMAT 2 near the
+end. A reader that meets a format number it does not know must refuse the file, not
+guess.
 
 FIELDS
 ------
@@ -292,7 +293,8 @@ effects      optional list, on the locus: measured sizes.
   unit         "cm", "percent_white", ...
   evidence     "published" only. An effect with no source is not written.
   cites        citation ids. Required.
-  No file sets one yet: each needs its figure from its source.
+  One file sets one: hmga2, about 9.5 cm less at the withers for each copy of p, as
+  measured in Shetland Ponies. An effect is the figure of its study, not of every breed.
 
 seed_values  optional list, on the locus. A seed value is a number that belongs to ONE
              COPY of an allele in ONE HORSE, is handed on with that copy, and says how
@@ -327,7 +329,10 @@ seed_values  optional list, on the locus. A seed value is a number that belongs 
   observed     optional: a published range that the model is fitted to:
                { "range": [low, high], "cites": [...] }.
   The "start" and "inherit" numbers are ours and are abstracted whatever "observed"
-  says. Pattern loci carry a seed value "layout" of kind "pattern".
+  says. Pattern loci carry a seed value "layout" of kind "pattern". The five abstracted
+  body loci (height, speed, jump, hardiness, draft power) carry "increase" on the raising
+  allele and "decrease" on the lowering one: the horse's net figure is the sum of the one
+  less the sum of the other.
 
 FREQUENCIES
 -----------
@@ -402,6 +407,8 @@ WHAT THE VALIDATOR ADDS FOR FORMAT 3
 15. An "effect" has "evidence": "published" and "cites".
 16. names/: every term, locus and phenotype referred to exists.
 17. Breeds in format 2: "reviewed" present; "country_code" is a code; pools as rule 13.
+    An estimated pool outside every published table the gene file has for the breed is
+    a warning, printed and not failed (BREEDS).
 18. Against the last tag (tools/check-ids.mjs): no allele, locus, phenotype, condition,
     seed-value or citation id removed, renamed or (alleles) reordered.
 
@@ -453,7 +460,7 @@ all abstracted as the eight were:
                       all: none, complete (one whole iris) or sectoral (a segment).
                       Which eye, the segment's size and its place are seed values.
 
-FORMAT 2 (the files not yet moved)
+FORMAT 2 (the files of v0.1.0)   
 ----------------------------------
 A format 2 file has "format": 2 and none of: aliases, identifiers, position, dosage,
 replaces, retired, linkage, effects, seed_values; composed_of, deprecated, cites;
@@ -505,49 +512,55 @@ or newer, no packages):
 All three, and the comparison of the five readers (apis/check.py), run on every push
 and pull request (.github/workflows/checks.yml).
 
-BREEDS (format 1 in the files; format 2 approved, not yet applied to the breed files)
--------------------------------------------------------------------------------------
-One file per natural breed: breeds/<id>.json.
+BREEDS (breed format 2)
+-----------------------
+One file per natural breed: breeds/<id>.json. Breed format 2 was approved by the owner on
+2026-12-27 and every breed file is in it since 2026-12-28. The owner has not yet looked
+at the breed files themselves: every one says "reviewed": false.
 
-format        integer. 1.
+format        integer. 2.
 id            the breed id, lower case with underscores. The file
               name without .json.
 species       "horse".
 name          a readable name.
-country       the country of origin, as an id ("saudi_arabia").
+country       the country of origin, as a readable id ("saudi_arabia").
+country_code  optional: the same country as ISO 3166-1 alpha-2 ("SA"), or a list of codes
+              for a shared origin. Left out where "country" is not one country with a code.
+reviewed      true or false. Whether the owner has checked this breed file. A consumer
+              can leave unreviewed breeds out.
 description   optional. A sentence or two; only five breeds have one.
 scores        estimated 1-10 scores, which are not measurements. "evidence" is always
               "abstracted". "speed", "jump", "health" and "pull" are each a number, or
               [low, high] for a range.
+measurements  optional: "height_cm" and "weight_kg", each with "range" [low, high],
+              "evidence": "published" and "cites". Real measurements, separate from the
+              1-10 scores. Only with a source; no breed has one yet.
 pools         the breed's gene pools, one per locus it has one at. A locus with no pool
-              here is at its usual frequency (the gene file's tables).
+              here is drawn from the gene file's "general population" table.
   locus         a locus id from genes/. Never a retired locus.
   evidence      "estimated" (a number of ours) or "published" (from a cited survey).
-  genotypes     alleles + percent, as in a gene file's frequency table. Each pair must be a
-                genotype of the locus. Percents sum to 100.
+  alleles, genotypes, derived, sample_size, year, method, note, cites
+                as in a gene file's frequency table (FREQUENCIES): one table shape in
+                the whole database. Each pair must be a genotype of the locus. A pool
+                marked "published" needs "cites", and is the gene file's own table for
+                the breed.
 strains       optional. Named lines within a breed whose pools differ at some loci.
   name          a readable name.
   share         the percent of the breed in this strain. Shares sum to 100.
   pools         as above. At each locus a strain lists, its pool replaces the breed's for
                 horses of that strain; at every other locus the breed's pool applies.
-citations     list, as in a gene file.
+citations     list, as in a gene file, each with its "id".
 
-BREED FORMAT 2 (owner, 2026-12-27). Changes from format 1; everything not named stays.
-format        2.
-reviewed      new, required, true or false. Whether the owner has checked this breed
-              file. A consumer can leave unreviewed breeds out.
-country_code  new, optional: ISO 3166-1 alpha-2 ("SA"), or a list for a shared origin.
-              "country" stays for the readable id.
-pools[]       take the shape of a gene file's frequency table: "alleles" and/or
-              "genotypes", "derived", "sample_size", "year", "method", "note", "cites",
-              "evidence". One table shape in the whole database. A pool marked
-              "published" needs "cites".
-measurements  new, optional: "height_cm" and "weight_kg", each [low, high], with
-              "evidence" and "cites". Real measurements, separate from the 1-10 scores.
-              Only with a source.
-citations[].id   required, as in a gene file.
-The schema and the validator already take a format 2 breed file; no breed file has been
-moved yet.
+POOLS AND THE GENE FILES' TABLES. A gene file's frequency table may name a breed
+("breed"). Where a breed's pool at that locus is "published", the validator refuses a
+pool that disagrees with that table. Where the pool is "estimated" and lies outside
+every published table the gene file has for the breed, the validator prints a WARNING
+and passes: which of the two is right is the owner's to say, and no pool was changed to
+fit (a session's decision, 2026-12-28). knowledge/known-issues.txt has the list.
+
+BREED FORMAT 1 (the files of v0.1.0). No "reviewed", "country_code" or "measurements";
+a pool is "locus", "evidence" and "genotypes" only; citations have no "id". The schema,
+the validator and the readers still take it, so that the tagged version can be read.
 
 Not in a breed file yet: a real height, weight or body type, and the free-text notes on
 each breed, which have not been sorted into facts.

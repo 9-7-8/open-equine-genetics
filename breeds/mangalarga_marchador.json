@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "mangalarga_marchador",
   "species": "horse",
   "name": "Mangalarga Marchador",
   "country": "brazil",
+  "country_code": "BR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 8, "pull": 4 },
   "pools": [
     {

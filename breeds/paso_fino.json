@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "paso_fino",
   "species": "horse",
   "name": "Paso Fino",
   "country": "colombia",
+  "country_code": "CO",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 5, "jump": 4, "health": 6, "pull": 3 },
   "pools": [
     {

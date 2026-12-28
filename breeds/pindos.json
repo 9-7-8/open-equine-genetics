@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "pindos",
   "species": "horse",
   "name": "Pindos",
   "country": "greece",
+  "country_code": "GR",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 4, "health": 9, "pull": 4 },
   "pools": [
     {

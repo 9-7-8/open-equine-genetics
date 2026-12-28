@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "bashkir_curly",
   "species": "horse",
   "name": "American Bashkir Curly",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "description": "A rare, hardy North American saddle horse whose whole identity is the curl of its coat rather than its colour - so it comes in every colour there is.",
   "scores": { "evidence": "abstracted", "speed": 6, "jump": 6, "health": 9, "pull": 4 },
   "pools": [

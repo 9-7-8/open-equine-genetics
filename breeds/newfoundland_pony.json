@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "newfoundland_pony",
   "species": "horse",
   "name": "Newfoundland Pony",
   "country": "canada",
+  "country_code": "CA",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 4, "health": 9, "pull": 5 },
   "pools": [
     {

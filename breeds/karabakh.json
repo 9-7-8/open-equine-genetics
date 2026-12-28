@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "karabakh",
   "species": "horse",
   "name": "Karabakh",
   "country": "azerbaijan",
+  "country_code": "AZ",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 5, "health": 8, "pull": 4 },
   "pools": [
     {

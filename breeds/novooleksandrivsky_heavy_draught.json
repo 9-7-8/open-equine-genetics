@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "novooleksandrivsky_heavy_draught",
   "species": "horse",
   "name": "Novooleksandrivsky Heavy Draught",
   "country": "ukraine",
+  "country_code": "UA",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 4, "jump": 3, "health": 9, "pull": 9 },
   "pools": [
     {

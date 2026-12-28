@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "colorado_ranger",
   "species": "horse",
   "name": "Colorado Ranger",
   "country": "united_states",
+  "country_code": "US",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 7, "jump": 7, "health": 8, "pull": 5 },
   "pools": [
     {

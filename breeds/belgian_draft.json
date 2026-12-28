@@ -1,9 +1,11 @@
 {
-  "format": 1,
+  "format": 2,
   "id": "belgian_draft",
   "species": "horse",
   "name": "Belgian Draft",
   "country": "belgium",
+  "country_code": "BE",
+  "reviewed": false,
   "scores": { "evidence": "abstracted", "speed": 3, "jump": 2, "health": 6, "pull": 10 },
   "pools": [
     {
