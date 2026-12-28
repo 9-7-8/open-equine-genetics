@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "gbe1",
   "species": "horse",
   "name": "GBE1 (GBED)",
   "symbol": "GBE1",
+  "aliases": ["GBED", "glycogen branching enzyme deficiency"],
   "chromosome": "26",
   "evidence": "published",
   "summary": "GBE1, on chromosome 26 (26q12-q13): glycogen branching enzyme deficiency (GBED), a fatal recessive metabolic disease of the Quarter Horse and related breeds. The enzyme makes the branch points in glycogen, the body's store of glucose. One base change in exon 1 (c.102C>A, p.Tyr34Ter) puts a stop early in the protein, so no working enzyme is made. A foal with two copies is aborted late, stillborn, or dies soon after birth. A carrier has about half the normal enzyme activity and is otherwise normal, with no established effect on coat, build or performance, so the allele persists only through carriers. It traces to a single founder and is found mainly in American Quarter Horses, American Paint Horses and horses with Quarter Horse ancestry. UC Davis reports the genotypes as N/N, N/G and G/G; this is the only recognised disease allele of GBE1 in horses.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "gbed", "name": "GBED (G; c.102C>A, p.Tyr34Ter)", "wild_type": false, "quality": "unverified" },
+    { "id": "gbed", "name": "GBED (G; c.102C>A, p.Tyr34Ter)", "wild_type": false, "quality": "unverified", "aliases": ["G"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,27 +30,61 @@
   ],
   "frequencies": [
     {
-      "population": "American Quarter Horse (about 8.3% carriers, UC Davis's estimate, which it now gives as 8-11% by discipline; Wagner et al. 2006 found an allele frequency of 0.041 among registered horses, about 8% carriers)",
+      "population": "American Quarter Horse",
+      "breed": "quarter_horse",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["gbed", "N"], "percent": 8.3 },
         { "alleles": ["N", "N"], "percent": 91.7 }
-      ]
+      ],
+      "note": "About 8.3% carriers, UC Davis's estimate, which it now gives as 8-11% by discipline.",
+      "cites": ["ucdavis-gbed"]
     },
     {
-      "population": "American Paint Horse (about 7.1% carriers, UC Davis's estimate; Wagner et al. 2006 found an allele frequency of 0.036, about 7% carriers)",
+      "population": "American Quarter Horse, Wagner et al. 2006",
+      "breed": "quarter_horse",
+      "evidence": "published",
+      "alleles": [
+        { "allele": "gbed", "frequency": 0.041 },
+        { "allele": "N", "frequency": 0.959 }
+      ],
+      "year": 2006,
+      "note": "Allele frequency 0.041 among registered horses, about 8% carriers, Wagner et al. 2006.",
+      "cites": ["wagner-2006"]
+    },
+    {
+      "population": "American Paint Horse",
+      "breed": "american_paint",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["gbed", "N"], "percent": 7.1 },
         { "alleles": ["N", "N"], "percent": 92.9 }
-      ]
+      ],
+      "note": "About 7.1% carriers, UC Davis's estimate.",
+      "cites": ["ucdavis-gbed"]
     },
     {
-      "population": "Thoroughbred (allele not found, Wagner et al. 2006)",
+      "population": "American Paint Horse, Wagner et al. 2006",
+      "breed": "american_paint",
+      "evidence": "published",
+      "alleles": [
+        { "allele": "gbed", "frequency": 0.036 },
+        { "allele": "N", "frequency": 0.964 }
+      ],
+      "year": 2006,
+      "note": "Allele frequency 0.036, about 7% carriers, Wagner et al. 2006.",
+      "cites": ["wagner-2006"]
+    },
+    {
+      "population": "Thoroughbred",
+      "breed": "thoroughbred",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "year": 2006,
+      "note": "Allele not found, Wagner et al. 2006.",
+      "cites": ["wagner-2006"]
     },
     {
       "population": "general population",
@@ -60,11 +96,11 @@
     }
   ],
   "citations": [
-    { "source": "omia", "label": "OMIA 000420", "url": "https://omia.org/OMIA000420/9796/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Glycogen Branching Enzyme Deficiency (GBED)", "url": "https://vgl.ucdavis.edu/test/gbed", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: Glycogen Branching Enzyme Deficiency (GBED)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/glycogen-branching-enzyme-deficiency-gbed", "verified": false },
-    { "source": "pubmed", "label": "PMC7198616: correction of the GBED mutation in equine cells; enzyme activity in carriers", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198616/", "verified": false },
-    { "source": "pubmed", "label": "PMID 17063718: Wagner et al. 2006, allele frequency of the GBED gene in Quarter Horses and Paint Horses (J Vet Intern Med 20:1207-1211)", "url": "https://pubmed.ncbi.nlm.nih.gov/17063718/", "verified": false },
-    { "source": "other", "label": "Merck Veterinary Manual: hereditary and congenital myopathies in horses", "url": "https://www.merckvetmanual.com/musculoskeletal-system/myopathies-in-horses/hereditary-and-congenital-myopathies-in-horses", "verified": false }
+    { "id": "omia-000420", "source": "omia", "label": "OMIA 000420", "url": "https://omia.org/OMIA000420/9796/", "verified": false },
+    { "id": "ucdavis-gbed", "source": "ucdavis-vgl", "label": "UC Davis VGL: Glycogen Branching Enzyme Deficiency (GBED)", "url": "https://vgl.ucdavis.edu/test/gbed", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: Glycogen Branching Enzyme Deficiency (GBED)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/glycogen-branching-enzyme-deficiency-gbed", "verified": false },
+    { "id": "pmc7198616", "source": "pubmed", "label": "PMC7198616: correction of the GBED mutation in equine cells; enzyme activity in carriers", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7198616/", "verified": false },
+    { "id": "wagner-2006", "source": "pubmed", "label": "PMID 17063718: Wagner et al. 2006, allele frequency of the GBED gene in Quarter Horses and Paint Horses (J Vet Intern Med 20:1207-1211)", "url": "https://pubmed.ncbi.nlm.nih.gov/17063718/", "verified": false },
+    { "id": "merckvetmanual-merck-veterinary-manual", "source": "other", "label": "Merck Veterinary Manual: hereditary and congenital myopathies in horses", "url": "https://www.merckvetmanual.com/musculoskeletal-system/myopathies-in-horses/hereditary-and-congenital-myopathies-in-horses", "verified": false }
   ]
 }

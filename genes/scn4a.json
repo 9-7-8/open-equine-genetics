@@ -1,16 +1,19 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "scn4a",
   "species": "horse",
   "name": "SCN4A (HYPP)",
   "symbol": "SCN4A",
+  "aliases": ["HYPP", "hyperkalemic periodic paralysis"],
   "chromosome": "11",
+  "position": { "assembly": "EquCab3.0", "chromosome": "11", "start": 15474228, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "SCN4A, hyperkalemic periodic paralysis (HYPP) - a dominant disorder of the muscle sodium channel, so one copy affects the horse and there is no silent carrier. The variant is c.4248C>G (p.Phe1416Leu; g.15474228C>G on chromosome 11, EquCab3.0). It causes episodes of muscle weakness or paralysis. The variant traces to the Quarter Horse stallion Impressive and is found in Quarter Horses and related breeds among his descendants. A horse with two copies is viable and typically more severely affected.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": false,
   "alleles": [
-    { "id": "H", "name": "HYPP", "wild_type": false, "quality": "unverified" },
+    { "id": "H", "name": "HYPP", "wild_type": false, "quality": "unverified", "cites": ["omia-variant-162"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -29,22 +32,42 @@
   ],
   "frequencies": [
     {
-      "population": "American Quarter Horse, control horses (200 horses, allele frequency of H 0.008, Tryon et al. 2009; genotype shares worked out from it assuming random mating)",
+      "population": "American Quarter Horse, control horses",
+      "breed": "quarter_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "H", "frequency": 0.008 },
+        { "allele": "N", "frequency": 0.992 }
+      ],
       "genotypes": [
         { "alleles": ["H", "H"], "percent": 0.0064 },
         { "alleles": ["H", "N"], "percent": 1.5872 },
         { "alleles": ["N", "N"], "percent": 98.4064 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "sample_size": 200,
+      "year": 2009,
+      "note": "200 horses, allele frequency of H 0.008, Tryon et al. 2009; genotype shares worked out from it assuming random mating.",
+      "cites": ["tryon-2009"]
     },
     {
-      "population": "American Paint Horse, control horses (180 horses, allele frequency of H 0.025, Tryon et al. 2009; genotype shares worked out from it assuming random mating)",
+      "population": "American Paint Horse, control horses",
+      "breed": "american_paint",
       "evidence": "published",
+      "alleles": [
+        { "allele": "H", "frequency": 0.025 },
+        { "allele": "N", "frequency": 0.975 }
+      ],
       "genotypes": [
         { "alleles": ["H", "H"], "percent": 0.0625 },
         { "alleles": ["H", "N"], "percent": 4.875 },
         { "alleles": ["N", "N"], "percent": 95.0625 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "sample_size": 180,
+      "year": 2009,
+      "note": "180 horses, allele frequency of H 0.025, Tryon et al. 2009; genotype shares worked out from it assuming random mating.",
+      "cites": ["tryon-2009"]
     },
     {
       "population": "general population",
@@ -56,11 +79,11 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL", "url": "https://vgl.ucdavis.edu/test/hypp", "verified": false },
-    { "source": "other", "label": "Vetlexicon", "url": "https://www.vetlexicon.com/equis/internal-medicine/articles/muscle-hyperkalemic-periodic-paralysis/", "verified": false },
-    { "source": "other", "label": "AQHA", "url": "https://www.aqha.com/hypp", "verified": false },
-    { "source": "omia", "label": "OMIA 000785", "url": "https://omia.org/OMIA000785/9796/", "verified": false },
-    { "source": "omia", "label": "OMIA variant 162: SCN4A, HYPP", "url": "https://omia.org/variant/omia.variant:162/", "verified": false },
-    { "source": "paper", "label": "JAVMA 234(1):120 (2009): Tryon et al., allele frequencies of inherited disease genes in subgroups of Quarter Horses and Paints", "url": "https://avmajournals.avma.org/view/journals/javma/234/1/javma.234.1.120.xml", "verified": false }
+    { "id": "ucdavis-hypp", "source": "ucdavis-vgl", "label": "UC Davis VGL", "url": "https://vgl.ucdavis.edu/test/hypp", "verified": false },
+    { "id": "vetlexicon", "source": "other", "label": "Vetlexicon", "url": "https://www.vetlexicon.com/equis/internal-medicine/articles/muscle-hyperkalemic-periodic-paralysis/", "verified": false },
+    { "id": "aqha", "source": "other", "label": "AQHA", "url": "https://www.aqha.com/hypp", "verified": false },
+    { "id": "omia-000785", "source": "omia", "label": "OMIA 000785", "url": "https://omia.org/OMIA000785/9796/", "verified": false },
+    { "id": "omia-variant-162", "source": "omia", "label": "OMIA variant 162: SCN4A, HYPP", "url": "https://omia.org/variant/omia.variant:162/", "verified": false },
+    { "id": "tryon-2009", "source": "paper", "label": "JAVMA 234(1):120 (2009): Tryon et al., allele frequencies of inherited disease genes in subgroups of Quarter Horses and Paints", "url": "https://avmajournals.avma.org/view/journals/javma/234/1/javma.234.1.120.xml", "verified": false }
   ]
 }
