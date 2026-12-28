@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "slc5a3",
   "species": "horse",
   "name": "SLC5A3",
   "symbol": "SLC5A3",
+  "aliases": ["foal immunodeficiency syndrome", "FIS"],
   "chromosome": "26",
   "evidence": "published",
   "summary": "SLC5A3, foal immunodeficiency syndrome (FIS) - a fatal recessive disorder of the immune system and blood, found in the Fell Pony and the Dales Pony. A single change in the gene (c.1337G>T, p.P446L) alters a transporter of myo-inositol; how that causes the disease is not understood. An affected foal looks normal at birth and dies within about three months. A carrier is healthy. A 2011 screen found 38 percent of Fell Ponies and 18 percent of Dales Ponies to be carriers.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "fis", "name": "Foal immunodeficiency syndrome (FIS)", "wild_type": false, "quality": "unverified" },
+    { "id": "fis", "name": "Foal immunodeficiency syndrome (FIS)", "wild_type": false, "quality": "unverified", "cites": ["fox-clipsham-2011"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,20 +30,30 @@
   ],
   "frequencies": [
     {
-      "population": "Fell Pony, 214 ponies screened (Fox-Clipsham et al. 2011)",
+      "population": "Fell Pony",
+      "breed": "fell_pony",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["fis", "N"], "percent": 38.32 },
         { "alleles": ["N", "N"], "percent": 61.68 }
-      ]
+      ],
+      "sample_size": 214,
+      "year": 2011,
+      "note": "214 ponies screened, Fox-Clipsham et al. 2011.",
+      "cites": ["fox-clipsham-2011"]
     },
     {
-      "population": "Dales Pony, 87 ponies screened (Fox-Clipsham et al. 2011)",
+      "population": "Dales Pony",
+      "breed": "dales_pony",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["fis", "N"], "percent": 18.39 },
         { "alleles": ["N", "N"], "percent": 81.61 }
-      ]
+      ],
+      "sample_size": 87,
+      "year": 2011,
+      "note": "87 ponies screened, Fox-Clipsham et al. 2011.",
+      "cites": ["fox-clipsham-2011"]
     },
     {
       "population": "general population",
@@ -53,7 +65,7 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Foal Immunodeficiency Syndrome (FIS)", "url": "https://vgl.ucdavis.edu/test/fis", "verified": false },
-    { "source": "paper", "label": "Fox-Clipsham et al. 2011, identification of a mutation associated with fatal foal immunodeficiency syndrome in the Fell and Dales Pony (PLoS Genetics)", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002133", "verified": false }
+    { "id": "ucdavis-fis", "source": "ucdavis-vgl", "label": "UC Davis VGL: Foal Immunodeficiency Syndrome (FIS)", "url": "https://vgl.ucdavis.edu/test/fis", "verified": false },
+    { "id": "fox-clipsham-2011", "source": "paper", "label": "Fox-Clipsham et al. 2011, identification of a mutation associated with fatal foal immunodeficiency syndrome in the Fell and Dales Pony (PLoS Genetics)", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1002133", "verified": false }
   ]
 }
