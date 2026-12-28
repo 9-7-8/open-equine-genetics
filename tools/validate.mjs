@@ -63,6 +63,7 @@ for (const file of readdirSync(join(root, "genes")).filter((f) => f.endsWith(".j
     if (a.wild_type && a.quality === "invalid") bad(`the wild-type allele "${a.id}" is marked invalid`);
   }
   const placeholder = (g.alleles ?? []).find((a) => a.placeholder)?.id;
+  const invalid = new Set((g.alleles ?? []).filter((a) => a.quality === "invalid").map((a) => a.id));
   if ((g.inheritance !== "autosomal") !== (placeholder !== undefined)) bad("placeholder allele and inheritance disagree");
 
   // Every pair that can exist, exactly once, across genotypes and nonviable_genotypes.
@@ -125,6 +126,8 @@ for (const file of readdirSync(join(root, "genes")).filter((f) => f.endsWith(".j
     for (const row of t.genotypes ?? []) {
       checkPair(row.alleles, `frequencies "${t.population}"`);
       if (!seen.has(key(row.alleles))) bad(`frequencies "${t.population}": ${key(row.alleles)} is not a genotype`);
+      // An invalid allele is one no horse should be made with, so no table gives it a share.
+      for (const a of Array.isArray(row.alleles) ? row.alleles : []) if (invalid.has(a)) bad(`frequencies "${t.population}": ${key(row.alleles)} gives a share to the invalid allele "${a}"`);
       sum += row.percent;
     }
     if (Math.abs(sum - 100) > 0.01) bad(`frequencies "${t.population}" sum to ${sum.toFixed(4)}, not 100`);
@@ -151,6 +154,7 @@ try {
   // No breeds folder yet is not an error.
 }
 const pairsOf = new Map([...genes.values()].map((g) => [g.id, new Set((g.genotypes ?? []).map((r) => key(r.alleles)))]));
+const invalidOf = new Map([...genes.values()].map((g) => [g.id, new Set((g.alleles ?? []).filter((a) => a.quality === "invalid").map((a) => a.id))]));
 const isScore = (v) => (typeof v === "number" && v >= 1 && v <= 10) || (Array.isArray(v) && v.length === 2 && v.every((x) => typeof x === "number" && x >= 1 && x <= 10) && v[0] <= v[1]);
 for (const file of breedFiles) {
   const bad = (msg) => problems.push(`breeds/${file}: ${msg}`);
@@ -187,6 +191,7 @@ for (const file of breedFiles) {
         const k = Array.isArray(row.alleles) && row.alleles.length === 2 ? key(row.alleles) : "?";
         if (!pairsOf.get(p.locus).has(k)) bad(`${w}: ${k} is not a genotype of the locus`);
         if (seen.has(k)) bad(`${w}: ${k} listed twice`);
+        for (const a of Array.isArray(row.alleles) ? row.alleles : []) if (invalidOf.get(p.locus).has(a)) bad(`${w}: ${k} gives a share to the invalid allele "${a}"`);
         seen.add(k);
         if (!(row.percent >= 0)) bad(`${w}: ${k} percent is ${row.percent}`);
         sum += row.percent;

@@ -78,6 +78,8 @@ frequencies   list of genotype frequency tables. May be empty: no frequency is k
   population    who the table describes ("general population", "mares").
   evidence      "published" or "estimated".
   genotypes     alleles + percent. Percents in a table sum to 100. A pair not listed is 0.
+                No row names an allele whose quality is "invalid" (nor does a breed pool):
+                no horse should be made with one. tools/validate.mjs checks this.
 
 citations     list.
   source        "ucdavis-vgl", "omia", "pubmed", "paper" or "other".
