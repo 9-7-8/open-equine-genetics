@@ -2,9 +2,11 @@
 conformance report with the Python one.
 
     python check.py
+    python check.py --all
 
 Build output goes to a temporary folder. A port whose compiler is not found is
-skipped and said so. For MSVC, run this from a Developer Command Prompt.
+skipped and said so; with --all a skipped port counts as a failure. For MSVC, run
+this from a Developer Command Prompt.
 Exit 0 if every port that ran matched.
 """
 
@@ -75,10 +77,12 @@ PORTS = {
 def main():
     expected = run([sys.executable, "conformance.py", ROOT], os.path.join(HERE, "python")).stdout
     failed = False
+    require_all = "--all" in sys.argv[1:]
     for name, port in PORTS.items():
         with tempfile.TemporaryDirectory() as tmp:
             result = port(tmp)
         if result is None:
+            failed = failed or require_all
             print(f"{name:5} skipped: no compiler found")
         elif result.returncode:
             failed = True
