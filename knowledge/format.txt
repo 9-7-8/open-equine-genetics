@@ -1,50 +1,90 @@
-THE GENE FILE FORMAT (format 2)
+THE GENE FILE FORMAT (format 3)
 ===============================
 One file per locus: genes/<id>.json. UTF-8 JSON, nothing else. Any language with a JSON
-parser can read it. No field depends on a game, an engine or a programming language.
+parser can read it. No field depends on a game, an engine or a programming language:
+each is there because any reader of the data (a colour calculator, a teaching tool, a
+breeding simulator) needs it.
 
-This format was laid out by the exporting session on 2026-10-12 and has not been reviewed
-by the owner. Change it if it is wrong, bump "format", and say so in the session log.
+Format 3 was approved by the owner on 2026-12-27 (knowledge/decisions.txt). The files
+are being moved to it locus by locus. UNTIL THE MOVE IS FINISHED, format 2 and format 3
+files stand side by side in genes/, and every check and every reader takes both. What a
+format 2 file lacks is listed under FORMAT 2 near the end. A reader that meets a format
+number it does not know must refuse the file, not guess.
 
 FIELDS
 ------
-format        integer. 2. (Format 2, 2026-10-12, added "quality" on every allele and
-              "verified" on every citation, both required.)
+format        integer. 3.
 id            the locus id, lower case with underscores. The file name without .json.
+              Trait names, not gene symbols (owner, 2026-12-27).
 species       "horse".
 name          a readable name.
 symbol        the gene symbol (MC1R, KIT) or null. null for every abstraction.
-chromosome    optional. The horse chromosome the locus is on: "1" to "31", "X" or "Y".
-              Left out where no source has been read for it, and on every abstraction.
-              (Added 2026-10-12 as an optional field, with no change of format number.)
+aliases       optional list of strings. Other names a reader may search by
+              (silver: "PMEL17", "SILV", "taffy"). An alias is never an id.
+identifiers   optional object: "omia" and "ncbi_gene", each an optional string. Left out
+              until a source has been opened. No file sets it yet.
+chromosome    optional. "1" to "31", "X" or "Y". Left out where no source has been read
+              for it, and on every abstraction.
+position      optional object. Where "position" is present it agrees with "chromosome".
+  assembly      the genome assembly the numbers are on ("EquCab3.0"). Required.
+  chromosome    "1" to "31", "X" or "Y". Required.
+  start         integer, base pairs. Required.
+  end           integer. Optional; for a locus that is a span.
+  note          optional text.
 evidence      "published" or "abstracted". See EVIDENCE below.
-summary       one to three sentences on what the locus does.
-inheritance   "autosomal", "x_linked" or "y_linked".
+summary       what the locus does.
+inheritance   "autosomal", "x_linked", "y_linked" or "sex_determining" (the one sex
+              locus; see SEX).
+dosage        optional. "additive" (each copy adds to the effect), "dominant",
+              "recessive" or "other". A summary of the genotype table for a reader's
+              convenience; the table stays the authority.
 affects_coat  true if any genotype changes the hair coat's colour or pattern (body, mane,
-              tail, feathering). Not the eyes (owner, 2026-10-15).
-affects_eye   optional, default false. true if any genotype changes how the eye looks:
-              the iris, its sectors or the sclera (tiger_eye and the eight eye loci).
+              tail, feathering). Not the eyes.
+affects_eye   optional, default false. true if any genotype changes how the eye looks.
               An eye outcome has "changes_coat": false.
+replaces      optional list of locus ids: the retired loci this one took over from.
+retired       optional object, on a locus that is no longer used.
+  since         the version that retired it ("1.0.0").
+  replaced_by   list of locus ids. Each exists and lists this one in "replaces".
+  note          text.
+              A retired locus keeps its file and its id for ever, so the id is never
+              reused and old stored data can still be read. No new horse is made with
+              it; its "frequencies" are emptied; everything else stays. A reader lists
+              it only when asked for retired loci.
+linkage       optional list. See LINKAGE.
+effects       optional list. See STRENGTH.
+seed_values   optional list. See STRENGTH.
 
 alleles       list, IN A FIXED ORDER that must never be changed (append only).
   id            the allele's short token, unique within the locus ("E", "e", "W20").
+                Short tokens, not a laboratory's naming (owner, 2026-12-27).
   name          a readable name.
   wild_type     true for the one allele that is the population's ordinary copy.
   quality       how far to trust that this allele is real. One of:
                 "verified"    a maintainer opened a cited source and it describes this
                               allele.
-                "unverified"  believed real, from research or from the first export, but
-                              no maintainer has opened a source for it. The default.
+                "unverified"  believed real, from research, but no maintainer has opened
+                              a source for it. The default.
                 "abstracted"  invented, as every allele of an abstracted locus is, unless
-                              it is "invalid": an abstracted allele for something no
-                              horse has (the red, chaos and invisible eye colours).
+                              it is "invalid".
                 "invalid"     looked for and not found: no source supports it. It is
                               kept ON PURPOSE, so that the id is never reused and nobody
                               adds it back thinking it was overlooked. A consumer should
                               not create horses with it.
-                The placeholder "Y" carries none.
-  placeholder   present only on the stand-in "Y" of an x_linked locus: the missing second
-                copy in a male.
+  aliases       optional list of strings: what laboratories and papers write for this
+                allele (tobiano To: "TO"). Ids stay ours and permanent.
+  composed_of   optional list of allele ids of the same locus. Says that this id is ONE
+                chromosome copy carrying more than one variant. The format has two
+                copies per locus, so two variants on one copy have to be one allele
+                (kit W22 is the copy that carries W20 and W22). Where a known set has no
+                id yet, a new allele is appended whose id is the parts joined by an
+                underscore (W35_W37). A genotype row is still needed for every pair.
+  deprecated    optional, true. The id is kept but must not be written into new data.
+  placeholder   only on the old stand-in "Y" of an x_linked locus (brindle), which is
+                also "deprecated": the id that format 2 wrote for the missing second
+                copy of a male. It carries no quality. A reader that meets it in stored
+                data reads it as null (see SEX). No row or table uses it.
+  cites         optional list of citation ids. See CITATIONS.
 
 phenotypes    list of the outcomes this locus can produce.
   id, name, description
@@ -52,36 +92,61 @@ phenotypes    list of the outcomes this locus can produce.
                 this pair".
   changes_coat  false means this outcome changes nothing on the coat. It does NOT mean
                 "healthy" or "normal": every outcome of a non-coat locus is false.
+  acts_on       optional list: what the outcome does to pigment. See HOW LOCI ACT ON
+                EACH OTHER.
+  masks         optional: what the outcome hides. See there.
+  requires, otherwise   optional. See there.
+  sex_limited   optional, "female" or "male": the outcome exists only in that sex; the
+                other sex with the same pair has the phenotype named in "otherwise".
+                Left out where no source says so. No file sets it yet.
+  cites         optional list of citation ids.
 
 genotypes     list covering EVERY pair of alleles that can exist, each exactly once.
-  alleles       two allele ids. Order within the pair carries no meaning.
+  alleles       two allele ids. Order within the pair carries no meaning in a gene file.
+                On an x_linked locus the missing copy of a male is null: ["Brn", null].
   phenotype     a phenotype id.
   conditions    optional list of condition ids this genotype causes.
+  suspected_nonviable   optional, true. The pair is believed not to live, but nobody
+                has shown it. A consumer chooses whether to make such horses; the file
+                does not choose for it.
+  penetrance    optional. A number 0 to 1, or [low, high]: how often the pair shows its
+                phenotype or condition. Absent means "always, as far as is known". With
+                it go "penetrance_evidence" ("published" or "estimated") and, when
+                published, "penetrance_cites".
+  survival      optional, the same shape with "survival_evidence" and "survival_cites":
+                the share of embryos or foals with this pair that live.
+                No file sets penetrance or survival yet: each needs its source.
+  cites         optional list of citation ids.
 
-nonviable_genotypes   optional. Pairs that cannot exist in a living horse (an embryo with
-                      this pair does not develop). They are absent from "genotypes".
-                      A row may carry "phenotype": what the pair would have been.
+nonviable_genotypes   optional. Pairs that cannot exist in a living horse. They are
+                      absent from "genotypes". A row may carry "phenotype": what the
+                      pair would have been.
+                      ONE RULE FOR LETHAL PAIRS: a pair goes here only where a source
+                      gives direct evidence that it does not develop. Every other
+                      doubtful pair stays a living row with "suspected_nonviable": true.
 
 conditions    optional list of health conditions.
   id, name, description
   severity      "informational", "impairing", "lethal_in_early_life" (born alive, dies in
                 its first weeks or months), "lethal_at_birth", "lethal_at_conception".
+  requires, sex_limited, cites   optional, as on a phenotype.
 
-interactions  optional. Present when the outcome depends on other loci.
+interactions  optional. A full table, for outcomes that are a different thing for each
+              combination (agouti with extension, flaxen with extension, leopard with
+              patn1 and patn2). Do not write a table where "acts_on" and "masks" already
+              give the answer.
   depends_on    list of locus ids.
   note          optional. A sentence on how to read the table.
   table         every combination: "alleles" at this locus, "with" the pairs at the other
                 loci, and the resulting "phenotype". Where present it overrides
                 "genotypes", which then shows the outcome with the other loci at wild type.
 
-frequencies   list of genotype frequency tables. May be empty: no frequency is known.
-  population    who the table describes ("general population", "mares").
-  evidence      "published" or "estimated".
-  genotypes     alleles + percent. Percents in a table sum to 100. A pair not listed is 0.
-                No row names an allele whose quality is "invalid" (nor does a breed pool):
-                no horse should be made with one. tools/validate.mjs checks this.
+frequencies   list of frequency tables. May be empty: no frequency is known. See
+              FREQUENCIES.
 
 citations     list.
+  id            lower case, hyphens, unique in the file ("andersson-2006",
+                "ucdavis-silver"). Permanent once tagged.
   source        "ucdavis-vgl", "omia", "pubmed", "paper" or "other".
   label         short text.
   url
@@ -91,66 +156,366 @@ citations     list.
 EVIDENCE
 --------
 published    A cited source says so. On a locus: the locus is real and identified.
-estimated    A number of ours for something real. Used on frequencies. Every "general
-             population" table is estimated, not measured, and so is every breed pool
-             not marked "published".
+estimated    A number of ours for something real. Used on frequencies and on linkage.
+             Every "general population" table is estimated, not measured, and so is
+             every breed pool not marked "published".
 abstracted   A stand-in of ours for something real that is polygenic or not understood.
              The alleles are invented. Never present an abstracted locus as a real gene.
+             Every seed value is abstracted.
+
+CITATIONS
+---------
+"cites" (a list of citation ids of the same file) may be put on an allele, a phenotype,
+a genotype row, a condition, a frequency table, a linkage separation, an effect or a
+seed value's "observed". A citation nobody points at still supports the locus as a whole.
+
+LINKAGE
+-------
+linkage      optional list. One entry per other locus this one is inherited with.
+  with         a locus id.
+  separation   how often the two are split apart when a copy is passed on.
+    percent      0 to 50. 50 is the same as unlinked.
+    evidence     "published" (a cited source gives the figure) or "estimated" (ours).
+    basis        required when estimated: "physical distance" (worked out from the two
+                 positions at one per cent per million base pairs) or "none".
+    cites        citation ids. Required when published.
+  note         optional.
+- The two files must agree: if tobiano lists kit, kit lists tobiano with the same figure.
+- A locus with no "linkage" is inherited independently of every other.
+- No figure is ever given as "published" without its source.
+- PHASE. To use linkage, a consumer has to remember which copy came from which parent.
+  That is the consumer's record, not the gene file's: a stored horse may write a pair as
+  [from dam, from sire]. A reader that is given ordered pairs for two linked loci passes
+  a foal one parent's copy of both, and swaps one of them "percent" times in a hundred.
+  A reader given unordered pairs treats the loci as independent.
+
+SEX
+---
+Sex is a locus: genes/sex.json (owner, 2026-12-27). Its "inheritance" is
+"sex_determining"; exactly one locus has that. It is abstracted on purpose: two alleles,
+X and Y, standing for two whole chromosomes is a model. X/X is a mare, X/Y a stallion;
+Y/Y is listed as nonviable because the pair cannot be formed (a dam has no Y to give),
+the one case of "nonviable_genotypes" that needs no source.
+- An x_linked or y_linked locus follows the sex locus without naming it.
+- THE MISSING COPY IS WRITTEN null. A stallion's pair at an x_linked locus is
+  ["Brn", null]. A mare's pair at a y_linked locus is [null, null], and the file lists
+  no row for it.
+- THE OLD PLACEHOLDER STAYS AS AN ID. brindle keeps its third allele "Y", now with
+  "deprecated": true. A reader that meets it in stored data reads it as null.
+
+HOW LOCI ACT ON EACH OTHER
+--------------------------
+acts_on      on a phenotype. A list; each entry says which pigment and what kind of
+             change. It holds no colour, no shape and no body measurement.
+  pigment      "eumelanin" (black), "pheomelanin" (red) or "both".
+  action       one of the six words below.
+  degree       optional, for "dilutes" and "darkens": "slight", "partial" or "strong".
+  where        optional: "whole" (default), "body" (not the points), "points" (mane,
+               tail, lower legs, ear rims) or "hair_only" (mane and tail).
+  extent       for "depigments": "patches", "interspersed" (white hairs mixed in),
+               "whole" or "spots".
+  onset        optional: "birth" (default) or "progressive" (comes with age).
+
+  removes      The pigment is not made anywhere.          extension chestnut: eumelanin
+  restricts    The pigment is kept only in "where".       agouti bay: eumelanin, points
+  dilutes      The pigment is paler.                      silver, cream, champagne, dun
+  darkens      The pigment is deeper or more is laid down.
+  depigments   No pigment at all reaches the hair: white. tobiano, roan, grey, leopard
+  marks        Adds darker marking of the same pigment.   dun's primitive markings
+
+  A phenotype with "changes_coat": true must have "acts_on", or the locus's
+  "interactions" table must be what decides it; only an outcome nobody has described
+  ("documented": false) may have neither. A phenotype with "changes_coat": false has
+  none.
+
+WHAT CAN BE SEEN. A reader answers "does this outcome show on this horse?" from the
+data alone:
+1. Start with both pigments made over the whole coat.
+2. Apply every locus's outcome in this fixed order of action: "removes", "restricts",
+   then "dilutes" and "darkens", "marks", "depigments". The order is biology (which
+   pigment is made, where, how much of it, then whether any reaches the hair), not a
+   preference. Within one action, order does not change the answer.
+3. Eumelanin lies over pheomelanin: red is seen only where black is not. So after
+   "removes" and "restricts" the two pigments are in one of three states: eumelanin
+   absent and pheomelanin whole (chestnut); eumelanin on the points and pheomelanin on
+   the body (bay); eumelanin whole and pheomelanin not seen (black). This is the
+   horse's PIGMENT STATE, read before any dilution or white.
+4. An outcome SHOWS if the pigment it acts on is present somewhere in its "where".
+   ("points" and "hair_only" overlap; "body" overlaps neither.) Silver on a chestnut
+   does not show: "removes" took the eumelanin first. Silver on a bay shows on the
+   points. An outcome with "changes_coat": true and no "acts_on" (one an "interactions"
+   table decides) shows.
+5. An outcome is HIDDEN if a "masks" entry of another locus's outcome covers it.
+6. Where a locus has an "interactions" table and, on this horse, the table gives an
+   outcome with "changes_coat": false where the plain "genotypes" row gives one with
+   "changes_coat": true, the row's outcome is there and hidden by the loci the table
+   depends on (bay on a chestnut).
+So every locus's outcome on a horse has one of three states: "absent" (nothing that
+could show), "present_not_showing" or "showing". A "present_not_showing" outcome is
+still passed to foals.
+
+masks        on a phenotype. Optional.
+  what         "coat_colour" (every other locus with "affects_coat": true) or a list of
+               locus ids.
+  onset        "birth" or "progressive".
+  complete     optional, default true. false: some of what is underneath can still be
+               seen; the outcome underneath stays "showing" and names what partly
+               hides it.
+- grey: { "what": "coat_colour", "onset": "progressive" }.
+- kit "dominant-white": { "what": "coat_colour", "onset": "birth" }.
+- A masked outcome is "present_not_showing". A reader asked about a newborn leaves the
+  "progressive" masks out. A progressive mask never hides an outcome that itself masks
+  from birth.
+
+requires     optional, on a phenotype or a condition: this outcome happens only when
+             something else holds. Either { "pigment": "eumelanin" } (that pigment is
+             present) or { "locus": "<id>", "phenotypes": ["<id>", ...] }. Otherwise the
+             pair gives the phenotype named in "otherwise" (default: the wild-type
+             pair's phenotype). Set only where a source says so. Silver's eye condition
+             is NOT given one: whether a chestnut carrier runs the risk is not
+             established. No file sets it yet.
+- ORDER AND CYCLES. A locus depends on every locus named in its "interactions" and
+  "requires". A reader works loci out so that a locus comes after those it depends on. A
+  loop is invalid and the validator refuses it.
+
+STRENGTH: MEASURED EFFECTS, AND SEED VALUES
+-------------------------------------------
+Two different things, kept in two fields.
+
+effects      optional list, on the locus: measured sizes.
+  trait        what is measured ("height_at_withers").
+  of           the allele id the figure is for.
+  per_copy     number, or [low, high].
+  unit         "cm", "percent_white", ...
+  evidence     "published" only. An effect with no source is not written.
+  cites        citation ids. Required.
+  No file sets one yet: each needs its figure from its source.
+
+seed_values  optional list, on the locus. A seed value is a number that belongs to ONE
+             COPY of an allele in ONE HORSE, is handed on with that copy, and says how
+             strongly or in what way that copy acts. IT IS A MODEL: nothing in a horse
+             has been measured that corresponds to it. It is here so that every consumer
+             that wants horse-to-horse variation uses the same definition (owner,
+             2026-12-27).
+  id           lower case with underscores, unique in the locus. Permanent.
+  name         readable.
+  description  what it stands for, in plain words.
+  evidence     always "abstracted".
+  kind         "scalar" (a number in a range), "integer", "category" (one of "values"),
+               "side" ("left" or "right") or "pattern" (an opaque whole number, 0 to
+               2147483647, that stands for one individual layout of a pattern: two
+               horses with the same number have the same layout).
+  range        [min, max], for scalar and integer.
+  values       the list, for category.
+  unit         optional ("percent_white", "share_of_iris").
+  on           which alleles carry it: a list of allele ids. Copies of other alleles
+               carry nothing.
+  start        how a new copy gets its value: { "shape": "uniform" } or
+               { "shape": "normal", "mean": ..., "sd": ... }, cut off at the range.
+               Category, side and pattern are always uniform.
+  inherit      { "drift_sd": ... }  a scalar or integer moves by a normal step of this
+               size, as a share of the range, each time it is passed on. 0: it never
+               changes.
+               { "redraw_chance": ... }  the chance (0 to 1) that the foal's copy gets a
+               new value instead. For category, side and pattern.
+  combine      how two copies that both carry it give one value for the horse: "sum",
+               "mean", "max", "min" or "first" (the copy from the dam). Category, side
+               and pattern use "first".
+  observed     optional: a published range that the model is fitted to:
+               { "range": [low, high], "cites": [...] }.
+  The "start" and "inherit" numbers are ours and are abstracted whatever "observed"
+  says. Pattern loci carry a seed value "layout" of kind "pattern".
+
+FREQUENCIES
+-----------
+A table holds what was published, and marks what was worked out.
+frequencies   list.
+  population    a short name ("general population", "Rocky Mountain Horse").
+  breed         optional breed id, when the population is one breed of breeds/.
+  evidence      "published" or "estimated".
+  alleles       optional. [{ "allele": id, "frequency": 0 to 1 }]. Sums to 1.
+  genotypes     optional. alleles + percent. Sums to 100. A pair not listed is 0.
+  derived       required when both are present: "genotypes_from_alleles" (random mating
+                was assumed) or "alleles_from_genotypes" (counted).
+  sample_size   optional integer.
+  year          optional.
+  method        optional short text ("relatedness-filtered").
+  note          optional text: what the table leaves out or assumes.
+  cites         citation ids. Required when published.
+- At least one of "alleles" and "genotypes" is present. A reader given only "alleles"
+  works the pairs out by random mating (a pair of one allele: its frequency squared; a
+  pair of two: twice the product), by sex for an x_linked locus.
+- A table never contains an "invalid" or "deprecated" allele.
 
 RULES A CHANGE MUST KEEP
 ------------------------
-tools/check-ids.mjs checks 1 and 2 against every tagged version; tools/validate.mjs
-checks 3 to 5.
-1. Never reorder, rename or remove an allele. Append new ones at the end of the list.
-   Consumers store horses by allele id, and some align stored data by order.
-2. Never rename a locus id: consumers store it.
+tools/check-ids.mjs checks 1, 2 and 7 against every tagged version; tools/validate.mjs
+checks the rest of what can be checked.
+1. Never reorder, rename, remove or reuse an allele id. Append new ones at the end of the
+   list. Consumers store horses by allele id, and some align stored data by order.
+2. Never rename, remove or reuse a locus id: consumers store it. A locus that is no
+   longer wanted is retired, and keeps its file.
 3. "genotypes" plus "nonviable_genotypes" must cover every unordered pair of alleles
-   exactly once (for an x_linked locus: every pair a mare or a stallion can have).
+   exactly once (for an x_linked locus: every pair a mare can have, and every allele
+   beside null). Deprecated placeholders are in no pair.
 4. Every phenotype and condition id used must be declared; every declared one used.
 5. Evidence is never left out and never defaulted.
 6. A "published" claim needs a citation in the same change.
+7. Phenotype ids, condition ids, seed-value ids and citation ids are permanent like
+   allele ids, from the first tagged version in format 3 on: none is removed or renamed
+   (a session's decision, 2026-12-27; knowledge/decisions.txt).
+
+WHAT THE VALIDATOR ADDS FOR FORMAT 3
+------------------------------------
+ 1. "format" is 2 or 3 (genes), 1 or 2 (breeds); unknown fields are an error (schema).
+ 2. A locus id or alias is unique across genes/; an alias never equals another locus's
+    id. Allele ids and aliases likewise within a locus.
+ 3. A retired locus has "replaced_by", every id in it exists and lists this one in
+    "replaces", and its "frequencies" are empty.
+ 4. "position.chromosome" equals "chromosome". "start" is not above "end".
+ 5. "linkage" is mutual with equal figures, both loci are on the same chromosome,
+    "published" has "cites" and "estimated" has "basis".
+ 6. "composed_of" names alleles of the same locus.
+ 7. No table or pool gives a share to a "deprecated" or "invalid" allele, and no row,
+    table or pool uses a placeholder; rows use null for the missing copy on an x_linked
+    or y_linked locus, and only there. (A pair with an invalid allele keeps its
+    genotype row, with an undocumented outcome, so that every pair is still listed.)
+ 8. Exactly one locus has "inheritance": "sex_determining" (once any file is format 3).
+ 9. Every "changes_coat": true phenotype has "acts_on" or is decided by "interactions"
+    (an outcome with "documented": false may have neither: nobody has described it);
+    every action, degree, where, extent and onset is one of the listed words.
+10. "masks", "requires" and "interactions" name loci and phenotypes that exist, and the
+    dependencies between loci have no loop.
+11. "penetrance" and "survival" lie in 0 to 1 and carry evidence; "published" has cites.
+12. Every "cites" id is declared in the same file; citation ids are unique.
+13. A table's "alleles" sum to 1 and "genotypes" to 100; where both are present and
+    "derived" is "genotypes_from_alleles", they agree to the rounding shown.
+14. A seed value has "evidence": "abstracted", a "kind", the fields its kind needs, and
+    "on" naming non-deprecated alleles of the locus.
+15. An "effect" has "evidence": "published" and "cites".
+16. names/: every term, locus and phenotype referred to exists.
+17. Breeds in format 2: "reviewed" present; "country_code" is a code; pools as rule 13.
+18. Against the last tag (tools/check-ids.mjs): no allele, locus, phenotype, condition,
+    seed-value or citation id removed, renamed or (alleles) reordered.
+
+WHOLE-HORSE COLOUR NAMES: names/coat_colours.json
+-------------------------------------------------
+A name such as "buckskin" belongs to no single locus, so it has its own file (owner,
+2026-12-27). It is data only: ordered lists of rules over what shows on the horse.
+
+format      1
+species     "horse"
+language    "en"
+terms       { id: text }. Every name a rule can give ("smoky-black": "smoky black").
+base        ordered list; the FIRST rule that matches gives the base name ("to").
+rewrites    ordered list; EVERY rule that matches, in order, replaces the name so far
+            ("to").
+additions   ordered list; every rule that matches adds its term ("add") after the name.
+            A term already added is not added twice.
+overrides   ordered list; the first that matches replaces the whole name with its
+            "text", in which "{name}" stands for the name built so far.
+
+A rule's "when" is a list that must all hold. Each item is one of:
+  { "showing": "<locus>.<phenotype>" }   the horse has that outcome and it shows
+  { "present": "<locus>.<phenotype>" }   the horse has that outcome, showing or not
+  { "unnamed": "<locus>.<phenotype>" }   it shows, and no base rule or rewrite that
+                                         matched has named it. For the general rule
+                                         that catches what no special name covered.
+  { "pigment": "eumelanin", "is": "absent" | "points" | "whole" }   the pigment state
+  { "name": "<term id>" }                the name so far is that term
+- In this file "showing" is judged BEFORE any mask, and the pigment state before any
+  white, so that a grey horse still has the colour it was born. The masks are what the
+  overrides are for.
+- The name is the base or rewritten term's text, then each added term's text, joined by
+  single spaces.
+- Every "<locus>.<phenotype>" must exist. Every term used must be declared.
+- A translation is another file with the same rules and its own "terms" and "language".
+- A name the data cannot give (seal brown: agouti's At has no outcome) is left out, not
+  guessed. knowledge/known-issues.txt lists them.
+
+THE EYE LOCI
+------------
+The eight left and right eye loci are retired (owner, 2026-12-27) and replaced by four,
+all abstracted as the eight were:
+  eye_colour          takes over from eye_colour_left, eye_colour_right. The iris colour
+                      of both eyes.
+  eye_sclera          from eye_sclera_left, eye_sclera_right. The sclera of both eyes.
+  eye_second_colour   from eye_sector_colour_left, eye_sector_colour_right. The colour
+                      the differing eye or segment takes.
+  heterochromia       from eye_sector_left, eye_sector_right. Whether the eyes differ at
+                      all: none, complete (one whole iris) or sectoral (a segment).
+                      Which eye, the segment's size and its place are seed values.
+
+FORMAT 2 (the files not yet moved)
+----------------------------------
+A format 2 file has "format": 2 and none of: aliases, identifiers, position, dosage,
+replaces, retired, linkage, effects, seed_values; composed_of, deprecated, cites;
+acts_on, masks, requires, otherwise, sex_limited; suspected_nonviable, penetrance,
+survival. Its citations have no "id". Its frequency tables are "population" (with the
+method written into the text), "evidence" and "genotypes" only. An x_linked format 2
+file wrote the missing copy as a placeholder allele; none is left. Its outcomes still
+take part in WHAT CAN BE SEEN: an outcome with "changes_coat": true shows unless masked.
+
+Format 2 to format 3, field by field:
+  format: 2                                 format: 3
+  chromosome                                kept; "position" added where a source gives one
+  names in the summary                      also listed in "aliases"
+  dominance in the summary                  also "dosage"
+  placeholder allele Y                      kept, deprecated; rows and tables use null
+  sex as a reader argument                  the sex locus; readers still accept the argument
+  population with the method in the text    population, breed, alleles, derived, method,
+                                            year, sample_size, note, cites
+  genotypes only                            alleles and/or genotypes
+  citations with no id                      id required; "cites" may point at it
+  epistasis in prose                        acts_on, masks, requires; interactions unchanged
+  "homozygote-not-observed" phenotypes      kept, and the row gains suspected_nonviable
+  per-copy strength in prose                seed_values (model) and effects (measured)
+  eight eye loci                            retired; four new loci with "replaces"
+  no colour names                           names/coat_colours.json
+Nothing is deleted from any allele list, and no id changes.
+
+VERSION NUMBERS
+---------------
+Major: an id changes meaning, a field changes meaning, or "format" goes up.
+Minor: loci, alleles, fields or tables are added. Patch: corrections.
+v0.1.0 is the state before this format. v1.0.0 will be the first release in format 3;
+the owner tags it.
 
 THE SCHEMAS AND THE CHECKS
 --------------------------
-schema/gene.schema.json and schema/breed.schema.json state the shape of a gene file
-(format 2) and a breed file (format 1) as JSON Schema, draft 2020-12: which fields
-exist, which are required, their types and their allowed words. Any JSON Schema
-validator, in any language, can check a file against them. They are strict: a field
-this document does not name is an error. When a field is added here, add it there in
-the same change.
+schema/gene.schema.json (formats 2 and 3), schema/breed.schema.json (formats 1 and 2)
+and schema/names.schema.json state the shape of each file as JSON Schema, draft 2020-12:
+which fields exist, which are required, their types and their allowed words. Any JSON
+Schema validator, in any language, can check a file against them. They are strict: a
+field this document does not name is an error. When a field is added here, add it there
+in the same change.
 A schema cannot state the rules that span fields, so three checks go together (Node 22
 or newer, no packages):
-  node tools/validate.mjs       the rules above and the sums: every pair once, ids
-                                declared and used, tables summing to 100, breed pools
-                                naming real loci and pairs
+  node tools/validate.mjs       the rules above and the sums
   node tools/check-schema.mjs   every file against its schema
-  node tools/check-ids.mjs      rules 1 and 2: against every tag named v*, no locus,
-                                allele or breed id removed, renamed or reordered
+  node tools/check-ids.mjs      rules 1, 2 and 7 against every tag named v*
                                 (needs git and the tags)
 All three, and the comparison of the five readers (apis/check.py), run on every push
 and pull request (.github/workflows/checks.yml).
 
-BREEDS (format 1, a draft)
---------------------------
-One file per natural breed: breeds/<id>.json. Laid out by a session on 2026-10-14. The
-owner has not reviewed it; every field name is the session's choice.
+BREEDS (format 1 in the files; format 2 approved, not yet applied to the breed files)
+-------------------------------------------------------------------------------------
+One file per natural breed: breeds/<id>.json.
 
 format        integer. 1.
 id            the breed id, lower case with underscores. The file
               name without .json.
 species       "horse".
 name          a readable name.
-country       the country of origin, as an id ("saudi_arabia"). Not yet a
-              standard code.
+country       the country of origin, as an id ("saudi_arabia").
 description   optional. A sentence or two; only five breeds have one.
 scores        estimated 1-10 scores, which are not measurements. "evidence" is always
               "abstracted". "speed", "jump", "health" and "pull" are each a number, or
               [low, high] for a range.
 pools         the breed's gene pools, one per locus it has one at. A locus with no pool
               here is at its usual frequency (the gene file's tables).
-  locus         a locus id from genes/.
+  locus         a locus id from genes/. Never a retired locus.
   evidence      "estimated" (a number of ours) or "published" (from a cited survey).
-                Two pools are published so far; every other one is estimated.
   genotypes     alleles + percent, as in a gene file's frequency table. Each pair must be a
                 genotype of the locus. Percents sum to 100.
 strains       optional. Named lines within a breed whose pools differ at some loci.
@@ -158,8 +523,24 @@ strains       optional. Named lines within a breed whose pools differ at some lo
   share         the percent of the breed in this strain. Shares sum to 100.
   pools         as above. At each locus a strain lists, its pool replaces the breed's for
                 horses of that strain; at every other locus the breed's pool applies.
-citations     list, as in a gene file. Empty for every breed but the two that have a
-              published pool (american_miniature, friesian).
+citations     list, as in a gene file.
+
+BREED FORMAT 2 (owner, 2026-12-27). Changes from format 1; everything not named stays.
+format        2.
+reviewed      new, required, true or false. Whether the owner has checked this breed
+              file. A consumer can leave unreviewed breeds out.
+country_code  new, optional: ISO 3166-1 alpha-2 ("SA"), or a list for a shared origin.
+              "country" stays for the readable id.
+pools[]       take the shape of a gene file's frequency table: "alleles" and/or
+              "genotypes", "derived", "sample_size", "year", "method", "note", "cites",
+              "evidence". One table shape in the whole database. A pool marked
+              "published" needs "cites".
+measurements  new, optional: "height_cm" and "weight_kg", each [low, high], with
+              "evidence" and "cites". Real measurements, separate from the 1-10 scores.
+              Only with a source.
+citations[].id   required, as in a gene file.
+The schema and the validator already take a format 2 breed file; no breed file has been
+moved yet.
 
 Not in a breed file yet: a real height, weight or body type, and the free-text notes on
 each breed, which have not been sorted into facts.
