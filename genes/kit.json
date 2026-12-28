@@ -1,17 +1,24 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "kit",
   "species": "horse",
   "name": "KIT (white spotting)",
   "symbol": "KIT",
+  "aliases": ["dominant white", "white spotting", "sabino 1"],
   "chromosome": "3",
+  "position": { "assembly": "EquCab3.0", "chromosome": "3", "start": 79548220, "note": "The W20 change, the only KIT coordinate in the data; not the span of the gene." },
+  "linkage": [
+    { "with": "tobiano", "separation": { "percent": 0.1, "evidence": "estimated", "basis": "physical distance" }, "note": "The tobiano inversion ends about 100 kb from KIT, which at one per cent per million base pairs is 0.1; the inversion also stops crossing-over across it, so the true figure should be lower." },
+    { "with": "roan", "separation": { "percent": 0.1, "evidence": "estimated", "basis": "none" }, "note": "Roan is mapped to the KIT region and its own position is not published, so no distance can be worked out; the figure only says the two are inherited together." }
+  ],
   "evidence": "published",
   "summary": "KIT, on chromosome 3, is a receptor that pigment cells need in order to survive and spread through the skin of the embryo. Its variants leave areas without pigment cells: white hair over pink skin, present from birth. It decides where pigment is, never whether that pigment is red or black, and every other colour gene still acts in the coloured areas. This locus holds sabino 1 (SB1) and the numbered W series - W1 to W39 in the published series, with no W29 or W36 - as alternatives at one position. They range from boosters that show little or nothing alone (W20, W32, W34, W35; W20 is in 25 of 28 breeds surveyed, at allele frequencies up to about a third in Thoroughbreds and Gypsy Cobs, and in Paint Horses W20 alone added only about one per cent of white), through sabino-like patterns, to all-white horses, and the same genotype can look very different on two horses. W4 is the Camarillo White variant. W17 is two missense changes that are always found together on one chromosome, from a Japanese Draft family; they were once listed as two alleles, W17a and W17b, which are kept only as invalid ids. Homozygotes are known and viable for SB1, W15, W19, W20, W32, W34 and W35; for the others none has been observed, and death of the embryo is suspected but unproven. W22 has only ever been found on a chromosome that also carries W20; UC Davis reports that chromosome as W20_22, and the W22 allele here stands for it. A horse can have W20 without W22, never W22 without W20. Real horses can carry other variants together on one chromosome too (W35 with W37, W19 with W34 and W35, W32 with W35, SB1 with W32), which a pair of alleles cannot express. Tobiano, an inversion near KIT, and roan, mapped to the KIT region with no causal variant known, are separate loci here. No effect on build, performance or temperament is established. W20 lies at chr3:79,548,220 T>C on EquCab3.0 (NC_009146.3:g.79548220T>C, rs1143160924), as OMIA records it from Dürig et al. 2017; a 2024 paper prints it with a digit missing.",
   "inheritance": "autosomal",
+  "dosage": "other",
   "affects_coat": true,
   "alleles": [
-    { "id": "W22", "name": "White spotting W22 (the W20_22 haplotype: a 1,898 bp deletion on a W20 chromosome)", "wild_type": false, "quality": "unverified" },
-    { "id": "W4", "name": "Dominant white W4 (missense; Camarillo White)", "wild_type": false, "quality": "unverified" },
+    { "id": "W22", "name": "White spotting W22 (the W20_22 haplotype: a 1,898 bp deletion on a W20 chromosome)", "wild_type": false, "quality": "unverified", "composed_of": ["W20", "W22"], "aliases": ["W20_22"] },
+    { "id": "W4", "name": "Dominant white W4 (missense; Camarillo White)", "wild_type": false, "quality": "unverified", "aliases": ["Camarillo White"] },
     { "id": "W2", "name": "Dominant white W2 (missense)", "wild_type": false, "quality": "unverified" },
     { "id": "W9", "name": "Dominant white W9 (missense)", "wild_type": false, "quality": "unverified" },
     { "id": "W11", "name": "Dominant white W11 (splice-site)", "wild_type": false, "quality": "unverified" },
@@ -43,29 +50,109 @@
     { "id": "W38", "name": "White spotting W38 (splice-site; candidate)", "wild_type": false, "quality": "unverified" },
     { "id": "W15", "name": "White spotting W15 (missense)", "wild_type": false, "quality": "unverified" },
     { "id": "W19", "name": "White spotting W19 (missense)", "wild_type": false, "quality": "unverified" },
-    { "id": "SB1", "name": "Sabino 1 (SB1; splice-site)", "wild_type": false, "quality": "unverified" },
+    { "id": "SB1", "name": "Sabino 1 (SB1; splice-site)", "wild_type": false, "quality": "unverified", "aliases": ["Sabino 1"] },
     { "id": "W20", "name": "White booster W20 (c.2045G>A, p.Arg682His)", "wild_type": false, "quality": "unverified" },
     { "id": "W35", "name": "White booster W35 (UTR variant)", "wild_type": false, "quality": "unverified" },
     { "id": "W32", "name": "White booster W32 (missense)", "wild_type": false, "quality": "unverified" },
     { "id": "W34", "name": "White booster W34 (missense)", "wild_type": false, "quality": "unverified" },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" },
     { "id": "W17a", "name": "Dominant white W17a (invalid: one half of W17, never found alone)", "wild_type": false, "quality": "invalid" },
-    { "id": "W17b", "name": "Dominant white W17b (invalid: one half of W17, never found alone)", "wild_type": false, "quality": "invalid" }
+    { "id": "W17b", "name": "Dominant white W17b (invalid: one half of W17, never found alone)", "wild_type": false, "quality": "invalid" },
+    { "id": "W35_W37", "name": "W35 and W37 on one chromosome copy", "wild_type": false, "quality": "unverified", "composed_of": ["W35", "W37"] },
+    { "id": "W19_W34_W35", "name": "W19 and W34 and W35 on one chromosome copy", "wild_type": false, "quality": "unverified", "composed_of": ["W19", "W34", "W35"] },
+    { "id": "W32_W35", "name": "W32 and W35 on one chromosome copy", "wild_type": false, "quality": "unverified", "composed_of": ["W32", "W35"] },
+    { "id": "SB1_W32", "name": "SB1 and W32 on one chromosome copy", "wild_type": false, "quality": "unverified", "composed_of": ["SB1", "W32"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No white from this locus.", "changes_coat": false },
-    { "id": "minimal-white", "name": "Little or no white", "description": "One copy of a booster - W20, W32, W34 or W35. Often no white at all, or only ordinary-looking markings; at most a sabino-like pattern. A solid-looking horse can carry one. Their main effect is to add white beside sabino 1, tobiano or a stronger W variant.", "changes_coat": true },
-    { "id": "sabino", "name": "Sabino", "description": "One copy of sabino 1. Bold white on the legs, a wide blaze, white on the belly, and jagged or roaned edges. Variable: often flashy, not necessarily very white.", "changes_coat": true },
-    { "id": "sabino-like", "name": "Sabino-like white", "description": "One copy of a W variant whose usual effect is a sabino-like pattern: irregular white on the legs, face and body. The amount varies a great deal between horses with the same variant, and W5 can be extensive. W22 here is the W20_22 haplotype: the deletion is always on a chromosome that also carries W20, so one W22 copy is also one W20 copy.", "changes_coat": true },
-    { "id": "sabino-to-white", "name": "Sabino-like to all white", "description": "One copy of W6, W10, W15 or W38. Anything from a sabino-like pattern to an all-white horse. W38 is known from one family, with pink skin, small pigmented spots and sometimes blue eyes.", "changes_coat": true },
-    { "id": "boosted-white", "name": "Boosted white", "description": "A booster (W20, W32, W34 or W35) beside sabino 1 or beside a W variant that is not all-white on its own. More white than the stronger variant gives alone; how much is not fixed. W20 with W5 can give an all-white or nearly all-white horse. W20 with W22 (two W20 copies, one of them carrying the W22 deletion) is usually all white; the paper that found W22 reported such horses as fully white.", "changes_coat": true },
-    { "id": "near-white", "name": "Sabino-white", "description": "Two copies of sabino 1. At least 90 per cent white, and viable.", "changes_coat": true },
-    { "id": "dominant-white", "name": "All white", "description": "White hair over pink skin across the whole body, from birth. Pigment cells never reached the skin, so the other coat genes the horse carries cannot be seen, though they are still inherited. One copy of an all-white W variant does this, with or without a booster beside it. Blue eyes can occur where the loss of pigment reaches the eye, and so much pink skin is sensitive to the sun.", "changes_coat": true },
-    { "id": "homozygote-observed", "name": "Two copies, observed", "description": "Two copies of W15, W19, W20, W32, W34 or W35. Horses with these pairs have been observed and are viable. What they look like is not described.", "changes_coat": true },
+    {
+      "id": "minimal-white",
+      "name": "Little or no white",
+      "description": "One copy of a booster - W20, W32, W34 or W35. Often no white at all, or only ordinary-looking markings; at most a sabino-like pattern. A solid-looking horse can carry one. Their main effect is to add white beside sabino 1, tobiano or a stronger W variant.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "sabino",
+      "name": "Sabino",
+      "description": "One copy of sabino 1. Bold white on the legs, a wide blaze, white on the belly, and jagged or roaned edges. Variable: often flashy, not necessarily very white.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "sabino-like",
+      "name": "Sabino-like white",
+      "description": "One copy of a W variant whose usual effect is a sabino-like pattern: irregular white on the legs, face and body. The amount varies a great deal between horses with the same variant, and W5 can be extensive. W22 here is the W20_22 haplotype: the deletion is always on a chromosome that also carries W20, so one W22 copy is also one W20 copy.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "sabino-to-white",
+      "name": "Sabino-like to all white",
+      "description": "One copy of W6, W10, W15 or W38. Anything from a sabino-like pattern to an all-white horse. W38 is known from one family, with pink skin, small pigmented spots and sometimes blue eyes.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "boosted-white",
+      "name": "Boosted white",
+      "description": "A booster (W20, W32, W34 or W35) beside sabino 1 or beside a W variant that is not all-white on its own. More white than the stronger variant gives alone; how much is not fixed. W20 with W5 can give an all-white or nearly all-white horse. W20 with W22 (two W20 copies, one of them carrying the W22 deletion) is usually all white; the paper that found W22 reported such horses as fully white.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "near-white",
+      "name": "Sabino-white",
+      "description": "Two copies of sabino 1. At least 90 per cent white, and viable.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "birth", "complete": false }
+    },
+    {
+      "id": "dominant-white",
+      "name": "All white",
+      "description": "White hair over pink skin across the whole body, from birth. Pigment cells never reached the skin, so the other coat genes the horse carries cannot be seen, though they are still inherited. One copy of an all-white W variant does this, with or without a booster beside it. Blue eyes can occur where the loss of pigment reaches the eye, and so much pink skin is sensitive to the sun.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "whole" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "birth" }
+    },
+    {
+      "id": "homozygote-observed",
+      "name": "Two copies, observed",
+      "description": "Two copies of W15, W19, W20, W32, W34 or W35. Horses with these pairs have been observed and are viable. What they look like is not described.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
     { "id": "homozygote-not-observed", "name": "Two copies, never observed", "documented": false, "description": "Two copies of the same W variant, where no such horse has been observed. The pair may be lethal to the embryo - most strongly suspected for W1 to W4 - but that is not proven for any of them: these variants are rare, and two carriers may simply never have been bred together.", "changes_coat": true },
     { "id": "compound-undocumented", "name": "Two different variants (not documented)", "documented": false, "description": "Two different variants for which no outcome has been described. Variants at this locus tend to add to each other, and horses carrying several have been found, but nothing can be given for this pair.", "changes_coat": true },
-    { "id": "almost-white", "name": "Nearly all white", "description": "One copy of W37 or W39. W39, known from a single mare, gives a nearly all-white horse with coloured hairs scattered through the body and head. W37 gives bold white on the legs, belly and face, up to nearly all white with small dark patches on the face, and sometimes a blue eye; every horse reported with it also had W35 on the same chromosome, so W37 beside W35 is the pair that has actually been seen.", "changes_coat": true },
-    { "id": "invalid-allele", "name": "Pair with an invalid allele", "documented": false, "description": "A pair that includes W17a or W17b. Those were once listed as two separate variants, but they are two changes always found together on one chromosome, which is the allele W17. They are kept, marked invalid, so that stored data still lines up and nobody adds them back. No outcome is given for them.", "changes_coat": true }
+    {
+      "id": "almost-white",
+      "name": "Nearly all white",
+      "description": "One copy of W37 or W39. W39, known from a single mare, gives a nearly all-white horse with coloured hairs scattered through the body and head. W37 gives bold white on the legs, belly and face, up to nearly all white with small dark patches on the face, and sometimes a blue eye; every horse reported with it also had W35 on the same chromosome, so W37 beside W35 is the pair that has actually been seen.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "birth", "complete": false }
+    },
+    { "id": "invalid-allele", "name": "Pair with an invalid allele", "documented": false, "description": "A pair that includes W17a or W17b. Those were once listed as two separate variants, but they are two changes always found together on one chromosome, which is the allele W17. They are kept, marked invalid, so that stored data still lines up and nobody adds them back. No outcome is given for them.", "changes_coat": true },
+    { "id": "combined-copy-undocumented", "name": "Pair with a copy carrying several variants (not documented)", "documented": false, "description": "A pair in which one copy carries more than one variant on the same chromosome. Horses with such copies have been found, but no outcome has been described for the copy as a unit, so nothing can be given for the pair.", "changes_coat": true }
   ],
   "genotypes": [
     { "alleles": ["N", "N"], "phenotype": "wild" },
@@ -779,7 +866,7 @@
     { "alleles": ["W4", "W11"], "phenotype": "compound-undocumented" },
     { "alleles": ["W4", "W9"], "phenotype": "compound-undocumented" },
     { "alleles": ["W4", "W2"], "phenotype": "compound-undocumented" },
-    { "alleles": ["W4", "W4"], "phenotype": "homozygote-not-observed" },
+    { "alleles": ["W4", "W4"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
     { "alleles": ["W22", "N"], "phenotype": "sabino-like" },
     { "alleles": ["W22", "W34"], "phenotype": "boosted-white" },
     { "alleles": ["W22", "W32"], "phenotype": "boosted-white" },
@@ -818,36 +905,36 @@
     { "alleles": ["W22", "W9"], "phenotype": "compound-undocumented" },
     { "alleles": ["W22", "W2"], "phenotype": "compound-undocumented" },
     { "alleles": ["W22", "W4"], "phenotype": "compound-undocumented" },
-    { "alleles": ["W22", "W22"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W2", "W2"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W9", "W9"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W11", "W11"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W14", "W14"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W17", "W17"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W24", "W24"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W13", "W13"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W23", "W23"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W1", "W1"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W3", "W3"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W7", "W7"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W16", "W16"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W25", "W25"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W27", "W27"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W30", "W30"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W39", "W39"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W10", "W10"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W5", "W5"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W6", "W6"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W8", "W8"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W12", "W12"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W18", "W18"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W21", "W21"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W26", "W26"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W28", "W28"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W31", "W31"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W33", "W33"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W37", "W37"], "phenotype": "homozygote-not-observed" },
-    { "alleles": ["W38", "W38"], "phenotype": "homozygote-not-observed" },
+    { "alleles": ["W22", "W22"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W2", "W2"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W9", "W9"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W11", "W11"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W14", "W14"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W17", "W17"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W24", "W24"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W13", "W13"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W23", "W23"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W1", "W1"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W3", "W3"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W7", "W7"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W16", "W16"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W25", "W25"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W27", "W27"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W30", "W30"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W39", "W39"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W10", "W10"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W5", "W5"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W6", "W6"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W8", "W8"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W12", "W12"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W18", "W18"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W21", "W21"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W26", "W26"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W28", "W28"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W31", "W31"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W33", "W33"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W37", "W37"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
+    { "alleles": ["W38", "W38"], "phenotype": "homozygote-not-observed", "suspected_nonviable": true },
     { "alleles": ["W17a", "W22"], "phenotype": "invalid-allele" },
     { "alleles": ["W17a", "W4"], "phenotype": "invalid-allele" },
     { "alleles": ["W17a", "W2"], "phenotype": "invalid-allele" },
@@ -928,159 +1015,490 @@
     { "alleles": ["W17b", "W34"], "phenotype": "invalid-allele" },
     { "alleles": ["W17b", "N"], "phenotype": "invalid-allele" },
     { "alleles": ["W17b", "W17a"], "phenotype": "invalid-allele" },
-    { "alleles": ["W17b", "W17b"], "phenotype": "invalid-allele" }
+    { "alleles": ["W17b", "W17b"], "phenotype": "invalid-allele" },
+    { "alleles": ["W35_W37", "W22"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W4"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W2"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W9"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W11"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W14"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W17"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W24"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W13"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W23"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W3"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W7"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W16"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W25"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W27"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W30"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W39"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W10"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W5"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W6"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W8"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W12"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W18"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W21"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W26"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W28"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W31"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W33"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W38"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W15"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W19"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "SB1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W20"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W32"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W34"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "N"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W35_W37", "W17a"], "phenotype": "invalid-allele" },
+    { "alleles": ["W35_W37", "W17b"], "phenotype": "invalid-allele" },
+    { "alleles": ["W35_W37", "W35_W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W22"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W4"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W2"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W9"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W11"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W14"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W17"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W24"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W13"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W23"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W3"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W7"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W16"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W25"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W27"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W30"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W39"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W10"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W5"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W6"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W8"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W12"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W18"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W21"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W26"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W28"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W31"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W33"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W38"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W15"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W19"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "SB1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W20"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W32"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W34"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "N"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W17a"], "phenotype": "invalid-allele" },
+    { "alleles": ["W19_W34_W35", "W17b"], "phenotype": "invalid-allele" },
+    { "alleles": ["W19_W34_W35", "W35_W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W19_W34_W35", "W19_W34_W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W22"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W4"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W2"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W9"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W11"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W14"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W17"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W24"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W13"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W23"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W3"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W7"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W16"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W25"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W27"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W30"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W39"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W10"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W5"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W6"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W8"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W12"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W18"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W21"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W26"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W28"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W31"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W33"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W38"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W15"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W19"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "SB1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W20"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W32"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W34"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "N"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W17a"], "phenotype": "invalid-allele" },
+    { "alleles": ["W32_W35", "W17b"], "phenotype": "invalid-allele" },
+    { "alleles": ["W32_W35", "W35_W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W19_W34_W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["W32_W35", "W32_W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W22"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W4"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W2"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W9"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W11"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W14"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W17"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W24"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W13"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W23"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W3"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W7"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W16"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W25"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W27"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W30"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W39"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W10"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W5"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W6"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W8"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W12"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W18"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W21"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W26"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W28"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W31"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W33"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W38"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W15"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W19"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "SB1"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W20"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W32"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W34"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "N"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W17a"], "phenotype": "invalid-allele" },
+    { "alleles": ["SB1_W32", "W17b"], "phenotype": "invalid-allele" },
+    { "alleles": ["SB1_W32", "W35_W37"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W19_W34_W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "W32_W35"], "phenotype": "combined-copy-undocumented" },
+    { "alleles": ["SB1_W32", "SB1_W32"], "phenotype": "combined-copy-undocumented" }
+  ],
+  "seed_values": [
+    { "id": "expression", "name": "Strength of expression", "description": "Where this copy falls within the range of white that its own variant is known to give: 0 the least, 1 the most. A model: nothing measured corresponds to it, and the starting spread and the drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["W22", "W4", "W2", "W9", "W11", "W14", "W17", "W24", "W13", "W23", "W1", "W3", "W7", "W16", "W25", "W27", "W30", "W39", "W10", "W5", "W6", "W8", "W12", "W18", "W21", "W26", "W28", "W31", "W33", "W37", "W38", "W15", "W19", "SB1", "W20", "W35", "W32", "W34", "W35_W37", "W19_W34_W35", "W32_W35", "SB1_W32"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.2 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" },
+    { "id": "layout", "name": "Layout of the white areas", "description": "Stands for where this copy's white areas fall. Two horses with the same number have the same layout. A model: nothing measured corresponds to it; the chance of a new layout at each passing-on is ours.", "evidence": "abstracted", "kind": "pattern", "on": ["W22", "W4", "W2", "W9", "W11", "W14", "W17", "W24", "W13", "W23", "W1", "W3", "W7", "W16", "W25", "W27", "W30", "W39", "W10", "W5", "W6", "W8", "W12", "W18", "W21", "W26", "W28", "W31", "W33", "W37", "W38", "W15", "W19", "SB1", "W20", "W35", "W32", "W34", "W35_W37", "W19_W34_W35", "W32_W35", "SB1_W32"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.05 }, "combine": "first" }
   ],
   "frequencies": [
     {
-      "population": "Andalusian (allele frequency of W20 0.011, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Andalusian",
+      "breed": "andalusian",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.011 },
+        { "allele": "N", "frequency": 0.989 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.0121 },
         { "alleles": ["W20", "N"], "percent": 2.1758 },
         { "alleles": ["N", "N"], "percent": 97.8121 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.011, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Appaloosa (allele frequency of W20 0.18, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Appaloosa",
+      "breed": "appaloosa",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.18 },
+        { "allele": "N", "frequency": 0.82 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 3.24 },
         { "alleles": ["W20", "N"], "percent": 29.52 },
         { "alleles": ["N", "N"], "percent": 67.24 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.18, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Arabian (allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Arabian",
+      "breed": "arabian",
       "evidence": "published",
+      "alleles": [
+        { "allele": "N", "frequency": 1.0 }
+      ],
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Connemara Pony (allele frequency of W20 0.12, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Connemara Pony",
+      "breed": "connemara_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.12 },
+        { "allele": "N", "frequency": 0.88 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 1.44 },
         { "alleles": ["W20", "N"], "percent": 21.12 },
         { "alleles": ["N", "N"], "percent": 77.44 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.12, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Dutch Warmblood (allele frequency of W20 0.26, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Dutch Warmblood",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.26 },
+        { "allele": "N", "frequency": 0.74 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 6.76 },
         { "alleles": ["W20", "N"], "percent": 38.48 },
         { "alleles": ["N", "N"], "percent": 54.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.26, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Hanoverian (allele frequency of W20 0.24, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Hanoverian",
+      "breed": "hanoverian",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.24 },
+        { "allele": "N", "frequency": 0.76 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 5.76 },
         { "alleles": ["W20", "N"], "percent": 36.48 },
         { "alleles": ["N", "N"], "percent": 57.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.24, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Icelandic Horse (allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Icelandic Horse",
+      "breed": "icelandic_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "N", "frequency": 1.0 }
+      ],
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Knabstrupper (allele frequency of W20 0.18, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Knabstrupper",
+      "breed": "knabstrupper",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.18 },
+        { "allele": "N", "frequency": 0.82 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 3.24 },
         { "alleles": ["W20", "N"], "percent": 29.52 },
         { "alleles": ["N", "N"], "percent": 67.24 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.18, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Lusitano (allele frequency of W20 0.049, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Lusitano",
+      "breed": "lusitano",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.049 },
+        { "allele": "N", "frequency": 0.951 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.2401 },
         { "alleles": ["W20", "N"], "percent": 9.3198 },
         { "alleles": ["N", "N"], "percent": 90.4401 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.049, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Morgan Horse (allele frequency of W20 0.092, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Morgan Horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.092 },
+        { "allele": "N", "frequency": 0.908 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.8464 },
         { "alleles": ["W20", "N"], "percent": 16.7072 },
         { "alleles": ["N", "N"], "percent": 82.4464 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.092, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Norwegian Fjord Horse (allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Norwegian Fjord Horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "N", "frequency": 1.0 }
+      ],
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Percheron (allele frequency of W20 0.027, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Percheron",
+      "breed": "percheron",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.027 },
+        { "allele": "N", "frequency": 0.973 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.0729 },
         { "alleles": ["W20", "N"], "percent": 5.2542 },
         { "alleles": ["N", "N"], "percent": 94.6729 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.027, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Pura Raza Espanola (allele frequency of W20 0.025, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Pura Raza Espanola",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.025 },
+        { "allele": "N", "frequency": 0.975 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.0625 },
         { "alleles": ["W20", "N"], "percent": 4.875 },
         { "alleles": ["N", "N"], "percent": 95.0625 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.025, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Rocky Mountain Horse (allele frequency of W20 0.0087, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Rocky Mountain Horse",
+      "breed": "rocky_mountain_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.0087 },
+        { "allele": "N", "frequency": 0.9913 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.0076 },
         { "alleles": ["W20", "N"], "percent": 1.7249 },
-        { "alleles": ["N", "N"], "percent": 98.2675 }
-      ]
+        { "alleles": ["N", "N"], "percent": 98.2676 }
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.0087, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Standardbred (allele frequency of W20 0.026, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Standardbred",
+      "breed": "standardbred",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.026 },
+        { "allele": "N", "frequency": 0.974 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 0.0676 },
         { "alleles": ["W20", "N"], "percent": 5.0648 },
         { "alleles": ["N", "N"], "percent": 94.8676 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.026, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Welsh Pony (allele frequency of W20 0.26, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N)",
+      "population": "Welsh Pony",
+      "breed": "welsh_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "W20", "frequency": 0.26 },
+        { "allele": "N", "frequency": 0.74 }
+      ],
       "genotypes": [
         { "alleles": ["W20", "W20"], "percent": 6.76 },
         { "alleles": ["W20", "N"], "percent": 38.48 },
         { "alleles": ["N", "N"], "percent": 54.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of W20 0.26, W5, W10, W22 and SB1 not found; relatedness-filtered, Avila et al. 2022; genotype shares worked out assuming random mating; W13, W32, W34, W35 and the rest were not tested and are counted as N.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
       "evidence": "estimated",
       "genotypes": [
-        { "alleles": ["W22", "W4"], "percent": 1.0E-4 },
-        { "alleles": ["W22", "W13"], "percent": 4.0E-4 },
-        { "alleles": ["W22", "W23"], "percent": 6.0E-4 },
-        { "alleles": ["W22", "W10"], "percent": 8.0E-4 },
+        { "alleles": ["W22", "W4"], "percent": 0.0001 },
+        { "alleles": ["W22", "W13"], "percent": 0.0004 },
+        { "alleles": ["W22", "W23"], "percent": 0.0006 },
+        { "alleles": ["W22", "W10"], "percent": 0.0008 },
         { "alleles": ["W22", "W5"], "percent": 0.001 },
-        { "alleles": ["W22", "W15"], "percent": 2.0E-4 },
-        { "alleles": ["W22", "W19"], "percent": 2.0E-4 },
-        { "alleles": ["W22", "W31"], "percent": 1.0E-4 },
+        { "alleles": ["W22", "W15"], "percent": 0.0002 },
+        { "alleles": ["W22", "W19"], "percent": 0.0002 },
+        { "alleles": ["W22", "W31"], "percent": 0.0001 },
         { "alleles": ["W22", "W3"], "percent": 0 },
         { "alleles": ["W22", "SB1"], "percent": 0.0044 },
         { "alleles": ["W22", "W35"], "percent": 0.018 },
@@ -1089,27 +1507,27 @@
         { "alleles": ["W22", "W34"], "percent": 0.002 },
         { "alleles": ["W22", "N"], "percent": 0.148 },
         { "alleles": ["W4", "W4"], "percent": 0 },
-        { "alleles": ["W4", "W13"], "percent": 2.0E-4 },
-        { "alleles": ["W4", "W23"], "percent": 2.0E-4 },
-        { "alleles": ["W4", "W10"], "percent": 3.0E-4 },
-        { "alleles": ["W4", "W5"], "percent": 4.0E-4 },
-        { "alleles": ["W4", "W15"], "percent": 1.0E-4 },
-        { "alleles": ["W4", "W19"], "percent": 1.0E-4 },
+        { "alleles": ["W4", "W13"], "percent": 0.0002 },
+        { "alleles": ["W4", "W23"], "percent": 0.0002 },
+        { "alleles": ["W4", "W10"], "percent": 0.0003 },
+        { "alleles": ["W4", "W5"], "percent": 0.0004 },
+        { "alleles": ["W4", "W15"], "percent": 0.0001 },
+        { "alleles": ["W4", "W19"], "percent": 0.0001 },
         { "alleles": ["W4", "W31"], "percent": 0 },
         { "alleles": ["W4", "W3"], "percent": 0 },
         { "alleles": ["W4", "SB1"], "percent": 0.0018 },
         { "alleles": ["W4", "W35"], "percent": 0.0072 },
         { "alleles": ["W4", "W32"], "percent": 0.0028 },
         { "alleles": ["W4", "W20"], "percent": 0.0068 },
-        { "alleles": ["W4", "W34"], "percent": 8.0E-4 },
+        { "alleles": ["W4", "W34"], "percent": 0.0008 },
         { "alleles": ["W4", "N"], "percent": 0.0592 },
         { "alleles": ["W13", "W23"], "percent": 0.0012 },
         { "alleles": ["W13", "W10"], "percent": 0.0016 },
         { "alleles": ["W13", "W5"], "percent": 0.002 },
-        { "alleles": ["W13", "W15"], "percent": 4.0E-4 },
-        { "alleles": ["W13", "W19"], "percent": 4.0E-4 },
-        { "alleles": ["W13", "W31"], "percent": 2.0E-4 },
-        { "alleles": ["W13", "W3"], "percent": 1.0E-4 },
+        { "alleles": ["W13", "W15"], "percent": 0.0004 },
+        { "alleles": ["W13", "W19"], "percent": 0.0004 },
+        { "alleles": ["W13", "W31"], "percent": 0.0002 },
+        { "alleles": ["W13", "W3"], "percent": 0.0001 },
         { "alleles": ["W13", "SB1"], "percent": 0.0088 },
         { "alleles": ["W13", "W35"], "percent": 0.036 },
         { "alleles": ["W13", "W32"], "percent": 0.014 },
@@ -1118,10 +1536,10 @@
         { "alleles": ["W13", "N"], "percent": 0.296 },
         { "alleles": ["W23", "W10"], "percent": 0.0024 },
         { "alleles": ["W23", "W5"], "percent": 0.003 },
-        { "alleles": ["W23", "W15"], "percent": 6.0E-4 },
-        { "alleles": ["W23", "W19"], "percent": 6.0E-4 },
-        { "alleles": ["W23", "W31"], "percent": 3.0E-4 },
-        { "alleles": ["W23", "W3"], "percent": 1.0E-4 },
+        { "alleles": ["W23", "W15"], "percent": 0.0006 },
+        { "alleles": ["W23", "W19"], "percent": 0.0006 },
+        { "alleles": ["W23", "W31"], "percent": 0.0003 },
+        { "alleles": ["W23", "W3"], "percent": 0.0001 },
         { "alleles": ["W23", "SB1"], "percent": 0.0132 },
         { "alleles": ["W23", "W35"], "percent": 0.054 },
         { "alleles": ["W23", "W32"], "percent": 0.021 },
@@ -1129,10 +1547,10 @@
         { "alleles": ["W23", "W34"], "percent": 0.006 },
         { "alleles": ["W23", "N"], "percent": 0.444 },
         { "alleles": ["W10", "W5"], "percent": 0.004 },
-        { "alleles": ["W10", "W15"], "percent": 8.0E-4 },
-        { "alleles": ["W10", "W19"], "percent": 8.0E-4 },
-        { "alleles": ["W10", "W31"], "percent": 4.0E-4 },
-        { "alleles": ["W3", "W10"], "percent": 2.0E-4 },
+        { "alleles": ["W10", "W15"], "percent": 0.0008 },
+        { "alleles": ["W10", "W19"], "percent": 0.0008 },
+        { "alleles": ["W10", "W31"], "percent": 0.0004 },
+        { "alleles": ["W3", "W10"], "percent": 0.0002 },
         { "alleles": ["W10", "SB1"], "percent": 0.0176 },
         { "alleles": ["W10", "W35"], "percent": 0.072 },
         { "alleles": ["W10", "W32"], "percent": 0.028 },
@@ -1141,17 +1559,17 @@
         { "alleles": ["W10", "N"], "percent": 0.592 },
         { "alleles": ["W5", "W15"], "percent": 0.001 },
         { "alleles": ["W5", "W19"], "percent": 0.001 },
-        { "alleles": ["W5", "W31"], "percent": 5.0E-4 },
-        { "alleles": ["W3", "W5"], "percent": 2.0E-4 },
+        { "alleles": ["W5", "W31"], "percent": 0.0005 },
+        { "alleles": ["W3", "W5"], "percent": 0.0002 },
         { "alleles": ["W5", "SB1"], "percent": 0.022 },
         { "alleles": ["W5", "W35"], "percent": 0.09 },
         { "alleles": ["W5", "W32"], "percent": 0.035 },
         { "alleles": ["W5", "W20"], "percent": 0.085 },
         { "alleles": ["W5", "W34"], "percent": 0.01 },
         { "alleles": ["W5", "N"], "percent": 0.7399 },
-        { "alleles": ["W15", "W15"], "percent": 1.0E-4 },
-        { "alleles": ["W15", "W19"], "percent": 2.0E-4 },
-        { "alleles": ["W31", "W15"], "percent": 1.0E-4 },
+        { "alleles": ["W15", "W15"], "percent": 0.0001 },
+        { "alleles": ["W15", "W19"], "percent": 0.0002 },
+        { "alleles": ["W31", "W15"], "percent": 0.0001 },
         { "alleles": ["W3", "W15"], "percent": 0 },
         { "alleles": ["W15", "SB1"], "percent": 0.0044 },
         { "alleles": ["W15", "W35"], "percent": 0.018 },
@@ -1159,8 +1577,8 @@
         { "alleles": ["W15", "W20"], "percent": 0.017 },
         { "alleles": ["W15", "W34"], "percent": 0.002 },
         { "alleles": ["W15", "N"], "percent": 0.148 },
-        { "alleles": ["W19", "W19"], "percent": 1.0E-4 },
-        { "alleles": ["W31", "W19"], "percent": 1.0E-4 },
+        { "alleles": ["W19", "W19"], "percent": 0.0001 },
+        { "alleles": ["W31", "W19"], "percent": 0.0001 },
         { "alleles": ["W3", "W19"], "percent": 0 },
         { "alleles": ["W19", "SB1"], "percent": 0.0044 },
         { "alleles": ["W19", "W35"], "percent": 0.018 },
@@ -1175,11 +1593,11 @@
         { "alleles": ["W31", "W20"], "percent": 0.0085 },
         { "alleles": ["W31", "W34"], "percent": 0.001 },
         { "alleles": ["W31", "N"], "percent": 0.074 },
-        { "alleles": ["W3", "SB1"], "percent": 9.0E-4 },
+        { "alleles": ["W3", "SB1"], "percent": 0.0009 },
         { "alleles": ["W3", "W35"], "percent": 0.0036 },
         { "alleles": ["W3", "W32"], "percent": 0.0014 },
         { "alleles": ["W3", "W20"], "percent": 0.0034 },
-        { "alleles": ["W3", "W34"], "percent": 4.0E-4 },
+        { "alleles": ["W3", "W34"], "percent": 0.0004 },
         { "alleles": ["W3", "N"], "percent": 0.0296 },
         { "alleles": ["SB1", "SB1"], "percent": 0.0484 },
         { "alleles": ["SB1", "W35"], "percent": 0.396 },
@@ -1206,24 +1624,24 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "PMC10854722", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false },
-    { "source": "pubmed", "label": "PMC10854588", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854588/", "verified": false },
-    { "source": "pubmed", "label": "PMC2065884", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2065884/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Sabino 1", "url": "https://vgl.ucdavis.edu/test/sabino-1", "verified": false },
-    { "source": "omia", "label": "OMIA 000209-9796: dominant white, with W20 at NC_009146.3:g.79548220T>C (EquCab3.0)", "url": "https://omia.org/OMIA000209/9796/", "verified": false },
-    { "source": "other", "label": "bioRxiv 678052: W20 and white spotting in American Paint Horses (2020)", "url": "https://www.biorxiv.org/content/10.1101/678052v3.full-text", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Dominant White", "url": "https://vgl.ucdavis.edu/test/dominant-white-horse", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL article: breed distribution and allele frequencies of white variants", "url": "https://vgl.ucdavis.edu/vgl-article/new-publication-vgl-researchers-sheds-light-breed-distribution-and-allele-frequencies", "verified": false },
-    { "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.0030195: W1 to W4", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.0030195", "verified": false },
-    { "source": "pubmed", "label": "PMID 40218308: W37, W38 and W39 (2025)", "url": "https://pubmed.ncbi.nlm.nih.gov/40218308/", "verified": false },
-    { "source": "pubmed", "label": "PMC11987815: W37, W38 and W39 (2025), full text", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11987815/", "verified": false },
-    { "source": "other", "label": "Etalon Diagnostics news: W37, W38 and W39", "url": "https://m.etalondx.com/news-media/etalon-discovers-three-new-KIT-mutations-w37-w38-w39/", "verified": false },
-    { "source": "pubmed", "label": "PMC9367399: white spotting variants across genes", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9367399/", "verified": false },
-    { "source": "other", "label": "Laboklin: Camarillo White (W4)", "url": "https://laboklin.com/en/products/genetics/coat-colour-coat-structure-coat-length/horse/camarillo-white-w4/", "verified": false },
-    { "source": "other", "label": "Animal Genetics: dominant white (W10 in Quarter Horses)", "url": "https://animalgenetics.com/horse-tests/equine-pattern-tests/111-dw/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: APHA white pattern panel (W20 without W22)", "url": "https://vgl.ucdavis.edu/test/apha-white-pattern-panel", "verified": false },
-    { "source": "paper", "label": "Animal Genetics, 10.1111/age.12556: W22 on a W20 background", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/age.12556", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of white-pattern variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
-    { "source": "pubmed", "label": "PMC10671537: white coat in 1,195 Paint Horses by spotting genotype", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10671537/", "verified": false }
+    { "id": "pmc10854722", "source": "pubmed", "label": "PMC10854722", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false },
+    { "id": "pmc10854588", "source": "pubmed", "label": "PMC10854588", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854588/", "verified": false },
+    { "id": "pmc2065884", "source": "pubmed", "label": "PMC2065884", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2065884/", "verified": false },
+    { "id": "ucdavis-sabino-1", "source": "ucdavis-vgl", "label": "UC Davis VGL: Sabino 1", "url": "https://vgl.ucdavis.edu/test/sabino-1", "verified": false },
+    { "id": "omia-000209", "source": "omia", "label": "OMIA 000209-9796: dominant white, with W20 at NC_009146.3:g.79548220T>C (EquCab3.0)", "url": "https://omia.org/OMIA000209/9796/", "verified": false },
+    { "id": "biorxiv-678052", "source": "other", "label": "bioRxiv 678052: W20 and white spotting in American Paint Horses (2020)", "url": "https://www.biorxiv.org/content/10.1101/678052v3.full-text", "verified": false },
+    { "id": "ucdavis-dominant-white", "source": "ucdavis-vgl", "label": "UC Davis VGL: Dominant White", "url": "https://vgl.ucdavis.edu/test/dominant-white-horse", "verified": false },
+    { "id": "ucdavis-new-publication-vgl-researchers", "source": "ucdavis-vgl", "label": "UC Davis VGL article: breed distribution and allele frequencies of white variants", "url": "https://vgl.ucdavis.edu/vgl-article/new-publication-vgl-researchers-sheds-light-breed-distribution-and-allele-frequencies", "verified": false },
+    { "id": "pgen-0030195", "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.0030195: W1 to W4", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.0030195", "verified": false },
+    { "id": "pmid-40218308", "source": "pubmed", "label": "PMID 40218308: W37, W38 and W39 (2025)", "url": "https://pubmed.ncbi.nlm.nih.gov/40218308/", "verified": false },
+    { "id": "pmc11987815", "source": "pubmed", "label": "PMC11987815: W37, W38 and W39 (2025), full text", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11987815/", "verified": false },
+    { "id": "etalondx-etalon-diagnostics-news", "source": "other", "label": "Etalon Diagnostics news: W37, W38 and W39", "url": "https://m.etalondx.com/news-media/etalon-discovers-three-new-KIT-mutations-w37-w38-w39/", "verified": false },
+    { "id": "pmc9367399", "source": "pubmed", "label": "PMC9367399: white spotting variants across genes", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9367399/", "verified": false },
+    { "id": "laboklin-camarillo-white-w4", "source": "other", "label": "Laboklin: Camarillo White (W4)", "url": "https://laboklin.com/en/products/genetics/coat-colour-coat-structure-coat-length/horse/camarillo-white-w4/", "verified": false },
+    { "id": "animalgenetics-animal-genetics-dominant", "source": "other", "label": "Animal Genetics: dominant white (W10 in Quarter Horses)", "url": "https://animalgenetics.com/horse-tests/equine-pattern-tests/111-dw/", "verified": false },
+    { "id": "ucdavis-apha-white-pattern-panel", "source": "ucdavis-vgl", "label": "UC Davis VGL: APHA white pattern panel (W20 without W22)", "url": "https://vgl.ucdavis.edu/test/apha-white-pattern-panel", "verified": false },
+    { "id": "age-12556", "source": "paper", "label": "Animal Genetics, 10.1111/age.12556: W22 on a W20 background", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/age.12556", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of white-pattern variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
+    { "id": "gossett-2023", "source": "pubmed", "label": "PMC10671537: white coat in 1,195 Paint Horses by spotting genotype", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10671537/", "verified": false }
   ]
 }

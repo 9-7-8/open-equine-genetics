@@ -1,26 +1,42 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "roan",
   "species": "horse",
   "name": "Roan (KIT region)",
   "symbol": "KIT",
   "chromosome": "3",
+  "linkage": [
+    { "with": "kit", "separation": { "percent": 0.1, "evidence": "estimated", "basis": "none" }, "note": "Roan is mapped to the KIT region and its own position is not published, so no distance can be worked out; the figure only says the two are inherited together." },
+    { "with": "tobiano", "separation": { "percent": 0.1, "evidence": "estimated", "basis": "none" }, "note": "Roan's own position is not published; it is placed with KIT." }
+  ],
   "evidence": "published",
   "summary": "Classic roan: white hairs mixed evenly with coloured ones over the body, on a base colour it does not change, so a black goes blue roan and a chestnut red roan. The head, lower legs, mane and tail stay fully coloured. Dominant, present from birth, and it does not lighten with age as grey does. It is strongly associated with the KIT region of chromosome 3, but the mutation that causes it has not been identified: laboratories test for linked haplotypes (reported as RN1, RN2 and RN3), which are markers and not proven alleles of KIT, so a roan-looking horse can test negative. Two copies are not lethal - healthy Rn/Rn horses are documented - despite an old claim from Belgian draught records. Described as common in Quarter Horses, Paint Horses, Belgians, Welsh ponies and some other pony and draft breeds, without published figures. Not the leopard complex's varnish roan, nor rabicano or sabino roaning, which can look like it.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": true,
   "alleles": [
-    { "id": "Rn", "name": "Roan", "wild_type": false, "quality": "unverified" },
-    { "id": "rn", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified" }
+    { "id": "Rn", "name": "Roan", "wild_type": false, "quality": "unverified", "aliases": ["RN"] },
+    { "id": "rn", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified", "aliases": ["N"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No white hairs mixed in.", "changes_coat": false },
-    { "id": "roan", "name": "Roan", "description": "White hairs mixed evenly with coloured ones over the body, on a base colour it does not change: blue roan on a black, bay roan on a bay, red roan on a chestnut. The head, lower legs, mane and tail stay fully coloured. How much white shows varies between horses and with the season, and one copy looks the same as two.", "changes_coat": true }
+    {
+      "id": "roan",
+      "name": "Roan",
+      "description": "White hairs mixed evenly with coloured ones over the body, on a base colour it does not change: blue roan on a black, bay roan on a bay, red roan on a chestnut. The head, lower legs, mane and tail stay fully coloured. How much white shows varies between horses and with the season, and one copy looks the same as two.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "interspersed", "where": "body" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["rn", "rn"], "phenotype": "wild" },
     { "alleles": ["Rn", "rn"], "phenotype": "roan" },
     { "alleles": ["Rn", "Rn"], "phenotype": "roan" }
+  ],
+  "seed_values": [
+    { "id": "density", "name": "Density of white hairs", "description": "How thickly this copy mixes white hairs into the body coat: 0 sparsely, 1 thickly. The summary says the amount varies between horses; this number is a model of that, not a measurement, and its starting spread and drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["Rn"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.15 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" }
   ],
   "frequencies": [
     {
@@ -34,10 +50,10 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Roan Zygosity Test", "url": "https://vgl.ucdavis.edu/test/roan", "verified": false },
-    { "source": "pubmed", "label": "PMC7348759: Voss et al. 2020, coat color roan shows association with KIT variants and no evidence of lethality in Icelandic Horses (Genes)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7348759/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "omia", "label": "OMIA 001216-9796: Coat colour, roan", "url": "https://omia.org/OMIA001216/9796/", "verified": false },
-    { "source": "other", "label": "Mad Barn: horse coat colour genetics", "url": "https://madbarn.com/horse-coat-color-genetics/", "verified": false }
+    { "id": "ucdavis-roan", "source": "ucdavis-vgl", "label": "UC Davis VGL: Roan Zygosity Test", "url": "https://vgl.ucdavis.edu/test/roan", "verified": false },
+    { "id": "voss-2020", "source": "pubmed", "label": "PMC7348759: Voss et al. 2020, coat color roan shows association with KIT variants and no evidence of lethality in Icelandic Horses (Genes)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7348759/", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "omia-001216", "source": "omia", "label": "OMIA 001216-9796: Coat colour, roan", "url": "https://omia.org/OMIA001216/9796/", "verified": false },
+    { "id": "madbarn-mad-barn-horse", "source": "other", "label": "Mad Barn: horse coat colour genetics", "url": "https://madbarn.com/horse-coat-color-genetics/", "verified": false }
   ]
 }
