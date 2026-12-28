@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/breed.schema.json",
+  "title": "Open Equine Genetics breed file, format 1",
+  "description": "The shape of one breeds/<id>.json file, as described in knowledge/format.txt, BREEDS. It checks shape only; tools/validate.mjs checks that every pool names a real locus and real pairs, and that pools and strain shares sum to 100.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "species", "name", "country", "scores", "pools", "citations"],
+  "properties": {
+    "format": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "species": { "const": "horse" },
+    "name": { "$ref": "#/$defs/text" },
+    "country": { "$ref": "#/$defs/id" },
+    "description": { "$ref": "#/$defs/text" },
+    "scores": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence", "speed", "jump", "health", "pull"],
+      "properties": {
+        "evidence": { "const": "abstracted" },
+        "speed": { "$ref": "#/$defs/score" },
+        "jump": { "$ref": "#/$defs/score" },
+        "health": { "$ref": "#/$defs/score" },
+        "pull": { "$ref": "#/$defs/score" }
+      }
+    },
+    "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } },
+    "strains": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "share", "pools"],
+        "properties": {
+          "name": { "$ref": "#/$defs/text" },
+          "share": { "$ref": "#/$defs/percent" },
+          "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } }
+        }
+      }
+    },
+    "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" },
+    "pair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/alleleId" } },
+    "percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "oneScore": { "type": "number", "minimum": 1, "maximum": 10 },
+    "score": {
+      "description": "A number from 1 to 10, or [low, high] for a range.",
+      "anyOf": [
+        { "$ref": "#/$defs/oneScore" },
+        { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/oneScore" } }
+      ]
+    },
+    "pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["locus", "evidence", "genotypes"],
+      "properties": {
+        "locus": { "$ref": "#/$defs/id" },
+        "evidence": { "enum": ["published", "estimated"] },
+        "genotypes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["alleles", "percent"],
+            "properties": {
+              "alleles": { "$ref": "#/$defs/pair" },
+              "percent": { "$ref": "#/$defs/percent" }
+            }
+          }
+        }
+      }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "label", "url", "verified"],
+      "properties": {
+        "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] },
+        "label": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "verified": { "type": "boolean" }
+      }
+    }
+  }
+}
