@@ -36,11 +36,11 @@ in Java); what they do is the same.
 
 ### Reading the answers
 
-- An outcome's `phenotype.changes_coat` is false for every outcome that paints nothing,
+- An outcome's `phenotype.changes_coat` is false for every outcome that changes nothing on the coat,
   which includes every outcome of a health locus. It does not mean "healthy".
 - A locus's `affects_eye` (false where the file leaves it out) is true for the nine eye
-  loci (tiger_eye and the eight eye_ loci). Their outcomes change how the eye is drawn,
-  not the hair coat, so their `changes_coat` is false: draw an eye from them by the locus
+  loci (tiger_eye and the eight eye_ loci). Their outcomes change how the eye looks,
+  not the hair coat, so their `changes_coat` is false: find the eye outcomes by the locus
   flag.
 - `condition.severity` is one of `informational`, `impairing`, `lethal_in_early_life`,
   `lethal_at_birth`, `lethal_at_conception`.
@@ -52,6 +52,13 @@ in Java); what they do is the same.
   says how far to trust each part.
 
 ## Sampling, exactly
+
+Two ports give the same horse only when they are given the same random numbers. Each
+port's own default source is different (Python's `random`, Java's `java.util.Random`, a
+`std::mt19937` in C++, a splitmix64 with a fixed seed in C; Rust has no default and always
+takes yours), and most are seeded differently on every run. For a horse that can be
+repeated, or that is the same in two languages, pass your own `rng` and feed it the same
+sequence of numbers.
 
 So that every port draws the same horse from the same random numbers:
 

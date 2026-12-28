@@ -40,7 +40,8 @@ for locus, o in db.outcomes(horse.genotype).items():
 ```
 
 The other languages do the same with their own spelling; [apis/README.md](apis/README.md)
-lists every call.
+lists every call. A random horse is the same in two readers, or on two runs, only if you
+pass your own random source: each reader's default one is different.
 
 ## How far to trust it
 
@@ -60,6 +61,14 @@ is verified.
 
 What is known to be wrong or unproven is listed in
 [knowledge/known-issues.txt](knowledge/known-issues.txt).
+
+## Versions
+
+A version is a git tag. `v0.1.0` is the baseline: the data as it stood before the file
+format's first review. Until `v1.0.0` the format may still change; pin a tag or a commit,
+and move to a newer one deliberately. The first number changes when an id or the meaning
+of a field changes, the second when loci, alleles, breeds or fields are added, the third
+for corrections.
 
 ## Abstracted genes
 
