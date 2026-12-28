@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Checks every genes/*.json against schema/gene.schema.json and every breeds/*.json
-// against schema/breed.schema.json. Needs Node 22 or newer, no packages.
+// Checks every genes/*.json against schema/gene.schema.json, every breeds/*.json
+// against schema/breed.schema.json and every names/*.json against
+// schema/names.schema.json. Needs Node 22 or newer, no packages.
 //
 //   node tools/check-schema.mjs            the files of this repository
 //   node tools/check-schema.mjs <folder>   a folder holding genes/ and breeds/ (the
@@ -112,9 +113,14 @@ function check(schema, value, path, rootSchema) {
 
 const problems = [];
 const counts = {};
-for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "breed.schema.json"]]) {
+for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "breed.schema.json"], ["names", "names.schema.json"]]) {
   const schema = JSON.parse(readFileSync(join(repo, "schema", schemaFile), "utf8"));
-  const files = readdirSync(join(dataRoot, folder)).filter((f) => f.endsWith(".json")).sort();
+  let files = [];
+  try {
+    files = readdirSync(join(dataRoot, folder)).filter((f) => f.endsWith(".json")).sort();
+  } catch {
+    if (folder !== "names") throw new Error(`no ${folder}/ folder in ${dataRoot}`);
+  }
   counts[folder] = files.length;
   for (const file of files) {
     let value;
@@ -125,13 +131,13 @@ for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "b
       continue;
     }
     for (const p of check(schema, value, "", schema)) problems.push(`${folder}/${file}${p.startsWith(":") ? "" : " "}${p.replace(/^\./, "")}`);
-    if (typeof value?.id === "string" && `${value.id}.json` !== file) problems.push(`${folder}/${file}: id "${value.id}" does not match the file name`);
+    if (folder !== "names" && typeof value?.id === "string" && `${value.id}.json` !== file) problems.push(`${folder}/${file}: id "${value.id}" does not match the file name`);
   }
 }
 
 if (problems.length) {
   console.log(problems.join("\n"));
-  console.log(`\n${problems.length} problem(s) against the schemas in ${counts.genes} gene files and ${counts.breeds} breed files`);
+  console.log(`\n${problems.length} problem(s) against the schemas in ${counts.genes} gene files, ${counts.breeds} breed files and ${counts.names} names file(s)`);
   process.exit(1);
 }
-console.log(`OK - ${counts.genes} gene files and ${counts.breeds} breed files fit their schemas`);
+console.log(`OK - ${counts.genes} gene files, ${counts.breeds} breed files and ${counts.names} names file(s) fit their schemas`);

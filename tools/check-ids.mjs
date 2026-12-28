@@ -4,8 +4,11 @@
 //   - every locus the tag had is still there, under the same id and file name;
 //   - each locus's allele ids start with the tag's allele ids, in the tag's order
 //     (new alleles may only be appended at the end);
-//   - every breed the tag had is still there, under the same id and file name.
-// New loci, new breeds and appended alleles are fine.
+//   - every breed the tag had is still there, under the same id and file name;
+//   - where the tag's gene file is format 3 or later: every phenotype id, condition id,
+//     seed-value id and citation id it had is still there (rule 7; these may be
+//     reordered, not removed or renamed).
+// New loci, new breeds, appended alleles and new ids of the other kinds are fine.
 //
 //   node tools/check-ids.mjs                  against every tag named v*
 //   node tools/check-ids.mjs v0.1.0           against the tags (or commits) named
@@ -71,13 +74,21 @@ for (const ref of refs) {
             (moved >= 0 ? `now at place ${moved + 1} (reordered)` : `now ${after[i] === undefined ? "missing" : `"${after[i]}"`} (removed or renamed)`),
         );
       }
+      // Rule 7 holds from the first tagged version in format 3 on.
+      if (!(was.format >= 3)) continue;
+      for (const [field, kind] of [["phenotypes", "phenotype"], ["conditions", "condition"], ["seed_values", "seed value"], ["citations", "citation"]]) {
+        const still = new Set((is[field] ?? []).map((x) => x.id));
+        for (const x of was[field] ?? []) {
+          if (x.id !== undefined && !still.has(x.id)) problems.push(`${folder}/${file}: ${kind} "${x.id}" of ${ref} is gone (removed or renamed)`);
+        }
+      }
     }
   }
 }
 
 if (problems.length) {
   console.log(problems.join("\n"));
-  console.log(`\n${problems.length} problem(s): an id that a tagged version published must stay, in its place. Append new alleles at the end.`);
+  console.log(`\n${problems.length} problem(s): an id that a tagged version published must stay, and an allele must stay in its place. Append new alleles at the end.`);
   process.exit(1);
 }
-console.log(`OK - no locus, allele or breed id of ${refs.join(", ")} was removed, renamed or reordered (${compared} files compared)`);
+console.log(`OK - no locus, allele, breed or other permanent id of ${refs.join(", ")} was removed, renamed or reordered (${compared} files compared)`);
