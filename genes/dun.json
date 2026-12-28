@@ -1,23 +1,42 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "dun",
   "species": "horse",
   "name": "Dun",
   "symbol": "TBX3",
+  "aliases": ["dun dilution"],
   "chromosome": "8",
   "evidence": "published",
   "summary": "Dun is a coat dilution controlled by regulatory variants at TBX3 on chromosome 8, with three alleles in one dominance order: D over nd1 over nd2 (the ids here are D, d1 and d2). D, the ancestral allele, lightens both red and black pigment on the body while largely sparing the head, lower legs, mane and tail, and adds darker primitive markings: a dorsal stripe and, variably, leg bars, shoulder stripes, a face mask and cobwebbing on the forehead. It gives red dun on a chestnut, bay dun on a bay and grullo on a black. One copy is enough, and two copies look no different. nd1 does not dilute but may still show primitive markings; it differs from D by one base, G>T, 1,066 bases into a 1.6 kb regulatory sequence downstream of TBX3 (written chr8:18,227,267+1,066G>T on EquCab2.0; on EquCab3.0 OMIA gives the nd1 haplotype as NC_009151.3:g.[20665796_20665797insCCTTCTGGC;20665807_20665808ins[1610]]); nd2, a 1,617 base-pair deletion of that same sequence, neither dilutes nor marks. So primitive markings alone do not prove a horse is dun. The dilution comes from pigment being laid down unevenly within each hair. The non-dun alleles change where and how much TBX3 is expressed in the hair follicle and leave the protein intact. D and nd1 both predate domestication; nd2 is thought to be more recent, and most modern domestic horses are non-dun. Dun is described as frequent in Nordic ponies, Highland Ponies, Icelandic Horses, Koniks, Przewalski-derived populations and many draft and pony breeds, and rare or absent in many hot-blooded breeds; no per-breed figure was given. No effect on build, performance or health is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": true,
   "alleles": [
     { "id": "D", "name": "Dun (D)", "wild_type": true, "quality": "unverified" },
-    { "id": "d1", "name": "Non-dun 1 (nd1; G>T in the 1.6 kb sequence below TBX3)", "wild_type": false, "quality": "unverified" },
-    { "id": "d2", "name": "Non-dun 2 (nd2)", "wild_type": false, "quality": "unverified" }
+    { "id": "d1", "name": "Non-dun 1 (nd1; G>T in the 1.6 kb sequence below TBX3)", "wild_type": false, "quality": "unverified", "aliases": ["nd1"] },
+    { "id": "d2", "name": "Non-dun 2 (nd2)", "wild_type": false, "quality": "unverified", "aliases": ["nd2"] }
   ],
   "phenotypes": [
     { "id": "non-dun", "name": "Non-dun, unmarked", "description": "No dilution and no primitive markings from this locus. A dorsal stripe can still appear through countershading, which is not this locus.", "changes_coat": false },
-    { "id": "primitive-marks", "name": "Non-dun, may show primitive markings", "description": "No dilution: the horse is its base colour. It may still show a dorsal stripe, leg barring and other primitive markings, though not every such horse does; a horse with two nd1 copies may show them more consistently than one with nd1 and nd2, which has not been measured. nd1 is dominant over nd2, so one copy is enough.", "changes_coat": true },
-    { "id": "dun", "name": "Dun", "description": "Both red and black pigment are lightened on the body, while the head, lower legs, mane and tail are largely spared. A chestnut becomes a sandy red dun with a more saturated mane and tail, a bay becomes a bay dun with dark points, and a black becomes a slate or mouse-grey grullo. Darker primitive markings come with it - a dorsal stripe and, variably, leg bars, shoulder stripes, a face mask and cobwebbing on the forehead - and their strength and completeness differ from horse to horse. One D copy gives the whole effect; two copies look the same.", "changes_coat": true }
+    {
+      "id": "primitive-marks",
+      "name": "Non-dun, may show primitive markings",
+      "description": "No dilution: the horse is its base colour. It may still show a dorsal stripe, leg barring and other primitive markings, though not every such horse does; a horse with two nd1 copies may show them more consistently than one with nd1 and nd2, which has not been measured. nd1 is dominant over nd2, so one copy is enough.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "marks" }
+      ]
+    },
+    {
+      "id": "dun",
+      "name": "Dun",
+      "description": "Both red and black pigment are lightened on the body, while the head, lower legs, mane and tail are largely spared. A chestnut becomes a sandy red dun with a more saturated mane and tail, a bay becomes a bay dun with dark points, and a black becomes a slate or mouse-grey grullo. Darker primitive markings come with it - a dorsal stripe and, variably, leg bars, shoulder stripes, a face mask and cobwebbing on the forehead - and their strength and completeness differ from horse to horse. One D copy gives the whole effect; two copies look the same.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "dilutes", "degree": "partial", "where": "body" },
+        { "pigment": "both", "action": "marks" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["d2", "d2"], "phenotype": "non-dun" },
@@ -27,20 +46,40 @@
     { "alleles": ["D", "d1"], "phenotype": "dun" },
     { "alleles": ["D", "D"], "phenotype": "dun" }
   ],
+  "seed_values": [
+    { "id": "marking_strength", "name": "Strength of the primitive markings", "description": "How boldly this copy lays down the dorsal stripe, leg bars and other primitive markings: 0 barely, 1 boldly. The file's summary says the markings vary from horse to horse; this number is a model of that, not a measurement, and its starting spread and drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["D", "d1"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.2 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" }
+  ],
   "frequencies": [
     {
-      "population": "Norwegian Fjord (allele frequency of D 1.00, Avila et al. 2022)",
+      "population": "Norwegian Fjord",
+      "breed": "fjord",
       "evidence": "published",
+      "alleles": [
+        { "allele": "D", "frequency": 1.0 }
+      ],
       "genotypes": [
         { "alleles": ["D", "D"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2022,
+      "note": "Allele frequency of D 1.00, Avila et al. 2022.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Gypsy Vanner (allele frequency of nd2 1.00, Avila et al. 2022)",
+      "population": "Gypsy Vanner",
+      "breed": "gypsy_vanner",
       "evidence": "published",
+      "alleles": [
+        { "allele": "D", "frequency": 0.0 },
+        { "allele": "d2", "frequency": 1.0 }
+      ],
       "genotypes": [
         { "alleles": ["d2", "d2"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2022,
+      "note": "Allele frequency of nd2 1.00, Avila et al. 2022.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
@@ -56,19 +95,19 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Imsland et al., PMC4731265", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4731265/", "verified": false },
-    { "source": "pubmed", "label": "PMC8796118", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8796118/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Dun Dilution", "url": "https://vgl.ucdavis.edu/test/dun-horse", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "omia", "label": "OMIA 001972-9796: Dun", "url": "https://omia.org/OMIA001972/9796/", "verified": false },
-    { "source": "other", "label": "University of Kentucky Gluck Equine Research Center: color testing", "url": "https://gluck.mgcafe.uky.edu/color-testing", "verified": false },
-    { "source": "other", "label": "Uppsala University news (2015): genetics of camouflage and the dun pattern in horses", "url": "https://www.uu.se/en/news/2015/2015-12-21-genetics-of-camouflage-and-the-dun-pattern-in-horses", "verified": false },
-    { "source": "other", "label": "Uppsala University press release (2015): a horse of a different colour", "url": "https://www.uu.se/en/press/press-releases/2015/2015-12-21-a-horse-of-a-different-colour-genetics-of-camouflage-and-the-dun-pattern", "verified": false },
-    { "source": "other", "label": "HudsonAlpha, Barsh lab: evolution", "url": "https://www.hudsonalpha.org/faculty/greg-barsh/lab/evolution/", "verified": false },
-    { "source": "other", "label": "Mad Barn research summary: TBX3 expression in dun Mongolian horses with and without Bider markings", "url": "https://madbarn.com/research/differential-expression-and-analysis-of-tbx3-gene-in-skin-tissues-of-dun-mongolian-horses-with-and-without-bider-markings/", "verified": false },
-    { "source": "other", "label": "Equine Genetics Research Centre: dun, nd1, nd2", "url": "https://equinegeneticsresearchcentre.horse/coat-colour-and-pattern-testing-2/dun-nd1-nd2/", "verified": false },
-    { "source": "paper", "label": "Wiadomosci Zootechniczne 2018 (4), art. 3: dun alleles and the nd1 SNP", "url": "https://wz.iz.edu.pl/files/WZ_2018_4_art03_en.pdf", "verified": false },
-    { "source": "paper", "label": "Slovenian Veterinary Research, article 1810: the nd1 SNP", "url": "https://www.slovetres.si/index.php/SVR/article/download/1810/682/7405", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
+    { "id": "imsland-2016", "source": "pubmed", "label": "Imsland et al., PMC4731265", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4731265/", "verified": false },
+    { "id": "pmc8796118", "source": "pubmed", "label": "PMC8796118", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8796118/", "verified": false },
+    { "id": "ucdavis-dun", "source": "ucdavis-vgl", "label": "UC Davis VGL: Dun Dilution", "url": "https://vgl.ucdavis.edu/test/dun-horse", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "omia-001972", "source": "omia", "label": "OMIA 001972-9796: Dun", "url": "https://omia.org/OMIA001972/9796/", "verified": false },
+    { "id": "gluck-university-kentucky-equine", "source": "other", "label": "University of Kentucky Gluck Equine Research Center: color testing", "url": "https://gluck.mgcafe.uky.edu/color-testing", "verified": false },
+    { "id": "uu-uppsala-university-news", "source": "other", "label": "Uppsala University news (2015): genetics of camouflage and the dun pattern in horses", "url": "https://www.uu.se/en/news/2015/2015-12-21-genetics-of-camouflage-and-the-dun-pattern-in-horses", "verified": false },
+    { "id": "uu-uppsala-university-press", "source": "other", "label": "Uppsala University press release (2015): a horse of a different colour", "url": "https://www.uu.se/en/press/press-releases/2015/2015-12-21-a-horse-of-a-different-colour-genetics-of-camouflage-and-the-dun-pattern", "verified": false },
+    { "id": "hudsonalpha-barsh-lab-evolution", "source": "other", "label": "HudsonAlpha, Barsh lab: evolution", "url": "https://www.hudsonalpha.org/faculty/greg-barsh/lab/evolution/", "verified": false },
+    { "id": "madbarn-mad-barn-research", "source": "other", "label": "Mad Barn research summary: TBX3 expression in dun Mongolian horses with and without Bider markings", "url": "https://madbarn.com/research/differential-expression-and-analysis-of-tbx3-gene-in-skin-tissues-of-dun-mongolian-horses-with-and-without-bider-markings/", "verified": false },
+    { "id": "equinegeneticsresearchcentre-equine-genetics-research", "source": "other", "label": "Equine Genetics Research Centre: dun, nd1, nd2", "url": "https://equinegeneticsresearchcentre.horse/coat-colour-and-pattern-testing-2/dun-nd1-nd2/", "verified": false },
+    { "id": "wz-wiadomosci-zootechniczne-2018", "source": "paper", "label": "Wiadomosci Zootechniczne 2018 (4), art. 3: dun alleles and the nd1 SNP", "url": "https://wz.iz.edu.pl/files/WZ_2018_4_art03_en.pdf", "verified": false },
+    { "id": "slovetres-slovenian-veterinary-research", "source": "paper", "label": "Slovenian Veterinary Research, article 1810: the nd1 SNP", "url": "https://www.slovetres.si/index.php/SVR/article/download/1810/682/7405", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
   ]
 }
