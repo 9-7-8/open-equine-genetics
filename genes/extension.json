@@ -1,22 +1,33 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "extension",
   "species": "horse",
   "name": "Extension",
   "symbol": "MC1R",
+  "aliases": ["red factor", "melanocortin 1 receptor"],
   "chromosome": "3",
+  "position": { "assembly": "EquCab3.0", "chromosome": "3", "start": 36979560, "end": 36979562, "note": "The two red-factor changes, c.248C>T and c.250G>A; not the span of the gene." },
   "evidence": "published",
   "summary": "Extension, the melanocortin 1 receptor (MC1R), also called red factor: whether the horse can make black pigment at all. One working copy, E, is enough: the horse is black, bay or another black-based colour, as agouti decides. Two recessive copies - e, the common red allele, or the rarer ea, in any combination - leave only red pigment in the coat, a chestnut (sorrel), and hide the agouti genotype, which is still passed on. Skin and eyes keep their pigment: a chestnut can have dark skin and dark eyes. Both red alleles are single-base changes in exon 1, two bases apart: e is c.248C>T (g.36979560C>T on chromosome 3, EquCab3.0; older papers call it C901T) and ea is c.250G>A (g.36979562G>A). A test that looks only at the e site can miss ea. An E/E horse cannot have a chestnut foal. The red allele e was found in all 28 breeds of one large survey; ea was found in the Knabstrupper, Paint Horse, Percheron and Quarter Horse, and is reported particularly in Belgian Draft horses. e is described as common in Haflingers, Suffolks, Belgians, many pony breeds and some gaited breeds, and ea as much rarer; no per-breed figure was given. Blood bay, liver bay and seal brown are shades or looks of black-based horses, not alleles of this locus; no dosage effect of E is established - an E/E bay is not reliably darker than an E/e bay, and such differences are put down to polygenic shade, sooty, nutrition, season and age. No effect on build or performance is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": true,
   "alleles": [
     { "id": "E", "name": "Extension (E)", "wild_type": true, "quality": "unverified" },
-    { "id": "e", "name": "Red factor (e; c.248C>T, p.Ser83Phe)", "wild_type": false, "quality": "unverified" },
-    { "id": "ea", "name": "Alternate red factor (ea; c.250G>A, p.Asp84Asn)", "wild_type": false, "quality": "unverified" }
+    { "id": "e", "name": "Red factor (e; c.248C>T, p.Ser83Phe)", "wild_type": false, "quality": "unverified", "aliases": ["C901T"], "cites": ["omia-001199"] },
+    { "id": "ea", "name": "Alternate red factor (ea; c.250G>A, p.Asp84Asn)", "wild_type": false, "quality": "unverified", "cites": ["omia-001199"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "At least one E. Black pigment can be made; whether it covers the body or only the points is agouti's business.", "changes_coat": false },
-    { "id": "chestnut", "name": "Chestnut", "description": "Two recessive red alleles, e or ea in any combination. No black pigment in the coat: the horse is chestnut (sorrel) with a red mane and tail, whatever its agouti genotype.", "changes_coat": true }
+    {
+      "id": "chestnut",
+      "name": "Chestnut",
+      "description": "Two recessive red alleles, e or ea in any combination. No black pigment in the coat: the horse is chestnut (sorrel) with a red mane and tail, whatever its agouti genotype.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "eumelanin", "action": "removes" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["e", "e"], "phenotype": "chestnut" },
@@ -28,13 +39,23 @@
   ],
   "frequencies": [
     {
-      "population": "Pony of the Americas (allele frequency of e 0.76, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Pony of the Americas",
+      "breed": "pony_of_the_americas",
       "evidence": "published",
+      "alleles": [
+        { "allele": "E", "frequency": 0.24 },
+        { "allele": "e", "frequency": 0.76 }
+      ],
       "genotypes": [
         { "alleles": ["e", "e"], "percent": 57.76 },
         { "alleles": ["e", "E"], "percent": 36.48 },
         { "alleles": ["E", "E"], "percent": 5.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of e 0.76, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
@@ -47,18 +68,18 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372: coat colour alleles across 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
-    { "source": "pubmed", "label": "PMC7349280", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7349280/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Red Factor", "url": "https://vgl.ucdavis.edu/test/red-factor-horse", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Agouti", "url": "https://vgl.ucdavis.edu/test/agouti-horse", "verified": false },
-    { "source": "other", "label": "Equine Colors: bay", "url": "https://equinecolors.com/bay/", "verified": false },
-    { "source": "other", "label": "Equine Tapestry: base colour variation, mealy and seal brown", "url": "https://www.equinetapestry.blog/base-color-variation-mealy-and-seal-brown/", "verified": false },
-    { "source": "other", "label": "BAPSH: agouti locus and bay, black, seal brown", "url": "https://bapsh.co.uk/pre-coat-colours-their-genetic-inheritance/agouti-locus-and-bay-black-seal-brown/", "verified": false },
-    { "source": "other", "label": "Breeding-back blog: wild horses, bay, wild-type bay and seal brown", "url": "http://breedingback.blogspot.com/2021/12/wild-horses-bay-wildtype-bay-seal-brown.html", "verified": false },
-    { "source": "other", "label": "Joyful Equestrian: blood bay", "url": "https://www.joyfulequestrian.com/blood-bay-horse/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: horse DNA tests", "url": "https://vgl.ucdavis.edu/dna-tests/horse", "verified": false },
-    { "source": "omia", "label": "OMIA 001199-9796: coat colour, chestnut (MC1R e and ea)", "url": "https://omia.org/OMIA001199/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMC9558981: MC1R and pigment in skin and eyes", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558981/", "verified": false }
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372: coat colour alleles across 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
+    { "id": "brooks-2020", "source": "pubmed", "label": "PMC7349280", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7349280/", "verified": false },
+    { "id": "ucdavis-red-factor", "source": "ucdavis-vgl", "label": "UC Davis VGL: Red Factor", "url": "https://vgl.ucdavis.edu/test/red-factor-horse", "verified": false },
+    { "id": "ucdavis-agouti", "source": "ucdavis-vgl", "label": "UC Davis VGL: Agouti", "url": "https://vgl.ucdavis.edu/test/agouti-horse", "verified": false },
+    { "id": "equinecolors-equine-colors-bay", "source": "other", "label": "Equine Colors: bay", "url": "https://equinecolors.com/bay/", "verified": false },
+    { "id": "equinetapestry-equine-tapestry-base", "source": "other", "label": "Equine Tapestry: base colour variation, mealy and seal brown", "url": "https://www.equinetapestry.blog/base-color-variation-mealy-and-seal-brown/", "verified": false },
+    { "id": "bapsh-agouti-locus-bay", "source": "other", "label": "BAPSH: agouti locus and bay, black, seal brown", "url": "https://bapsh.co.uk/pre-coat-colours-their-genetic-inheritance/agouti-locus-and-bay-black-seal-brown/", "verified": false },
+    { "id": "breedingback-breeding-back-blog", "source": "other", "label": "Breeding-back blog: wild horses, bay, wild-type bay and seal brown", "url": "http://breedingback.blogspot.com/2021/12/wild-horses-bay-wildtype-bay-seal-brown.html", "verified": false },
+    { "id": "joyfulequestrian-joyful-equestrian-blood", "source": "other", "label": "Joyful Equestrian: blood bay", "url": "https://www.joyfulequestrian.com/blood-bay-horse/", "verified": false },
+    { "id": "ucdavis-horse", "source": "ucdavis-vgl", "label": "UC Davis VGL: horse DNA tests", "url": "https://vgl.ucdavis.edu/dna-tests/horse", "verified": false },
+    { "id": "omia-001199", "source": "omia", "label": "OMIA 001199-9796: coat colour, chestnut (MC1R e and ea)", "url": "https://omia.org/OMIA001199/9796/", "verified": false },
+    { "id": "pmc9558981", "source": "pubmed", "label": "PMC9558981: MC1R and pigment in skin and eyes", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558981/", "verified": false }
   ]
 }
