@@ -4,7 +4,7 @@ Written 2026-10-12 for whoever maintains this folder next, person or AI session.
 
 WHAT THIS IS
 ------------
-A language-agnostic, platform-agnostic database of horse genes (and, later, breeds), meant
+A language-agnostic, platform-agnostic database of horse genes and breeds, meant
 to be the most accurate open list of real equine genetics its owner can keep, checked
 against UC Davis Veterinary Genetics Laboratory findings. Plain JSON. No code is needed
 to read it.
@@ -14,7 +14,8 @@ plain correction with a source.
 
 WHAT IS HERE TODAY
 ------------------
-genes/              one JSON file per locus. Format: knowledge/format.txt
+genes/              one JSON file per locus (69: 43 published, 26 abstracted).
+                    Format: knowledge/format.txt
 breeds/             one JSON file per natural breed (121), first written 2026-10-14.
                     Format: knowledge/format.txt, BREEDS (a draft)
 apis/               readers for the data in Python, Java, Rust, C++ and C, with the same
@@ -42,21 +43,28 @@ GitHub does not have them and does not need them to use the data.
 WHAT IS NOT HERE YET
 --------------------
 Read knowledge/known-issues.txt before trusting anything. In short:
-- Since 2026-10-12 the owner's research has been applied locus by locus, in three rounds:
-  all 42 published loci and one abstracted one (knowledge/known-issues.txt lists what
-  each left open and the research questions still to be asked). The 25 other abstracted
-  loci have had no research, and every "general population" table is an estimate.
-- Nothing has been checked against a source by a maintainer. Every allele of a published
-  locus is marked "unverified" and every citation "verified": false.
+- Since 2026-10-12 the owner's research has been applied locus by locus, in four rounds:
+  all 43 published loci and 19 of the 26 abstracted ones (knowledge/known-issues.txt
+  lists what each left open and the research questions still to be asked). The 7 other
+  abstracted loci (the five body traits, fertility and natural_zebra) have had no
+  research, and every "general population" table is an estimate.
+- Nothing has been checked against a source by a maintainer. Of the 265 alleles none is
+  "verified" (145 are "unverified", 97 "abstracted", 22 "invalid", and one is a
+  placeholder), and all 399 citations are "verified": false.
 - Breeds: 121 natural breeds, written 2026-10-14 in a format the owner has not reviewed.
-  Every gene pool is an estimate; no breed has a citation, a real height or weight yet.
-- No CONTRIBUTING file yet; the contributor clause the owner decided on
-  (knowledge/decisions.txt) is not written. LICENSE is the unmodified GPL 3 text.
+  Every gene pool is an estimate but two (american_miniature acan, friesian b3galnt2),
+  which are the only breeds with a citation; no breed has a real height or weight yet.
+- The format has not had its review: a format change is planned before version 1.0.0.
+  LICENSE is the unmodified GPL 3 text.
+(Counts as of 2026-12-27.)
 
 THE REPOSITORY
 --------------
 A git repository, branch main, public since 2026-10-12 at
 github.com/9-7-8/open-equine-genetics. Push only when the owner says to.
+Versions are tags. v0.1.0 (2026-12-27) is the baseline before the format review: 69 loci,
+121 breeds, gene format 2, breed format 1. tools/check-ids.mjs holds every later change
+to its ids. A tag is never moved.
 
 Everything left to do, in order, is in the maintainer's TODO.txt.
 
