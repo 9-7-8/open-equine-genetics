@@ -17,7 +17,7 @@ file (or one small crate) to copy into your project, and they all have the same 
 | --- | --- | --- |
 | Python | [apis/python/](apis/python/) | nothing beyond Python 3.8 |
 | Java | [apis/java/](apis/java/) | nothing beyond Java 17 |
-| Rust | [apis/rust/](apis/rust/) | `serde_json` |
+| Rust | [apis/rust/](apis/rust/) | `serde` (with `derive`) and `serde_json` (with `preserve_order`) |
 | C++ | [apis/cpp/](apis/cpp/) | nothing beyond C++17 (one header) |
 | C | [apis/c/](apis/c/) | nothing beyond C99 |
 

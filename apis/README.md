@@ -8,7 +8,7 @@ guide for all. None is required: the data is plain JSON, and any JSON parser can
 | --- | --- | --- | --- |
 | Python | [python/](python/) | Python 3.8+, nothing else | `python example.py ../..` |
 | Java | [java/](java/) | Java 17+, nothing else | `java Example.java ../..` (Java 22+; [java/README.md](java/README.md) has 17-21) |
-| Rust | [rust/](rust/) | `serde_json` | `cargo run --example example -- ../..` |
+| Rust | [rust/](rust/) | `serde` (with `derive`) and `serde_json` (with `preserve_order`) | `cargo run --example example -- ../..` |
 | C++ | [cpp/](cpp/) | C++17, nothing else (one header) | see [cpp/README.md](cpp/README.md) |
 | C | [c/](c/) | C99, nothing else (one `.h`, one `.c`) | see [c/README.md](c/README.md) |
 
