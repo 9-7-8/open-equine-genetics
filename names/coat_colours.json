@@ -1,0 +1,366 @@
+{
+  "format": 1,
+  "species": "horse",
+  "language": "en",
+  "terms": { "chestnut": "chestnut", "bay": "bay", "black": "black", "undetermined": "undetermined base colour", "palomino": "palomino", "buckskin": "buckskin", "smoky-black": "smoky black", "cremello": "cremello", "perlino": "perlino", "smoky-cream": "smoky cream", "gold-champagne": "gold champagne", "amber-champagne": "amber champagne", "classic-champagne": "classic champagne", "red-dun": "red dun", "bay-dun": "bay dun", "grullo": "grullo", "silver-bay": "silver bay", "silver-black": "silver black", "mushroom": "mushroom", "red-roan": "red roan", "bay-roan": "bay roan", "blue-roan": "blue roan", "flaxen-chestnut": "flaxen chestnut", "pearl": "pearl", "pseudo-double-cream": "pseudo-double cream", "snowdrop": "snowdrop", "champagne": "champagne", "dun": "dun", "silver": "silver", "roan": "roan", "tobiano": "tobiano", "sabino": "sabino", "sabino-white": "sabino-white", "frame-overo": "frame overo", "splash-white": "splash white", "leopard": "leopard", "fewspot-leopard": "fewspot leopard", "spotted-blanket": "spotted blanket", "snowcap-blanket": "snowcap blanket", "semi-leopard": "semi-leopard", "varnish-roan": "varnish roan", "rabicano": "rabicano", "brindle": "brindle" },
+  "base": [
+    {
+      "when": [
+        { "present": "agouti.proposed-allele" },
+        { "pigment": "eumelanin", "is": "whole" }
+      ],
+      "to": "undetermined"
+    },
+    {
+      "when": [
+        { "pigment": "eumelanin", "is": "absent" }
+      ],
+      "to": "chestnut"
+    },
+    {
+      "when": [
+        { "pigment": "eumelanin", "is": "points" }
+      ],
+      "to": "bay"
+    },
+    {
+      "when": [
+        { "pigment": "eumelanin", "is": "whole" }
+      ],
+      "to": "black"
+    }
+  ],
+  "rewrites": [
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "matp.single-cream" }
+      ],
+      "to": "palomino"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "matp.single-cream" }
+      ],
+      "to": "buckskin"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "present": "matp.single-cream" }
+      ],
+      "to": "smoky-black"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "matp.double-dilute" }
+      ],
+      "to": "cremello"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "matp.double-dilute" }
+      ],
+      "to": "perlino"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "showing": "matp.double-dilute" }
+      ],
+      "to": "smoky-cream"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "champagne.champagne" }
+      ],
+      "to": "gold-champagne"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "champagne.champagne" }
+      ],
+      "to": "amber-champagne"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "showing": "champagne.champagne" }
+      ],
+      "to": "classic-champagne"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "dun.dun" }
+      ],
+      "to": "red-dun"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "dun.dun" }
+      ],
+      "to": "bay-dun"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "showing": "dun.dun" }
+      ],
+      "to": "grullo"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "silver.silver" }
+      ],
+      "to": "silver-bay"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "showing": "silver.silver" }
+      ],
+      "to": "silver-black"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "mushroom.mushroom" }
+      ],
+      "to": "mushroom"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "roan.roan" }
+      ],
+      "to": "red-roan"
+    },
+    {
+      "when": [
+        { "name": "bay" },
+        { "showing": "roan.roan" }
+      ],
+      "to": "bay-roan"
+    },
+    {
+      "when": [
+        { "name": "black" },
+        { "showing": "roan.roan" }
+      ],
+      "to": "blue-roan"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "flaxen.flaxen" }
+      ],
+      "to": "flaxen-chestnut"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "flaxen.strong-flaxen" }
+      ],
+      "to": "flaxen-chestnut"
+    },
+    {
+      "when": [
+        { "name": "chestnut" },
+        { "showing": "flaxen.extreme-flaxen" }
+      ],
+      "to": "flaxen-chestnut"
+    }
+  ],
+  "additions": [
+    {
+      "when": [
+        { "showing": "matp.classic-pearl" }
+      ],
+      "add": "pearl"
+    },
+    {
+      "when": [
+        { "showing": "matp.pseudo-double-cream" }
+      ],
+      "add": "pseudo-double-cream"
+    },
+    {
+      "when": [
+        { "showing": "matp.snowdrop" }
+      ],
+      "add": "snowdrop"
+    },
+    {
+      "when": [
+        { "unnamed": "champagne.champagne" }
+      ],
+      "add": "champagne"
+    },
+    {
+      "when": [
+        { "unnamed": "dun.dun" }
+      ],
+      "add": "dun"
+    },
+    {
+      "when": [
+        { "unnamed": "silver.silver" }
+      ],
+      "add": "silver"
+    },
+    {
+      "when": [
+        { "unnamed": "mushroom.mushroom" }
+      ],
+      "add": "mushroom"
+    },
+    {
+      "when": [
+        { "unnamed": "roan.roan" }
+      ],
+      "add": "roan"
+    },
+    {
+      "when": [
+        { "showing": "tobiano.tobiano" }
+      ],
+      "add": "tobiano"
+    },
+    {
+      "when": [
+        { "showing": "kit.sabino" }
+      ],
+      "add": "sabino"
+    },
+    {
+      "when": [
+        { "showing": "kit.near-white" }
+      ],
+      "add": "sabino-white"
+    },
+    {
+      "when": [
+        { "showing": "ednrb.frame-overo" }
+      ],
+      "add": "frame-overo"
+    },
+    {
+      "when": [
+        { "showing": "mitf.splash" }
+      ],
+      "add": "splash-white"
+    },
+    {
+      "when": [
+        { "showing": "mitf.splash-bold" }
+      ],
+      "add": "splash-white"
+    },
+    {
+      "when": [
+        { "showing": "pax3.splash" }
+      ],
+      "add": "splash-white"
+    },
+    {
+      "when": [
+        { "showing": "pax3.splash-bold" }
+      ],
+      "add": "splash-white"
+    },
+    {
+      "when": [
+        { "showing": "leopard.leopard" }
+      ],
+      "add": "leopard"
+    },
+    {
+      "when": [
+        { "showing": "leopard.fewspot" }
+      ],
+      "add": "fewspot-leopard"
+    },
+    {
+      "when": [
+        { "showing": "leopard.blanket" }
+      ],
+      "add": "spotted-blanket"
+    },
+    {
+      "when": [
+        { "showing": "leopard.snowcap" }
+      ],
+      "add": "snowcap-blanket"
+    },
+    {
+      "when": [
+        { "showing": "leopard.semi-leopard" }
+      ],
+      "add": "semi-leopard"
+    },
+    {
+      "when": [
+        { "showing": "leopard.varnish-roan" }
+      ],
+      "add": "varnish-roan"
+    },
+    {
+      "when": [
+        { "showing": "rabicano.rabicano" }
+      ],
+      "add": "rabicano"
+    },
+    {
+      "when": [
+        { "showing": "rabicano.strong-rabicano" }
+      ],
+      "add": "rabicano"
+    },
+    {
+      "when": [
+        { "showing": "brindle.brindle" }
+      ],
+      "add": "brindle"
+    }
+  ],
+  "overrides": [
+    {
+      "when": [
+        { "present": "kit.dominant-white" }
+      ],
+      "text": "white"
+    },
+    {
+      "when": [
+        { "present": "ednrb.lethal-white" }
+      ],
+      "text": "white"
+    },
+    {
+      "when": [
+        { "present": "grey.grey-rapid" }
+      ],
+      "text": "grey (born {name})"
+    },
+    {
+      "when": [
+        { "present": "grey.grey-fast" }
+      ],
+      "text": "grey (born {name})"
+    },
+    {
+      "when": [
+        { "present": "grey.grey-slow" }
+      ],
+      "text": "grey (born {name})"
+    }
+  ]
+}

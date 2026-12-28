@@ -32,6 +32,7 @@ jobs:
         run: |
           pipx run check-jsonschema --schemafile schema/gene.schema.json genes/*.json
           pipx run check-jsonschema --schemafile schema/breed.schema.json breeds/*.json
+          pipx run check-jsonschema --schemafile schema/names.schema.json names/*.json
       - name: No id removed, renamed or reordered since a tag (tools/check-ids.mjs)
         run: node tools/check-ids.mjs
 
