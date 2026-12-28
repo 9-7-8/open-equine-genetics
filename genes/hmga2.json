@@ -1,17 +1,19 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "hmga2",
   "species": "horse",
   "name": "HMGA2 (pony)",
   "symbol": "HMGA2",
+  "aliases": ["high-mobility group AT-hook 2"],
   "chromosome": "6",
   "evidence": "published",
   "summary": "HMGA2, on chromosome 6, encodes a transcription factor (high-mobility group AT-hook 2) that regulates growth and body size. The pony allele p is a missense change in exon 1, c.83G>A (p.Gly28Glu), at the centre of the first AT-hook, the part that binds DNA; the changed protein binds DNA much less well. It was found by closing a gap in the EquCab2 reference, so it is published on its own transcript (EMBL LN849001) rather than as a reference position. Each p copy makes the horse shorter: in 110 Shetland Ponies, about 9.5 cm less at the withers per copy, with mean heights of about 103 cm for none, 95 cm for one and 84 cm for two. The effect is additive and need not be the same size in other breeds. In the study that found it, p was in Shetland Ponies and two other pony breeds and in none of the full-sized breeds tested; later work tied it to height in Welsh Ponies too. Height is highly polygenic - LCORL, HMGA2 and many other loci contribute, and breed and nutrition change the outcome - so this is one additive part of size, not a switch. It does not affect coat colour, white pattern, feathering, hooves or eye colour, and no effect on speed or jumping is established.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": false,
   "alleles": [
-    { "id": "p", "name": "Pony (A; c.83G>A, p.Gly28Glu)", "wild_type": false, "quality": "unverified" },
-    { "id": "N", "name": "Wild-type (G)", "wild_type": true, "quality": "unverified" }
+    { "id": "p", "name": "Pony (A; c.83G>A, p.Gly28Glu)", "wild_type": false, "quality": "unverified", "aliases": ["A"], "cites": ["frischknecht-2015"] },
+    { "id": "N", "name": "Wild-type (G)", "wild_type": true, "quality": "unverified", "aliases": ["G"] }
   ],
   "phenotypes": [
     { "id": "pony", "name": "Pony", "description": "Two pony copies. A visibly smaller horse: in Shetland Ponies about 84 cm at the withers on average, against about 103 cm with none.", "changes_coat": false },
@@ -23,66 +25,125 @@
     { "alleles": ["p", "N"], "phenotype": "pony-mixed" },
     { "alleles": ["p", "p"], "phenotype": "pony" }
   ],
+  "effects": [
+    { "trait": "height_at_withers", "of": "p", "per_copy": -9.5, "unit": "cm", "evidence": "published", "cites": ["frischknecht-2015"] }
+  ],
   "frequencies": [
     {
-      "population": "Welsh pony (294 ponies, Rivas et al. 2019; allele frequency of p 0.76; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh pony",
+      "breed": "welsh_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 0.76 },
+        { "allele": "N", "frequency": 0.24 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 57.76 },
         { "alleles": ["p", "N"], "percent": 36.48 },
         { "alleles": ["N", "N"], "percent": 5.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "sample_size": 294,
+      "year": 2019,
+      "note": "294 ponies, Rivas et al. 2019; allele frequency of p 0.76; genotype shares worked out from it assuming random mating.",
+      "cites": ["rivas-2019"]
     },
     {
-      "population": "Welsh Section A (Rivas et al. 2019; allele frequency of p 1.00; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh Section A",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 1.0 },
+        { "allele": "N", "frequency": 0.0 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 100 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2019,
+      "note": "Rivas et al. 2019; allele frequency of p 1.00; genotype shares worked out from it assuming random mating.",
+      "cites": ["rivas-2019"]
     },
     {
-      "population": "Welsh Section B (Rivas et al. 2019; allele frequency of p 0.74; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh Section B",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 0.74 },
+        { "allele": "N", "frequency": 0.26 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 54.76 },
         { "alleles": ["p", "N"], "percent": 38.48 },
         { "alleles": ["N", "N"], "percent": 6.76 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2019,
+      "note": "Rivas et al. 2019; allele frequency of p 0.74; genotype shares worked out from it assuming random mating.",
+      "cites": ["rivas-2019"]
     },
     {
-      "population": "Welsh Section C (Rivas et al. 2019; allele frequency of p 0.83; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh Section C",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 0.83 },
+        { "allele": "N", "frequency": 0.17 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 68.89 },
         { "alleles": ["p", "N"], "percent": 28.22 },
         { "alleles": ["N", "N"], "percent": 2.89 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2019,
+      "note": "Rivas et al. 2019; allele frequency of p 0.83; genotype shares worked out from it assuming random mating.",
+      "cites": ["rivas-2019"]
     },
     {
-      "population": "Welsh Section D (Rivas et al. 2019; allele frequency of p 0.03; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh Section D",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 0.03 },
+        { "allele": "N", "frequency": 0.97 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 0.09 },
         { "alleles": ["p", "N"], "percent": 5.82 },
         { "alleles": ["N", "N"], "percent": 94.09 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2019,
+      "note": "Rivas et al. 2019; allele frequency of p 0.03; genotype shares worked out from it assuming random mating.",
+      "cites": ["rivas-2019"]
     },
     {
-      "population": "Shetland Pony, Australia (120 ponies within a 2023 pony cohort; allele frequency of p 0.40; genotype shares worked out from it assuming random mating)",
+      "population": "Shetland Pony, Australia",
+      "breed": "shetland_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "p", "frequency": 0.4 },
+        { "allele": "N", "frequency": 0.6 }
+      ],
       "genotypes": [
         { "alleles": ["p", "p"], "percent": 16 },
         { "alleles": ["p", "N"], "percent": 48 },
         { "alleles": ["N", "N"], "percent": 36 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "sample_size": 120,
+      "year": 2023,
+      "note": "120 ponies within a 2023 pony cohort; allele frequency of p 0.40; genotype shares worked out from it assuming random mating.",
+      "cites": ["pony-cohort-2023"]
     },
     {
-      "population": "Horses of large breeds (5 carriers in 529 horses, Rivas et al. 2019)",
+      "population": "Horses of large breeds",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["p", "N"], "percent": 0.9452 },
         { "alleles": ["N", "N"], "percent": 99.0548 }
-      ]
+      ],
+      "sample_size": 529,
+      "year": 2019,
+      "note": "5 carriers in 529 horses, Rivas et al. 2019.",
+      "cites": ["rivas-2019"]
     },
     {
       "population": "general population",
@@ -95,11 +156,11 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Frischknecht et al., PMC4608717", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4608717/", "verified": false },
-    { "source": "pubmed", "label": "PMC10229368", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10229368/", "verified": false },
-    { "source": "pubmed", "label": "PMC6430908", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430908/", "verified": false },
-    { "source": "paper", "label": "PLOS ONE, 10.1371/journal.pone.0140749: Frischknecht et al. 2015, HMGA2 c.83G>A", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0140749", "verified": false },
-    { "source": "omia", "label": "OMIA 001968-9796: HMGA2 and height", "url": "https://omia.org/OMIA001968/9796/", "verified": false },
-    { "source": "paper", "label": "Journal of Veterinary Internal Medicine 33(2):942 (2019): Rivas et al., HMGA2 in Welsh ponies and large horses", "url": "https://academic.oup.com/jvim/article/33/2/942/8448048", "verified": false }
+    { "id": "frischknecht-2015-pmc", "source": "pubmed", "label": "Frischknecht et al., PMC4608717", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4608717/", "verified": false },
+    { "id": "pony-cohort-2023", "source": "pubmed", "label": "PMC10229368", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10229368/", "verified": false },
+    { "id": "pmc6430908", "source": "pubmed", "label": "PMC6430908", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430908/", "verified": false },
+    { "id": "frischknecht-2015", "source": "paper", "label": "PLOS ONE, 10.1371/journal.pone.0140749: Frischknecht et al. 2015, HMGA2 c.83G>A", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0140749", "verified": false },
+    { "id": "omia-001968", "source": "omia", "label": "OMIA 001968-9796: HMGA2 and height", "url": "https://omia.org/OMIA001968/9796/", "verified": false },
+    { "id": "rivas-2019", "source": "paper", "label": "Journal of Veterinary Internal Medicine 33(2):942 (2019): Rivas et al., HMGA2 in Welsh ponies and large horses", "url": "https://academic.oup.com/jvim/article/33/2/942/8448048", "verified": false }
   ]
 }
