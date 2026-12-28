@@ -10,6 +10,7 @@
 // in schema/) and tools/check-ids.mjs (no id removed, renamed or reordered since a tag).
 //
 // Exit 0 and one summary line when clean; exit 1 and a list of problems when not.
+// Warnings (lines starting "warning:") are printed above the summary and do not fail it.
 
 import { readFileSync, readdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -17,6 +18,9 @@ import { fileURLToPath } from "node:url";
 
 const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), "..");
 const problems = [];
+// A warning is listed and does not fail the check: something a person should look at,
+// which the files cannot settle by themselves.
+const warnings = [];
 const EVIDENCE = ["published", "abstracted"];
 const FREQ_EVIDENCE = ["published", "estimated"];
 const INHERITANCE = { 2: ["autosomal", "x_linked", "y_linked"], 3: ["autosomal", "x_linked", "y_linked", "sex_determining"] };
@@ -146,6 +150,19 @@ function checkTable3(t, g, where, bad, citeIds) {
       }
     }
   }
+}
+
+// A table's allele frequencies: as stored, or counted from its pairs.
+function alleleShares(t) {
+  if (t.alleles !== undefined) return new Map(t.alleles.map((r) => [r.allele, r.frequency]));
+  const counted = new Map();
+  let total = 0;
+  for (const r of t.genotypes ?? []) {
+    if (!isPair(r.alleles)) continue;
+    for (const a of r.alleles) if (a !== null) { counted.set(a, (counted.get(a) ?? 0) + r.percent); total += r.percent; }
+  }
+  for (const [a, v] of counted) counted.set(a, total > 0 ? v / total : 0);
+  return counted;
 }
 
 function checkCitations(list, bad, needIds) {
@@ -506,6 +523,22 @@ for (const { file, text, data: b } of breedFiles) {
           const mine = new Map(p.alleles.map((r) => [r.allele, r.frequency]));
           for (const r of theirs.alleles) if (Math.abs((mine.get(r.allele) ?? 0) - r.frequency) > 0.005) bad(`${w}: allele "${r.allele}" is ${mine.get(r.allele) ?? 0} here and ${r.frequency} in the gene file's table for this breed`);
         }
+        // An estimated pool that lies outside every published table the gene file has for
+        // this breed is a warning: which of the two is right is not for a check to say.
+        if (p.evidence === "estimated") {
+          const g = genes.get(p.locus);
+          const wild = (g.alleles ?? []).find((a) => a.wild_type)?.id;
+          const published = (g.frequencies ?? []).filter((t) => t.breed === b.id && t.evidence === "published");
+          const mine = alleleShares(p);
+          for (const a of (g.alleles ?? []).map((x) => x.id)) {
+            if (a === wild || !published.length) continue;
+            const theirs = published.map((t) => alleleShares(t).get(a) ?? 0);
+            const low = Math.min(...theirs), high = Math.max(...theirs), here = mine.get(a) ?? 0;
+            if (here < low - 0.005 || here > high + 0.005) {
+              warnings.push(`breeds/${file}: ${w}: the estimated pool gives allele "${a}" ${here.toFixed(4)}; the published ${published.length > 1 ? "tables" : "table"} for this breed in genes/${p.locus}.json ${published.length > 1 ? `give ${low.toFixed(4)} to ${high.toFixed(4)}` : `gives ${low.toFixed(4)}`}`);
+            }
+          }
+        }
         continue;
       }
       if (!FREQ_EVIDENCE.includes(p.evidence)) bad(`${w}: evidence "${p.evidence}"`);
@@ -577,8 +610,10 @@ for (const { file, data: n } of nameFiles) {
 
 const counted = `${genes.size} gene files and ${breedFiles.length} breed files` + (nameFiles.length ? ` and ${nameFiles.length} names file${nameFiles.length > 1 ? "s" : ""}` : "");
 if (problems.length) {
+  for (const w of warnings) console.log(`warning: ${w}`);
   console.log(problems.join("\n"));
   console.log(`\n${problems.length} problem(s) in ${counted}`);
   process.exit(1);
 }
-console.log(`OK - ${counted} pass every check`);
+for (const w of warnings) console.log(`warning: ${w}`);
+console.log(`OK - ${counted} pass every check` + (warnings.length ? ` (${warnings.length} warning${warnings.length > 1 ? "s" : ""} above)` : ""));
