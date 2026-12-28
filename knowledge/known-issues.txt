@@ -1,7 +1,8 @@
 KNOWN ISSUES IN THE DATA
 ========================
 Rewritten 2026-10-15, after the owner's third round of research answers; brought up to
-date the same day after round four. Remove a line
+date the same day after round four, and on 2026-12-27 for the baseline tag (v0.1.0), the
+schemas and the automatic checks. Remove a line
 here when it is fixed, and say so in the session log. The questions that still need
 research are at the end, under OPEN RESEARCH QUESTIONS, ready for the next round.
 
@@ -29,8 +30,10 @@ RESEARCHED: abstracted_jump_strength, acan, agouti, b3galnt2, b4galt7, brindle, 
   maintainer has opened it ("verified"). No citation is verified, no allele is
   "verified", four alleles of published loci are "invalid" (acan D3, kit W17a and W17b, shox sa), and nine alleles of each eye side (red, chaos and the like; round four),
   and every allele of an abstracted locus is "abstracted".
-- tools/validate.mjs passes on all 69 gene files and 121 breed files. It checks
-  structure, not science.
+- tools/validate.mjs, tools/check-schema.mjs and tools/check-ids.mjs pass on all 69 gene
+  files and 121 breed files, and all five readers print the same conformance report
+  (Java, Rust, C++ and C against Python; C++ and C built with MSVC by hand and with g++
+  and gcc in the automatic run). They check structure, not science.
 
 STILL WRONG OR UNPROVEN IN THE RESEARCHED LOCI
 - abstracted_jump_strength was "ryr2" until 2026-10-12 (owner: rename it). The data has two abstractions for jumping, this and abstracted_jump; whether both are wanted is open.
@@ -68,7 +71,7 @@ STILL WRONG OR UNPROVEN IN THE RESEARCHED LOCI
 - rapgef5: three Thoroughbred tables from three studies, all kept.
 - roan: the symbol stays KIT; the causal variant is unknown. RN1-RN3 are haplotype markers, in the summary only.
 - ryr1, slc5a3, grey: their "general population" tables are estimates.
-- shox: no "chromosome": it lies in the pseudoautosomal region and is inherited as autosomal; the format's X or Y would make it sex-linked. The severity "lethal_at_birth" stands for "usually nonviable or put down"; the format has one severity. The "general population" table is still written for the invalid sa.
+- shox: no "chromosome": it lies in the pseudoautosomal region and is inherited as autosomal; the format's X or Y would make it sex-linked. The severity "lethal_at_birth" stands for "usually nonviable or put down"; the format has one severity. The "general population" table, which gave 2% of horses the invalid sa, was removed on 2026-12-27: no cited source gives a figure outside Shetland Ponies, and handing sa's share to Del1 or Del2 would have invented a frequency. With no general table a horse of the general population is N/N; the Swedish Shetland table is the only one. No breed has a shox pool, the Shetland Pony included.
 - silver: the one-copy eye condition sits on every Z/z pair, because the format cannot tell a chestnut carrier from a bay one; the risk is not established for a chestnut carrier, and the text says so.
 - st14: "lethal_in_early_life", first the session's choice, is what round four's answer supports: always fatal, most within weeks, the longest known about three years. The Akhal-Teke table (26 of 191) is the only survey. Most of the first answer's sources are numbered only.
 - tiger_eye: "affects_coat" is false and "affects_eye" true, as on the eight eye loci (owner, 2026-10-15: affects_coat means the hair coat only). TE2/TE2 rests on one horse. No population frequency (question B3).
@@ -84,6 +87,14 @@ THE OTHER LOCI
 - A locus whose name is a gene symbol should be asked about by its disorder: two answers
   (rapgef5, toe1) first looked for a coat-colour gene and missed the disorder.
 - Wording to check: "no wild horse is born with two" in the five abstracted body loci.
+- The eight eye loci were reworded on 2026-12-27 so that they no longer speak of how an
+  eye is drawn; one sentence of eye_sclera_left and eye_sclera_right, on what shows on a
+  foal, described a picture and not a horse and was removed. Their ids, alleles and
+  outcomes are unchanged. Whether left and right stay separate loci is a format question.
+- fertility and natural_zebra have had no research and still read as rules more than
+  descriptions: fertility gives odds ("half as likely to take", twins "one time in ten")
+  that rest on no source, and natural_zebra's summary does not say that it is an
+  abstraction of ours.
 - The five abstracted body loci describe "the percentage written on that copy", an idea
   of each allele copy carrying its own strength that this format does not have.
   Owner's decision.
@@ -121,15 +132,19 @@ STRUCTURE
 - "sex" is not a locus. brindle is x_linked and uses a placeholder allele "Y".
 - The left and right eye loci are separate; that one usually copies the other is not
   expressed.
-- tools/validate.mjs does not check that allele order is unchanged since the last
-  version (there is no tagged version yet).
+- tools/validate.mjs stops with an error, instead of a listed problem, on a percent that
+  is not a number; tools/check-schema.mjs reports that case properly.
+- tools/check-ids.mjs holds locus, allele and breed ids. Phenotype ids, condition ids
+  and strain names, which a consumer may also store, are not held by any check.
 - 36 allele names keep the allele id ("Dominant white W22"). Others carry a laboratory's
   label in brackets ("Wild-type (G1)").
 
 THE PUBLISHED REPOSITORY
 - knowledge/START-HERE.txt names procedures/, session-logs/ and TODO.txt, which are not in
   the repository; it says so. TODO.txt was public until 2026-10-12 and is in the history.
-- No CONTRIBUTING file and no automatic run of the validator on a push.
+- The science notes in knowledge/science/ keep the research as it was received. Some
+  of it is worded as advice to someone building a simulation; the gene files are not.
+- README.md does not say how to cite the data.
 - Local file paths are in the first four commits' history. The owner said that is fine.
 - Older commits still contain the files removed on 2026-10-15 (a key map and export
   scripts); history is not rewritten.
@@ -149,7 +164,8 @@ BREEDS
 - Eight pools whose weights did not sum to 100 were scaled to 100: arabian dmrt3,
   gypsy_vanner matp, karakachan extension and agouti, kiso extension and dun, morgan
   dmrt3, standardbred matp.
-- No breed has a real height, weight, type, description of note or citation.
+- No breed has a real height, weight or type; five have a description; two have a
+  citation (american_miniature, friesian), for their one published pool each.
 - "country" is an id ("saudi_arabia"), not a standard code.
 - welsh_pony's speed score is a range, [4, 6].
 
