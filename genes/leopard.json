@@ -1,27 +1,85 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "leopard",
   "species": "horse",
   "name": "Leopard complex (appaloosa)",
   "symbol": "TRPM1",
+  "aliases": ["leopard complex", "appaloosa spotting"],
   "chromosome": "1",
   "evidence": "published",
   "summary": "The leopard complex (TRPM1), caused by a 1,378 base-pair retroviral insertion in intron 1 of the gene. Incompletely dominant for the coat, and two copies also cause night blindness and raise the risk of recurrent uveitis. What it shows depends on two other loci. LP alone gives the appaloosa characteristics - roaning that spares the bony parts, a scatter of white spots, striped hooves, a white-rimmed eye. The bold patterns - leopard, fewspot, blanket, snowcap - come from the PATN1 and PATN2 modifiers, which do nothing at all on a horse without LP. Found in the Appaloosa, Knabstrupper, Noriker and related spotted breeds. More than PATN1 modifies the pattern - further modifiers and polygenic background - but no second modifier has been identified, which is what the abstracted PATN2 stands in for.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": true,
   "alleles": [
     { "id": "LP", "name": "Leopard complex", "wild_type": false, "quality": "unverified" },
-    { "id": "lp", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified" }
+    { "id": "lp", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified", "aliases": ["N"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No leopard complex - a solid-coloured coat.", "changes_coat": false },
-    { "id": "mottled", "name": "Mottled (LP characteristics)", "description": "One leopard-complex copy and no pattern modifier: light, uneven roaning that keeps its colour over the cheekbones, shoulders, hips and knees, a scatter of small white spots, striped hooves and a white-rimmed eye. The appaloosa “look” without a bold pattern.", "changes_coat": true },
-    { "id": "varnish-roan", "name": "Varnish roan", "description": "Two leopard-complex copies and no modifier: heavy, uneven whitening that leaves darker “varnish marks” over the horse's bones - cheekbones, shoulder blades, elbows, hips, stifles and knees - so it ends up outlined by its own anatomy. Not true roan and not a stronger version of it: patchy where classic roan is even, and it whitens the head, which classic roan never does.", "changes_coat": true },
-    { "id": "leopard", "name": "Leopard", "description": "One leopard-complex copy plus PATN1: a white or cream body carrying round dark spots of the base colour, fairly evenly spread from head to hoof.", "changes_coat": true },
-    { "id": "fewspot", "name": "Fewspot leopard", "description": "Two leopard-complex copies plus PATN1: almost solid white, with only a handful of small spots left - usually on the flank, elbow and stifle.", "changes_coat": true },
-    { "id": "blanket", "name": "Spotted blanket", "description": "One leopard-complex copy plus PATN2: a solid white sheet over the hips and croup with dark spots of the base colour inside it; the rest of the horse is its ordinary colour.", "changes_coat": true },
-    { "id": "snowcap", "name": "Snowcap blanket", "description": "Two leopard-complex copies plus PATN2: the same white blanket over the hips, with no spots in it at all.", "changes_coat": true },
-    { "id": "semi-leopard", "name": "Semi-leopard", "description": "A leopard-complex horse carrying both PATN1 and PATN2: a spotted white blanket that reaches well forward over the barrel, part-way to a full leopard.", "changes_coat": true }
+    {
+      "id": "mottled",
+      "name": "Mottled (LP characteristics)",
+      "description": "One leopard-complex copy and no pattern modifier: light, uneven roaning that keeps its colour over the cheekbones, shoulders, hips and knees, a scatter of small white spots, striped hooves and a white-rimmed eye. The appaloosa “look” without a bold pattern.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "interspersed" }
+      ]
+    },
+    {
+      "id": "varnish-roan",
+      "name": "Varnish roan",
+      "description": "Two leopard-complex copies and no modifier: heavy, uneven whitening that leaves darker “varnish marks” over the horse's bones - cheekbones, shoulder blades, elbows, hips, stifles and knees - so it ends up outlined by its own anatomy. Not true roan and not a stronger version of it: patchy where classic roan is even, and it whitens the head, which classic roan never does.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "interspersed" }
+      ]
+    },
+    {
+      "id": "leopard",
+      "name": "Leopard",
+      "description": "One leopard-complex copy plus PATN1: a white or cream body carrying round dark spots of the base colour, fairly evenly spread from head to hoof.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "spots" }
+      ]
+    },
+    {
+      "id": "fewspot",
+      "name": "Fewspot leopard",
+      "description": "Two leopard-complex copies plus PATN1: almost solid white, with only a handful of small spots left - usually on the flank, elbow and stifle.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "spots" }
+      ]
+    },
+    {
+      "id": "blanket",
+      "name": "Spotted blanket",
+      "description": "One leopard-complex copy plus PATN2: a solid white sheet over the hips and croup with dark spots of the base colour inside it; the rest of the horse is its ordinary colour.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "spots" }
+      ]
+    },
+    {
+      "id": "snowcap",
+      "name": "Snowcap blanket",
+      "description": "Two leopard-complex copies plus PATN2: the same white blanket over the hips, with no spots in it at all.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "semi-leopard",
+      "name": "Semi-leopard",
+      "description": "A leopard-complex horse carrying both PATN1 and PATN2: a spotted white blanket that reaches well forward over the barrel, part-way to a full leopard.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "spots" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["lp", "lp"], "phenotype": "wild" },
@@ -65,6 +123,10 @@
       { "alleles": ["LP", "LP"], "with": { "patn1": ["PATN1", "PATN1"], "patn2": ["PATN2", "PATN2"] }, "phenotype": "semi-leopard" }
     ]
   },
+  "seed_values": [
+    { "id": "expression", "name": "Strength of expression", "description": "Where this copy falls within the range of white and spots that its own variant is known to give: 0 the least, 1 the most. A model: nothing measured corresponds to it, and the starting spread and the drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["LP"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.2 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" },
+    { "id": "layout", "name": "Layout of the white areas and spots", "description": "Stands for where this copy's white areas and spots fall. Two horses with the same number have the same layout. A model: nothing measured corresponds to it; the chance of a new layout at each passing-on is ours.", "evidence": "abstracted", "kind": "pattern", "on": ["LP"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.05 }, "combine": "first" }
+  ],
   "frequencies": [
     {
       "population": "general population",
@@ -77,12 +139,12 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Leopard Complex, Congenital Stationary Night Blindness, and Uveitis", "url": "https://vgl.ucdavis.edu/test/leopard-complex", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: Congenital Stationary Night Blindness", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/congenital-stationary-night-blindness-csnb", "verified": false },
-    { "source": "paper", "label": "Bellone et al. 2013, PLoS ONE: retroviral insertion in TRPM1", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0078280", "verified": false },
-    { "source": "pubmed", "label": "PMID 20353955: Bellone et al. 2010, fine-mapping of TRPM1", "url": "https://pubmed.ncbi.nlm.nih.gov/20353955/", "verified": false },
-    { "source": "omia", "label": "OMIA 002139-9796: leopard complex spotting", "url": "https://omia.org/OMIA002139/9796/", "verified": false },
-    { "source": "omia", "label": "OMIA 001341-9796: congenital stationary night blindness", "url": "https://omia.org/OMIA001341/9796/", "verified": false },
-    { "source": "other", "label": "Mad Barn: horse coat colour genetics", "url": "https://madbarn.com/horse-coat-color-genetics/", "verified": false }
+    { "id": "ucdavis-leopard-complex", "source": "ucdavis-vgl", "label": "UC Davis VGL: Leopard Complex, Congenital Stationary Night Blindness, and Uveitis", "url": "https://vgl.ucdavis.edu/test/leopard-complex", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: Congenital Stationary Night Blindness", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/congenital-stationary-night-blindness-csnb", "verified": false },
+    { "id": "pone-0078280", "source": "paper", "label": "Bellone et al. 2013, PLoS ONE: retroviral insertion in TRPM1", "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0078280", "verified": false },
+    { "id": "pmid-20353955", "source": "pubmed", "label": "PMID 20353955: Bellone et al. 2010, fine-mapping of TRPM1", "url": "https://pubmed.ncbi.nlm.nih.gov/20353955/", "verified": false },
+    { "id": "omia-002139", "source": "omia", "label": "OMIA 002139-9796: leopard complex spotting", "url": "https://omia.org/OMIA002139/9796/", "verified": false },
+    { "id": "omia-001341", "source": "omia", "label": "OMIA 001341-9796: congenital stationary night blindness", "url": "https://omia.org/OMIA001341/9796/", "verified": false },
+    { "id": "madbarn-mad-barn-horse", "source": "other", "label": "Mad Barn: horse coat colour genetics", "url": "https://madbarn.com/horse-coat-color-genetics/", "verified": false }
   ]
 }
