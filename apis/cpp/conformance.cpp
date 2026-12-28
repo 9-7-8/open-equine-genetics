@@ -149,7 +149,12 @@ static void core(const oeg::Database& db, Report& r) {
     }
     std::size_t i = 0;
     for (const auto& [id, breed] : db.breeds) {
-        r.line("breed " + id + " strains=" + std::to_string(breed.strains.size()));
+        {
+            std::string codes;
+            for (const auto& c : breed.country_code) codes += (codes.empty() ? "" : "|") + c;
+            r.line("breed " + id + " strains=" + std::to_string(breed.strains.size()) + " format=" + std::to_string(breed.format) +
+                   " reviewed=" + (breed.reviewed ? "true" : "false") + " country_code=" + (codes.empty() ? "-" : codes));
+        }
         std::vector<std::string> sexes{oeg::MARE};
         if (i < 3) sexes.push_back(oeg::STALLION);
         for (const auto& sex : sexes) {

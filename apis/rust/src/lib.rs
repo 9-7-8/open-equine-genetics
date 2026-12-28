@@ -699,6 +699,13 @@ pub struct Breed {
     pub strains: Vec<Strain>,
     #[serde(default)]
     pub citations: Vec<Citation>,
+    pub format: i64,
+    /// whether the owner has checked this breed file (false in format 1)
+    #[serde(default)]
+    pub reviewed: bool,
+    /// ISO 3166-1 alpha-2; several for a shared origin; empty where the file gives none
+    #[serde(skip)]
+    pub country_code: Vec<String>,
     #[serde(skip)]
     pub raw: Value,
 }
@@ -987,6 +994,11 @@ impl Database {
                 t.population = None;
                 t.finish(&[], "autosomal");
             }
+            breed.country_code = match raw.get("country_code") {
+                Some(Value::String(code)) => vec![code.clone()],
+                Some(Value::Array(codes)) => codes.iter().filter_map(|c| c.as_str().map(str::to_string)).collect(),
+                _ => Vec::new(),
+            };
             breed.raw = raw;
             breeds.insert(breed.id.clone(), breed);
         }

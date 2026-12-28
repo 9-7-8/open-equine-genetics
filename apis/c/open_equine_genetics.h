@@ -263,6 +263,10 @@ typedef struct {
     const char *id;
     const char *name;
     const char *country;
+    int format;                 /* 1 or 2 */
+    int reviewed;               /* 1 if the owner has checked this breed file; 0 in format 1 */
+    const char *const *country_codes;   /* ISO 3166-1 alpha-2; several for a shared origin */
+    size_t country_code_count;  /* 0 where the file gives none */
     const char *description;    /* NULL where not given */
     oeg_scores scores;
     const oeg_table *pools;

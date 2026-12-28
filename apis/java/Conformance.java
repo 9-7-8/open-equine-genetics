@@ -120,7 +120,9 @@ public class Conformance {
         }
         int i = 0;
         for (var breed : db.breeds().values()) {
-            out.add("breed " + breed.id() + " strains=" + breed.strains().size());
+            out.add("breed " + breed.id() + " strains=" + breed.strains().size() + " format=" + breed.format()
+                    + " reviewed=" + breed.reviewed()
+                    + " country_code=" + (breed.countryCode().isEmpty() ? "-" : String.join("|", breed.countryCode())));
             List<String> sexes = i < 3 ? List.of(OpenEquineGenetics.MARE, OpenEquineGenetics.STALLION)
                                        : List.of(OpenEquineGenetics.MARE);
             for (String sex : sexes) {

@@ -282,6 +282,9 @@ class Breed:
     strains: List[Strain]
     citations: List[Citation]
     raw: dict = field(repr=False)
+    format: int = 1
+    reviewed: bool = False           # whether the owner has checked this breed file (false in format 1)
+    country_code: List[str] = field(default_factory=list)   # ISO 3166-1 alpha-2; several for a shared origin; empty where not given
 
     def strain(self, name: str) -> Optional[Strain]:
         return next((s for s in self.strains if s.name == name), None)
@@ -898,6 +901,7 @@ def _breed(d: dict) -> Breed:
     if d.get("format") not in (1, 2):
         raise ValueError(f"breeds/{d.get('id')}.json: format {d.get('format')!r} is not one this reader knows (1 and 2)")
     pool = lambda p: _table(p, p["locus"], None, [], "autosomal")
+    code = d.get("country_code")
     return Breed(
         id=d["id"], name=d["name"], country=d["country"], description=d.get("description"),
         scores=d["scores"],
@@ -906,4 +910,6 @@ def _breed(d: dict) -> Breed:
                  for s in d.get("strains", [])],
         citations=_citations(d),
         raw=d,
+        format=d["format"], reviewed=d.get("reviewed", False),
+        country_code=[code] if isinstance(code, str) else list(code or []),
     )

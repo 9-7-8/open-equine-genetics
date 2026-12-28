@@ -716,6 +716,9 @@ struct Breed {
     std::vector<Strain> strains;
     std::vector<Citation> citations;
     Json raw;
+    int format = 1;
+    bool reviewed = false;                  // whether the owner has checked this breed file (false in format 1)
+    std::vector<std::string> country_code;  // ISO 3166-1 alpha-2; several for a shared origin; empty where not given
 
     const Strain* strain(const std::string& name_) const {
         for (const auto& s : strains) if (s.name == name_) return &s;
@@ -1086,6 +1089,12 @@ inline Breed breed(Json d) {
     const Json* format = d.find("format");
     if (!format || format->type != Json::Type::number || (format->number != 1 && format->number != 2))
         throw std::runtime_error("breeds/" + b.id + ".json: its format is not one this reader knows (1 and 2)");
+    b.format = static_cast<int>(format->number);
+    if (const Json* reviewed = d.find("reviewed")) b.reviewed = reviewed->type == Json::Type::boolean && reviewed->boolean;
+    if (const Json* code = d.find("country_code")) {
+        if (code->type == Json::Type::string) b.country_code.push_back(code->string);
+        else b.country_code = strings(d, "country_code", true);
+    }
     b.name = str(d, "name");
     b.country = str(d, "country");
     b.description = opt_str(d, "description");

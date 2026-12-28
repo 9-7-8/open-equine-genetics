@@ -90,7 +90,14 @@ fn core(db: &Database, out: &mut Vec<String>) {
         }
     }
     for (i, breed) in db.breeds.values().enumerate() {
-        out.push(format!("breed {} strains={}", breed.id, breed.strains.len()));
+        out.push(format!(
+            "breed {} strains={} format={} reviewed={} country_code={}",
+            breed.id,
+            breed.strains.len(),
+            breed.format,
+            breed.reviewed,
+            if breed.country_code.is_empty() { "-".to_string() } else { breed.country_code.join("|") }
+        ));
         let sexes: &[Sex] = if i < 3 { &[Sex::Mare, Sex::Stallion] } else { &[Sex::Mare] };
         for &sex in sexes {
             let horse = db.random_horse(Some(&breed.id), Some(sex), None, &mut || 0.5);

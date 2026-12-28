@@ -935,6 +935,19 @@ static void read_breed(loader *L, const jval *d, oeg_breed *b)
     b->id = req_str(L, d, "id");
     b->name = req_str(L, d, "name");
     b->country = req_str(L, d, "country");
+    b->format = (int)v->num;
+    b->reviewed = opt_bool(d, "reviewed", 0);
+    v = jget(d, "country_code");
+    if (v != NULL && v->type == J_STR) {
+        const char **one = (const char **)lalloc(L, sizeof *one);
+        if (one != NULL) {
+            one[0] = v->str;
+            b->country_codes = (const char *const *)one;
+            b->country_code_count = 1;
+        }
+    } else if (v != NULL) {
+        b->country_codes = str_list(L, d, "country_code", &b->country_code_count);
+    }
     b->description = opt_str(d, "description");
     if (scores == NULL || scores->type != J_OBJ) {
         report(L, "%s: \"scores\" is missing", L->file);

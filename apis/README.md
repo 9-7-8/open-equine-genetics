@@ -14,7 +14,8 @@ guide for all. None is required: the data is plain JSON, and any JSON parser can
 
 Each reader takes the path of this repository's root folder (the one holding `genes/`,
 `breeds/` and `names/`) and reads every file in those folders. It reads gene formats 2
-and 3 side by side ([knowledge/format.txt](../knowledge/format.txt)) and refuses a file
+and 3 and breed formats 1 and 2 (every file here is now gene format 3 or breed format 2;
+the older ones are those of the tagged version v0.1.0) ([knowledge/format.txt](../knowledge/format.txt)) and refuses a file
 whose format number it does not know. The Python reader is the reference: where this
 page and it disagree, it is right and this page is wrong.
 
@@ -40,6 +41,7 @@ in Java); what they do is the same.
 | `gene.frequency_table(population)` | One of the locus's frequency tables, by default the `"general population"` one. A table always has both `genotypes` and `alleles`: the one the file does not store is worked out (below). `stored` says which the file holds. |
 | `gene.genotype_table(population)`, `gene.allele_frequencies(population)` | The table's pairs with percents, and its allele frequencies. |
 | `gene.separation(other)` | How often this locus and another are split apart when a copy is passed on, in per cent; 50 where the file states no linkage. |
+| `breed.format`, `breed.reviewed`, `breed.country_code` | The breed file's format number; whether the owner has checked the file (false on a format 1 file); its ISO 3166-1 alpha-2 country codes as a list, empty where the file gives none (`countryCode` in Java, `country_codes` with a count in C). |
 | `breed.pool(locus, strain)` | The breed's gene pool at a locus: the strain's, if the strain has its own there, else the breed's. |
 
 ### One horse
@@ -87,6 +89,7 @@ a pair is read as (copy from the dam, copy from the sire).
 - Every frequency and breed pool is an estimate unless marked published. The main
   [README](../README.md) says how far to trust each part.
 - No reader evaluates `requires`, `penetrance` or `sex_limited` yet: no file sets them.
+  `gene.effects` is handed over as the file has it (one file, hmga2, has one).
 
 ## What shows, exactly
 
@@ -228,7 +231,7 @@ gene <id> <inheritance> <evidence> alleles=<count>
   with <locus>=<a>/<b>,<locus>=<a>/<b> : <a>/<b> -> <phenotype id>
   cross <a>/<b> x <a>/<b>
     <a>/<b> <probability %.6f> <phenotype id or ->
-breed <id> strains=<count>
+breed <id> strains=<count> format=<n> reviewed=<true|false> country_code=<code|code or ->
   horse <mare|stallion> strain=<name or ->
     <locus> <a>/<b> <phenotype id or ->
 == fields

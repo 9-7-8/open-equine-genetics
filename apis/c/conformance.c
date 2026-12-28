@@ -193,7 +193,10 @@ static int core(const oeg_database *db)
         print_gene(&db->all_genes[i]);
     for (i = 0; i < db->breed_count && ok; i++) {
         const oeg_breed *b = &db->breeds[i];
-        printf("breed %s strains=%lu\n", b->id, (unsigned long)b->strain_count);
+        printf("breed %s strains=%lu format=%d reviewed=%s country_code=", b->id, (unsigned long)b->strain_count,
+               b->format, b->reviewed ? "true" : "false");
+        print_list(b->country_codes, b->country_code_count, "|");
+        printf("\n");
         ok = print_breed_horse(db, b, OEG_MARE);
         if (ok && i < 3)
             ok = print_breed_horse(db, b, OEG_STALLION);

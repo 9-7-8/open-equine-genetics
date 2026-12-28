@@ -70,7 +70,8 @@ def core(db, out):
         for child in gene.cross(dam, sire):
             out.append(f"    {pair(child.alleles)} {child.probability:.6f} {phen(child.outcome)}")
     for i, breed in enumerate(db.breeds.values()):
-        out.append(f"breed {breed.id} strains={len(breed.strains)}")
+        out.append(f"breed {breed.id} strains={len(breed.strains)} format={breed.format} reviewed={'true' if breed.reviewed else 'false'}"
+                   f" country_code={'|'.join(breed.country_code) or '-'}")
         for sex in (MARE, STALLION) if i < 3 else (MARE,):
             horse = db.random_horse(breed.id, sex, rng=lambda: 0.5)
             out.append(f"  horse {horse.sex} strain={horse.strain or '-'}")

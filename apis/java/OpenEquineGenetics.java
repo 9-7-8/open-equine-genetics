@@ -320,10 +320,12 @@ public final class OpenEquineGenetics {
         }
     }
 
-    /** scores are estimated 1-10 scores, not measurements (evidence always "abstracted"); raw is the whole file. */
+    /** scores are estimated 1-10 scores, not measurements (evidence always "abstracted"); raw is the whole file.
+     *  reviewed says whether the owner has checked the breed file (false in format 1). countryCode holds the
+     *  ISO 3166-1 alpha-2 codes: one, several for a shared origin, or none where the file gives none. */
     public record Breed(String id, String name, String country, String description, Map<String, Object> scores,
                         List<GenotypeTable> pools, List<Strain> strains, List<Citation> citations,
-                        Map<String, Object> raw) {
+                        Map<String, Object> raw, int format, boolean reviewed, List<String> countryCode) {
 
         public Strain strain(String name) {
             return strains.stream().filter(s -> s.name().equals(name)).findFirst().orElse(null);
@@ -1328,9 +1330,19 @@ public final class OpenEquineGenetics {
             }
             strains.add(new Strain((String) s.get("name"), num(s.get("share")), Collections.unmodifiableList(sp)));
         }
+        List<String> codes = new ArrayList<>();
+        Object code = d.get("country_code");
+        if (code instanceof String) {
+            codes.add((String) code);
+        } else {
+            for (Object o : list(code)) {
+                codes.add((String) o);
+            }
+        }
         return new Breed((String) d.get("id"), (String) d.get("name"), (String) d.get("country"),
                 (String) d.get("description"), obj(d.get("scores")), Collections.unmodifiableList(pools),
-                Collections.unmodifiableList(strains), citations(d), d);
+                Collections.unmodifiableList(strains), citations(d), d,
+                (int) num(d.get("format")), Boolean.TRUE.equals(d.get("reviewed")), Collections.unmodifiableList(codes));
     }
 
     @SuppressWarnings("unchecked")
