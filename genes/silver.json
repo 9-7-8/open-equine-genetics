@@ -1,21 +1,32 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "silver",
   "species": "horse",
   "name": "Silver dapple",
   "symbol": "PMEL",
+  "aliases": ["PMEL17", "SILV", "taffy", "chocolate"],
   "chromosome": "6",
   "evidence": "published",
   "summary": "Silver (PMEL, formerly PMEL17 or SILV), a dominant dilution of black pigment caused by one missense change in exon 11 of the gene (Arg618Cys). It lightens black toward chocolate on the body and toward flaxen or silver-grey on the mane and tail, and leaves red pigment alone: a black becomes chocolate with a pale mane, a bay keeps its red body and its black points turn silver, and a chestnut carrying it looks unchanged while still passing it on. The same variant causes multiple congenital ocular anomalies (MCOA), an eye disorder that is milder with one copy and severe with two. Whether a chestnut carrier, whose coat shows no silver, runs the same eye risk is not established. Reported in Rocky Mountain and Kentucky Mountain horses, Icelandic Horses, Shetland and Welsh ponies, Morgans and some European draft lines. Also called silver dapple, taffy or chocolate.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": true,
   "alleles": [
-    { "id": "Z", "name": "Silver dapple", "wild_type": false, "quality": "unverified" },
-    { "id": "z", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified" }
+    { "id": "Z", "name": "Silver dapple", "wild_type": false, "quality": "unverified", "cites": ["andersson-2006"] },
+    { "id": "z", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified", "aliases": ["N"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Black pigment is left alone.", "changes_coat": false },
-    { "id": "silver", "name": "Silver dapple", "description": "Black pigment walked toward chocolate, and most of the way to flaxen on the mane and tail, with red untouched - a chocolate body under a pale mane on a black horse, silver bay on a bay. A chestnut carrier looks unchanged.", "changes_coat": true }
+    {
+      "id": "silver",
+      "name": "Silver dapple",
+      "description": "Black pigment walked toward chocolate, and most of the way to flaxen on the mane and tail, with red untouched - a chocolate body under a pale mane on a black horse, silver bay on a bay. A chestnut carrier looks unchanged.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "eumelanin", "action": "dilutes", "degree": "partial", "where": "body" },
+        { "pigment": "eumelanin", "action": "dilutes", "degree": "strong", "where": "hair_only" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["z", "z"], "phenotype": "wild" },
@@ -23,27 +34,41 @@
     { "alleles": ["Z", "Z"], "phenotype": "silver", "conditions": ["mcoa"] }
   ],
   "conditions": [
-    { "id": "mcoa-cyst", "name": "Ocular cysts (MCOA, one copy)", "description": "One silver copy. The milder form of multiple congenital ocular anomalies: translucent cysts of the iris, the ciliary body or the retina, often with few or no clinical signs. It was described in horses whose coats show silver; whether a chestnut carrier, whose coat does not, has the same risk is not established.", "severity": "informational" },
-    { "id": "mcoa", "name": "Multiple congenital ocular anomalies", "description": "Two silver copies. The severe form: an enlarged cornea, an abnormal iris or retina and cataracts, with sight impaired and sometimes lost.", "severity": "impairing" }
+    { "id": "mcoa-cyst", "name": "Ocular cysts (MCOA, one copy)", "description": "One silver copy. The milder form of multiple congenital ocular anomalies: translucent cysts of the iris, the ciliary body or the retina, often with few or no clinical signs. It was described in horses whose coats show silver; whether a chestnut carrier, whose coat does not, has the same risk is not established.", "severity": "informational", "cites": ["ucdavis-mcoa", "andersson-2013"] },
+    { "id": "mcoa", "name": "Multiple congenital ocular anomalies", "description": "Two silver copies. The severe form: an enlarged cornea, an abnormal iris or retina and cataracts, with sight impaired and sometimes lost.", "severity": "impairing", "cites": ["ucdavis-mcoa", "andersson-2013"] }
   ],
   "frequencies": [
     {
-      "population": "Rocky Mountain Horse (allele frequency of Z 0.32, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Rocky Mountain Horse",
+      "breed": "rocky_mountain_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Z", "frequency": 0.32 },
+        { "allele": "z", "frequency": 0.68 }
+      ],
       "genotypes": [
         { "alleles": ["Z", "Z"], "percent": 10.24 },
         { "alleles": ["Z", "z"], "percent": 43.52 },
         { "alleles": ["z", "z"], "percent": 46.24 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Z 0.32, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Quarter Horse (allele frequency of Z 0.0011, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Quarter Horse",
+      "breed": "quarter_horse",
       "evidence": "published",
-      "genotypes": [
-        { "alleles": ["Z", "Z"], "percent": 0.0001 },
-        { "alleles": ["Z", "z"], "percent": 0.2198 },
-        { "alleles": ["z", "z"], "percent": 99.7801 }
-      ]
+      "alleles": [
+        { "allele": "Z", "frequency": 0.0011 },
+        { "allele": "z", "frequency": 0.9989 }
+      ],
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Z 0.0011, relatedness-filtered, Avila et al. 2022.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
@@ -56,12 +81,12 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Silver", "url": "https://vgl.ucdavis.edu/test/silver", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Multiple Congenital Ocular Anomalies (MCOA)", "url": "https://vgl.ucdavis.edu/test/mcoa", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "pubmed", "label": "PMID 17029645: Andersson et al. 2006, a missense mutation in PMEL17 is associated with the Silver coat color in the horse", "url": "https://pubmed.ncbi.nlm.nih.gov/17029645/", "verified": false },
-    { "source": "pubmed", "label": "PMC3781063: Andersson et al. 2013, equine MCOA and silver coat colour result from the pleiotropic effects of mutant PMEL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781063/", "verified": false },
-    { "source": "other", "label": "University of Kentucky: Equine Coat Color Genetics 101", "url": "https://equine.mgcafe.uky.edu/news-story/equine-coat-color-genetics-101", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
+    { "id": "ucdavis-silver", "source": "ucdavis-vgl", "label": "UC Davis VGL: Silver", "url": "https://vgl.ucdavis.edu/test/silver", "verified": false },
+    { "id": "ucdavis-mcoa", "source": "ucdavis-vgl", "label": "UC Davis VGL: Multiple Congenital Ocular Anomalies (MCOA)", "url": "https://vgl.ucdavis.edu/test/mcoa", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "andersson-2006", "source": "pubmed", "label": "PMID 17029645: Andersson et al. 2006, a missense mutation in PMEL17 is associated with the Silver coat color in the horse", "url": "https://pubmed.ncbi.nlm.nih.gov/17029645/", "verified": false },
+    { "id": "andersson-2013", "source": "pubmed", "label": "PMC3781063: Andersson et al. 2013, equine MCOA and silver coat colour result from the pleiotropic effects of mutant PMEL", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3781063/", "verified": false },
+    { "id": "equine-university-kentucky-coat", "source": "other", "label": "University of Kentucky: Equine Coat Color Genetics 101", "url": "https://equine.mgcafe.uky.edu/news-story/equine-coat-color-genetics-101", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
   ]
 }
