@@ -340,6 +340,9 @@ frequencies   list.
   genotypes     optional. alleles + percent. Sums to 100. A pair not listed is 0.
   derived       required when both are present: "genotypes_from_alleles" (random mating
                 was assumed) or "alleles_from_genotypes" (counted).
+                Where the locus has "nonviable_genotypes", a table worked out from
+                allele frequencies may leave those pairs out and scale the living
+                pairs to 100 (acan); its "note" says so.
   sample_size   optional integer.
   year          optional.
   method        optional short text ("relatedness-filtered").
@@ -391,8 +394,9 @@ WHAT THE VALIDATOR ADDS FOR FORMAT 3
     dependencies between loci have no loop.
 11. "penetrance" and "survival" lie in 0 to 1 and carry evidence; "published" has cites.
 12. Every "cites" id is declared in the same file; citation ids are unique.
-13. A table's "alleles" sum to 1 and "genotypes" to 100; where both are present and
-    "derived" is "genotypes_from_alleles", they agree to the rounding shown.
+13. A table's "alleles" sum to 1 and "genotypes" to 100; where both are present they
+    agree to the rounding shown, in the direction "derived" names (with the nonviable
+    pairs left out and the rest scaled, where the table does that).
 14. A seed value has "evidence": "abstracted", a "kind", the fields its kind needs, and
     "on" naming non-deprecated alleles of the locus.
 15. An "effect" has "evidence": "published" and "cites".

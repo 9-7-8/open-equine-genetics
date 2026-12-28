@@ -114,21 +114,32 @@ function checkTable3(t, g, where, bad, citeIds) {
       const sexLinked = g.inheritance === "x_linked" || g.inheritance === "y_linked";
       if (t.derived === "genotypes_from_alleles" && !sexLinked) {
         // The genotypes must be what random mating gives, to the rounding the table shows.
+        // Where the locus has pairs that cannot live, a table may leave those out and
+        // scale the rest to 100; either reading is accepted, and one must fit every pair.
         const tolerance = 0.5 * 10 ** -shown + 1e-9;
         const given = new Map(t.genotypes.filter((r) => isPair(r.alleles)).map((r) => [key(r.alleles), r.percent]));
         const list = [...freq.keys()];
+        const want = new Map();
         for (let i = 0; i < list.length; i++) {
-          for (let j = i; j < list.length; j++) {
-            const want = (i === j ? 1 : 2) * freq.get(list[i]) * freq.get(list[j]) * 100;
-            const got = given.get(key([list[i], list[j]])) ?? 0;
-            if (Math.abs(want - got) > tolerance) bad(`${where}: ${key([list[i], list[j]])} is ${got}, but the allele frequencies give ${want.toFixed(shown + 2)}`);
-          }
+          for (let j = i; j < list.length; j++) want.set(key([list[i], list[j]]), (i === j ? 1 : 2) * freq.get(list[i]) * freq.get(list[j]) * 100);
         }
+        const misses = (expected) => [...expected].filter(([k, v]) => Math.abs(v - (given.get(k) ?? 0)) > tolerance);
+        let wrong = misses(want);
+        const dead = new Set((g.nonviable_genotypes ?? []).filter((r) => isPair(r.alleles)).map((r) => key(r.alleles)));
+        if (wrong.length && [...want.keys()].some((k) => dead.has(k))) {
+          const living = [...want].filter(([k]) => !dead.has(k));
+          const total = living.reduce((sum, [, v]) => sum + v, 0);
+          const scaled = new Map([...want].map(([k, v]) => [k, dead.has(k) ? 0 : (v / total) * 100]));
+          if (total > 0 && misses(scaled).length === 0) wrong = [];
+        }
+        for (const [k, v] of wrong) bad(`${where}: ${k} is ${given.get(k) ?? 0}, but the allele frequencies give ${v.toFixed(shown + 2)}`);
       }
       if (t.derived === "alleles_from_genotypes" && !sexLinked) {
+        // Counted from the pairs, to the rounding of the frequencies and of the percents:
+        // a percent rounded to its last place can move an allele's count by that much over 100.
         const counted = new Map();
         for (const r of t.genotypes) if (isPair(r.alleles)) for (const a of r.alleles) counted.set(a, (counted.get(a) ?? 0) + r.percent / 200);
-        const tol = 0.5 * 10 ** -Math.max(...[...freq.values()].map(decimals)) + 1e-9;
+        const tol = 0.5 * 10 ** -Math.max(...[...freq.values()].map(decimals)) + (0.5 * 10 ** -shown) / 100 + 1e-9;
         for (const a of new Set([...counted.keys(), ...freq.keys()])) {
           if (Math.abs((counted.get(a) ?? 0) - (freq.get(a) ?? 0)) > tol) bad(`${where}: allele "${a}" is ${freq.get(a) ?? 0}, but the genotypes count ${(counted.get(a) ?? 0).toFixed(6)}`);
         }
