@@ -19,6 +19,7 @@ int main(int argc, char **argv)
     oeg_pair dam = { "E", "e" }, sire = { "E", "e" };
     oeg_horse mare;
     oeg_pair_outcome *outcomes;
+    char *name;
     uint64_t seed = (uint64_t)time(NULL);
     size_t i, n;
 
@@ -26,7 +27,7 @@ int main(int argc, char **argv)
         fprintf(stderr, "%s\n", err);
         return 1;
     }
-    printf("%lu genes, %lu breeds\n\n", (unsigned long)db->gene_count, (unsigned long)db->breed_count);
+    printf("%lu genes, %lu breeds\n\n", (unsigned long)db->all_gene_count, (unsigned long)db->breed_count);
 
     /* What one pair does */
     extension = oeg_gene_find(db, "extension");
@@ -50,17 +51,21 @@ int main(int argc, char **argv)
         oeg_free(db);
         return 1;
     }
-    outcomes = (oeg_pair_outcome *)malloc((mare.genotype.count + 1) * sizeof *outcomes);
+    outcomes = oeg_outcomes(db, &mare.genotype, 0);
     if (outcomes != NULL) {
-        oeg_outcomes(db, &mare.genotype, outcomes);
         printf("A random Arabian mare's coat:\n");
         for (i = 0; i < mare.genotype.count; i++) {
             const oeg_locus_pair *lp = &mare.genotype.pairs[i];
             if (outcomes[i].phenotype != NULL && outcomes[i].phenotype->changes_coat)
-                printf("  %-12s %s/%s  %s\n", lp->locus, lp->pair.a, lp->pair.b, outcomes[i].phenotype->name);
+                printf("  %-12s %s/%s  %s (%s)\n", lp->locus, lp->pair.a ? lp->pair.a : "-", lp->pair.b ? lp->pair.b : "-",
+                       outcomes[i].phenotype->name, oeg_state_name(outcomes[i].state));
         }
-        free(outcomes);
+        oeg_outcomes_free(outcomes);
     }
+    name = oeg_colour_name(db, &mare.genotype, "en");
+    if (name != NULL)
+        printf("Her colour: %s\n", name);
+    oeg_string_free(name);
     oeg_horse_free(&mare);
     oeg_free(db);
     return 0;
