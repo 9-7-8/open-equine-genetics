@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "mushroom",
   "species": "horse",
   "name": "Mushroom",
@@ -8,15 +8,24 @@
   "evidence": "published",
   "summary": "Mushroom, a recessive dilution of red pigment caused by a frameshift in MFSD12 on chromosome 7 (c.600dupC, p.Asp201fs). Two copies turn a chestnut into a flat sepia, beige or taupe, often with a flaxen mane and tail, though the flaxen may come with it and not from it. On a bay the red areas may be diluted while the black points stay black, which is less well characterised; a black horse is not expected to show it. One copy shows nothing. Best documented in Shetland Ponies, where the variant matched the colour in all 96 ponies tested, and found at low frequency in Miniature Horses. UC Davis reports the genotypes as N/N, N/Mu and Mu/Mu. No effect on build or performance is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": true,
   "alleles": [
     { "id": "Mu", "name": "Mushroom (Mu; c.600dupC, p.Asp201fs)", "wild_type": false, "quality": "unverified" },
-    { "id": "mu", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified" }
+    { "id": "mu", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified", "aliases": ["N"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Red pigment is left alone.", "changes_coat": false },
     { "id": "mushroom-carrier", "name": "Mushroom carrier", "description": "One copy. No visible dilution; the horse passes the copy to about half its foals.", "changes_coat": false },
-    { "id": "mushroom", "name": "Mushroom", "description": "Two copies. Red pigment is diluted: a chestnut becomes a flat sepia, beige or taupe, often with a lighter or flaxen mane and tail. On a bay the red body may be diluted while the black mane, tail and points stay black, and not every bay with two copies shows it clearly: it varies with base colour, age and other modifiers. A black horse has little or no red to dilute and is not expected to show it.", "changes_coat": true }
+    {
+      "id": "mushroom",
+      "name": "Mushroom",
+      "description": "Two copies. Red pigment is diluted: a chestnut becomes a flat sepia, beige or taupe, often with a lighter or flaxen mane and tail. On a bay the red body may be diluted while the black mane, tail and points stay black, and not every bay with two copies shows it clearly: it varies with base colour, age and other modifiers. A black horse has little or no red to dilute and is not expected to show it.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "dilutes", "degree": "partial" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["mu", "mu"], "phenotype": "wild" },
@@ -25,13 +34,23 @@
   ],
   "frequencies": [
     {
-      "population": "Shetland Pony (allele frequency of Mu 0.23, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Shetland Pony",
+      "breed": "shetland_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Mu", "frequency": 0.23 },
+        { "allele": "mu", "frequency": 0.77 }
+      ],
       "genotypes": [
         { "alleles": ["Mu", "Mu"], "percent": 5.29 },
         { "alleles": ["Mu", "mu"], "percent": 35.42 },
         { "alleles": ["mu", "mu"], "percent": 59.29 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Mu 0.23, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
@@ -44,12 +63,12 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Tanaka et al., PMC6827053", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6827053/", "verified": false },
-    { "source": "paper", "label": "Nature s41586-020-2937-x", "url": "https://www.nature.com/articles/s41586-020-2937-x", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Mushroom", "url": "https://vgl.ucdavis.edu/test/mushroom", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "pubmed", "label": "PMID 31635058: MFSD12 frameshift and mushroom in Shetland Ponies", "url": "https://pubmed.ncbi.nlm.nih.gov/31635058/", "verified": false },
-    { "source": "other", "label": "Animal Genetics: Mushroom test", "url": "https://animalgenetics.com/horse-tests/equine-color-tests/194-mushroom/", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
+    { "id": "pmc6827053", "source": "pubmed", "label": "Tanaka et al., PMC6827053", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6827053/", "verified": false },
+    { "id": "nature-s41586-020-2937", "source": "paper", "label": "Nature s41586-020-2937-x", "url": "https://www.nature.com/articles/s41586-020-2937-x", "verified": false },
+    { "id": "ucdavis-mushroom", "source": "ucdavis-vgl", "label": "UC Davis VGL: Mushroom", "url": "https://vgl.ucdavis.edu/test/mushroom", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "pmid-31635058", "source": "pubmed", "label": "PMID 31635058: MFSD12 frameshift and mushroom in Shetland Ponies", "url": "https://pubmed.ncbi.nlm.nih.gov/31635058/", "verified": false },
+    { "id": "animalgenetics-animal-genetics-mushroom", "source": "other", "label": "Animal Genetics: Mushroom test", "url": "https://animalgenetics.com/horse-tests/equine-color-tests/194-mushroom/", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372: Avila et al. 2022, allele frequencies of colour variants in 28 breeds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false }
   ]
 }
