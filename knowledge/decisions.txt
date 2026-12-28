@@ -54,6 +54,12 @@ THE REPOSITORY (2026-10-12)
   asked for.
 - No mention of where the data was first exported from: the files that described or
   mapped to that origin were removed (owner, 2026-10-15).
+- Versions are tags (owner, 2026-12-27). v0.1.0 is the baseline, tagged before the
+  format review: 69 loci, 121 breeds, gene format 2, breed format 1. v1.0.0 comes when
+  the format review is done. A tag is never moved.
+- Version numbering (owner, 2026-12-27): the first number changes when an id or the
+  meaning of a field changes; the second for additions (loci, alleles, breeds, fields);
+  the third for corrections.
 
 THE AUDIT
 - Making the data accurate is its own job, locus by locus, against UC Davis VGL, OMIA and
@@ -137,6 +143,17 @@ MADE BY A SESSION, NOT ASKED (change freely, tell the owner)
   port must print the same, and the exact sampling rule; Rust on serde_json, every
   other port without dependencies.
 - The file layout and every field name in knowledge/format.txt.
+- (2026-12-27) The JSON Schemas in schema/ are strict: a field knowledge/format.txt does
+  not name is an error, and the id patterns are those every id already fits.
+- (2026-12-27) tools/check-ids.mjs holds breed ids as well as locus and allele ids, against
+  every tag named v*. The format's rules name only alleles and loci.
+- (2026-12-27) No frequency table or breed pool may give a share to an "invalid" allele
+  (tools/validate.mjs). shox's general-population table, the only one that did, was
+  removed, not rewritten.
+- (2026-12-27) CONTRIBUTING.md and the pull-request form: the clause is the owner's; the
+  rest restates rules already in this file and in knowledge/format.txt.
+- (2026-12-27) The automatic run (.github/workflows/checks.yml): what it runs, on Linux,
+  with Node 22 and Java 17, the oldest versions the READMEs promise.
 - genes/ is one flat folder with a "species" field in each file.
 - "sex" is not a locus.
 - The gene symbols filled into "symbol" (see known-issues.txt).
