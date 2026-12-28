@@ -1,12 +1,14 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "cvm",
   "species": "horse",
   "name": "CVM (cervical malformation)",
   "symbol": null,
+  "aliases": ["cervical vertebral malformation", "cervical vertebral compressive myelopathy", "CVCM", "wobbler syndrome"],
   "evidence": "abstracted",
   "summary": "CVM, cervical vertebral malformation, also called cervical vertebral compressive myelopathy (CVCM) or wobbler syndrome: the neck vertebrae press on the spinal cord and a young horse becomes ataxic. Held here as a made-up recessive allele; treating it as one locus is a simplification made in this data, not a claim about horse genetics. UC Davis says a genetic part is likely but no causal mutation has been found and no DNA test exists; the evidence fits many genes plus environment - rapid growth, a rich diet, injury - rather than one allele. Thoroughbreds, Quarter Horses and Warmbloods are said to be predisposed, and males are affected more often than females. UC Davis advises not breeding affected horses.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
     { "id": "cvm", "name": "Cervical malformation", "wild_type": false, "quality": "abstracted" },
@@ -36,10 +38,10 @@
     }
   ],
   "citations": [
-    { "source": "other", "label": "UC Davis Center for Equine Health: cervical vertebral compressive myelopathy (CVCM)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/cervical-vertebral-compressive-myelopathy-cvcm", "verified": false },
-    { "source": "paper", "label": "Veterinary Clinics of North America: Equine Practice: Rush and Reed, review of cervical vertebral stenotic myelopathy", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749073922000220", "verified": false },
-    { "source": "other", "label": "Merck Veterinary Manual: congenital and inherited anomalies of the musculoskeletal system in horses", "url": "https://www.merckvetmanual.com/musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system-in-horses", "verified": false },
-    { "source": "pubmed", "label": "PMC10650596: a family study of C6/C7 vertebral malformation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650596/", "verified": false },
-    { "source": "pubmed", "label": "PMC9412063: factors contributing to cervical vertebral stenotic myelopathy", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9412063/", "verified": false }
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: cervical vertebral compressive myelopathy (CVCM)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/cervical-vertebral-compressive-myelopathy-cvcm", "verified": false },
+    { "id": "sciencedirect-veterinary-clinics-north", "source": "paper", "label": "Veterinary Clinics of North America: Equine Practice: Rush and Reed, review of cervical vertebral stenotic myelopathy", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0749073922000220", "verified": false },
+    { "id": "merckvetmanual-merck-veterinary-manual", "source": "other", "label": "Merck Veterinary Manual: congenital and inherited anomalies of the musculoskeletal system in horses", "url": "https://www.merckvetmanual.com/musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system/congenital-and-inherited-anomalies-of-the-musculoskeletal-system-in-horses", "verified": false },
+    { "id": "pmc10650596", "source": "pubmed", "label": "PMC10650596: a family study of C6/C7 vertebral malformation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650596/", "verified": false },
+    { "id": "pmc9412063", "source": "pubmed", "label": "PMC9412063: factors contributing to cervical vertebral stenotic myelopathy", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9412063/", "verified": false }
   ]
 }

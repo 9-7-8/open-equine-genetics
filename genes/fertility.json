@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "fertility",
   "species": "horse",
   "name": "Fertility",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "How readily a horse breeds. Two copies of sf make every breeding half as likely to take. tw makes a pregnancy more likely to be twins.",
   "inheritance": "autosomal",
+  "dosage": "other",
   "affects_coat": false,
   "alleles": [
     { "id": "tw", "name": "Twinning", "wild_type": false, "quality": "abstracted" },

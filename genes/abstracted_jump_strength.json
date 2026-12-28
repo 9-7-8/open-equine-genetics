@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "abstracted_jump_strength",
   "species": "horse",
   "name": "Abstracted jump strength",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "A stand-in for inherited jumping ability: each J copy adds jump strength. Its alleles are invented. This locus had the id ryr2 until 2026-10-12, when it was renamed because it has nothing to do with that gene: the real RYR2 is the calcium-release channel of heart muscle, and no variant of that gene is established to affect jumping, performance or any other trait in the horse; research on equine heart-rhythm genetics has not produced a validated RYR2 allele.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": false,
   "alleles": [
     { "id": "J", "name": "Jumper", "wild_type": false, "quality": "abstracted" },

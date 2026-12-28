@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "megaesophagus",
   "species": "horse",
   "name": "Megaesophagus",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "Megaesophagus: a dilated gullet that does not move feed along. Held here as a made-up recessive allele; like CVM it is a breed condition with no confirmed causal variant, simplified to one locus. The case for heritability is strongest in Friesians: in a necropsy study of 852 horses, severe gullet disease was commoner in Friesians; about 2 per cent of Friesians seen at two Dutch referral clinics had it, against 0.5 per cent of other breeds (shares of horses, not carriers); 41 of 45 Dutch cases in 2002-2007 were Friesians, clustered in families; abnormal collagen is found even in very young foals. Candidate variants were reported in 2021, but no causal mutation or DNA test exists. Some cases are acquired, after choke or other gullet disease.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
     { "id": "meg", "name": "Megaesophagus", "wild_type": false, "quality": "abstracted" },
@@ -36,11 +37,11 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "PMID 24227010: Ploeg et al. 2014, gullet disease at necropsy in 852 horses, commoner in Friesians", "url": "https://pubmed.ncbi.nlm.nih.gov/24227010/", "verified": false },
-    { "source": "paper", "label": "Veterinary Pathology, 10.1177/0300985814556780: Ploeg et al. 2015, gullet dysfunction in Friesians, abnormal collagen", "url": "https://journals.sagepub.com/doi/10.1177/0300985814556780", "verified": false },
-    { "source": "other", "label": "Utrecht University research portal: Ploeg et al. 2015 (about 2% of Friesians at two referral clinics)", "url": "https://research-portal.uu.nl/en/publications/esophageal-dysfunction-in-friesian-horses-morphological-features/", "verified": false },
-    { "source": "other", "label": "The Horse: gullet problem hereditary in Friesians (45 cases, 41 Friesian)", "url": "https://thehorse.com/152981/esophageal-problem-hereditary-in-friesians/", "verified": false },
-    { "source": "other", "label": "FHANA: megaesophagus genetic research update", "url": "https://fhana.com/news/megaesophagus-genetic-research-update/", "verified": false },
-    { "source": "other", "label": "Fenway Foundation: megaesophagus", "url": "https://www.fenwayfoundation.com/megaesophagus", "verified": false }
+    { "id": "ploeg-2014", "source": "pubmed", "label": "PMID 24227010: Ploeg et al. 2014, gullet disease at necropsy in 852 horses, commoner in Friesians", "url": "https://pubmed.ncbi.nlm.nih.gov/24227010/", "verified": false },
+    { "id": "ploeg-2015", "source": "paper", "label": "Veterinary Pathology, 10.1177/0300985814556780: Ploeg et al. 2015, gullet dysfunction in Friesians, abnormal collagen", "url": "https://journals.sagepub.com/doi/10.1177/0300985814556780", "verified": false },
+    { "id": "research-portal-utrecht-university-research", "source": "other", "label": "Utrecht University research portal: Ploeg et al. 2015 (about 2% of Friesians at two referral clinics)", "url": "https://research-portal.uu.nl/en/publications/esophageal-dysfunction-in-friesian-horses-morphological-features/", "verified": false },
+    { "id": "thehorse-horse-gullet-problem", "source": "other", "label": "The Horse: gullet problem hereditary in Friesians (45 cases, 41 Friesian)", "url": "https://thehorse.com/152981/esophageal-problem-hereditary-in-friesians/", "verified": false },
+    { "id": "fhana-megaesophagus-genetic-research", "source": "other", "label": "FHANA: megaesophagus genetic research update", "url": "https://fhana.com/news/megaesophagus-genetic-research-update/", "verified": false },
+    { "id": "fenwayfoundation-fenway-foundation-megaesophagus", "source": "other", "label": "Fenway Foundation: megaesophagus", "url": "https://www.fenwayfoundation.com/megaesophagus", "verified": false }
   ]
 }
