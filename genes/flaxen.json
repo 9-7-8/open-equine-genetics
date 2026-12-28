@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "flaxen",
   "species": "horse",
   "name": "Flaxen",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "The pale mane and tail of a chestnut horse - from a few gold strands, or light and dark hairs mixed, to a near-white fall of hair - held here as a dosage of two made-up alleles. No gene, locus, variant or DNA test for flaxen has been published, so no position can be given; a candidate region on chromosome 14 is claimed only in sources that are not peer-reviewed. It is heritable: in Morgans especially, flaxen chestnuts bred together often give flaxen foals, and it can pass unseen through bay or black relatives. Breeders have long taken it for a recessive, but that rests on pedigrees, not on a published study, and the wide range of intensity fits no simple single-locus model. It touches only the mane and tail (perhaps feathering), only on a chestnut, and nothing else. Look-alikes have known genes and should be ruled out first: palomino (one cream), champagne on chestnut, mushroom, and silver, which lightens the mane and tail of a bay or black, not a chestnut.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": true,
   "alleles": [
     { "id": "Fl2", "name": "Flaxen, strong", "wild_type": false, "quality": "abstracted" },
@@ -15,10 +16,42 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "The mane and tail are the colour of the body. On a horse that makes black hair this is what every combination looks like - flaxen only shows on a chestnut.", "changes_coat": false },
-    { "id": "mild-flaxen", "name": "Mild flaxen", "description": "Red long hair shot through with gold and cream strands - enough to notice, not enough to call the horse flaxen at a distance.", "changes_coat": true },
-    { "id": "flaxen", "name": "Flaxen", "description": "Clearly blond mane, tail and forelock over a red body: the classic flaxen chestnut.", "changes_coat": true },
-    { "id": "strong-flaxen", "name": "Strong flaxen", "description": "Pale cream long hair against the body colour, with the hard contrast a Haflinger is known for.", "changes_coat": true },
-    { "id": "extreme-flaxen", "name": "Extreme flaxen", "description": "A near-white fall of mane and tail, with only a few darker strands left in it.", "changes_coat": true }
+    {
+      "id": "mild-flaxen",
+      "name": "Mild flaxen",
+      "description": "Red long hair shot through with gold and cream strands - enough to notice, not enough to call the horse flaxen at a distance.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "dilutes", "degree": "slight", "where": "hair_only" }
+      ]
+    },
+    {
+      "id": "flaxen",
+      "name": "Flaxen",
+      "description": "Clearly blond mane, tail and forelock over a red body: the classic flaxen chestnut.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "dilutes", "degree": "partial", "where": "hair_only" }
+      ]
+    },
+    {
+      "id": "strong-flaxen",
+      "name": "Strong flaxen",
+      "description": "Pale cream long hair against the body colour, with the hard contrast a Haflinger is known for.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "dilutes", "degree": "strong", "where": "hair_only" }
+      ]
+    },
+    {
+      "id": "extreme-flaxen",
+      "name": "Extreme flaxen",
+      "description": "A near-white fall of mane and tail, with only a few darker strands left in it.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "dilutes", "degree": "strong", "where": "hair_only" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["f", "f"], "phenotype": "wild" },
@@ -85,9 +118,9 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: horse tests (no flaxen test listed)", "url": "https://vgl.ucdavis.edu/tests", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "other", "label": "The Morgan Horse, September 2023: the colourful origins of Morgan colours (flaxen, no test)", "url": "https://www.morganhorse.com/upload/photos/page_1134_tmh_sept2023_colorful_originsof_morgan_colors_small.pdf", "verified": false },
-    { "source": "other", "label": "The Morgan Horse, February-March 2015: Back to Basics (flaxen inheritance, no test)", "url": "https://www.morganhorse.com/upload/photos/904TMH_FebMarch2015_BackToBasics.pdf", "verified": false }
+    { "id": "ucdavis-tests", "source": "ucdavis-vgl", "label": "UC Davis VGL: horse tests (no flaxen test listed)", "url": "https://vgl.ucdavis.edu/tests", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "morganhorse-morgan-horse-september", "source": "other", "label": "The Morgan Horse, September 2023: the colourful origins of Morgan colours (flaxen, no test)", "url": "https://www.morganhorse.com/upload/photos/page_1134_tmh_sept2023_colorful_originsof_morgan_colors_small.pdf", "verified": false },
+    { "id": "morganhorse-morgan-horse-february", "source": "other", "label": "The Morgan Horse, February-March 2015: Back to Basics (flaxen inheritance, no test)", "url": "https://www.morganhorse.com/upload/photos/904TMH_FebMarch2015_BackToBasics.pdf", "verified": false }
   ]
 }
