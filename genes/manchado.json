@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "manchado",
   "species": "horse",
   "name": "Manchado",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "A rare Argentine pattern: broad clean white over the back, crest and croup with smooth rounded islands of the base colour left inside it, a mostly white tail, and a dark head, belly and lower legs. Held here as a made-up recessive allele: two copies to show, so it can appear from two plain parents. That follows the leading idea in Sponenberg and Bellone's Equine Color Genetics (2017), a very rare recessive, but it is unproven - no gene, locus, variant, DNA test or OMIA entry exists, no pedigree study or genome-wide study has been published, and a somatic or other unusual cause has not been ruled out. Its own locus: it is not tobiano, sabino, splashed white or the leopard complex. Reported in a few horses, almost all in Argentina, among Criollos, Thoroughbreds, Arabians, polo ponies and Hackneys. No known effect on build, speed, hearing or sight.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": true,
   "alleles": [
     { "id": "ma", "name": "Manchado", "wild_type": false, "quality": "abstracted" },
@@ -15,12 +16,23 @@
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Two ordinary copies. Nothing shows and nothing is passed on.", "changes_coat": false },
     { "id": "manchado-carrier", "name": "Manchado carrier", "description": "One copy of ma. The horse is completely ordinary and there is no way to see it - but half its foals inherit the copy, and two carriers bred together are the only way manchado appears at all.", "changes_coat": false },
-    { "id": "manchado", "name": "Manchado", "description": "Broad, clean white over the back, crest, shoulder and croup, with smooth rounded islands of the base colour left inside it and a mostly white tail. The head, the underside of the neck, the belly and the lower legs stay coloured - the pattern is top-down, which is what separates it from splash.", "changes_coat": true }
+    {
+      "id": "manchado",
+      "name": "Manchado",
+      "description": "Broad, clean white over the back, crest, shoulder and croup, with smooth rounded islands of the base colour left inside it and a mostly white tail. The head, the underside of the neck, the belly and the lower legs stay coloured - the pattern is top-down, which is what separates it from splash.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["Ma", "Ma"], "phenotype": "wild" },
     { "alleles": ["ma", "Ma"], "phenotype": "manchado-carrier" },
     { "alleles": ["ma", "ma"], "phenotype": "manchado" }
+  ],
+  "seed_values": [
+    { "id": "layout", "name": "Layout of the white areas", "description": "Stands for where this copy's white areas fall. Two horses with the same number have the same layout. A model: nothing measured corresponds to it; the chance of a new layout at each passing-on is ours.", "evidence": "abstracted", "kind": "pattern", "on": ["ma"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.05 }, "combine": "first" }
   ],
   "frequencies": [
     {
@@ -33,7 +45,7 @@
     }
   ],
   "citations": [
-    { "source": "paper", "label": "Sponenberg and Bellone 2017, Equine Color Genetics, 4th edition (manchado, unmapped, thought a rare recessive)", "url": "https://doi.org/10.1002/9781119130628", "verified": false },
-    { "source": "pubmed", "label": "PMC10854722: 2024 review of white coat colour in horses (no manchado gene)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false }
+    { "id": "sponenberg-bellone-2017", "source": "paper", "label": "Sponenberg and Bellone 2017, Equine Color Genetics, 4th edition (manchado, unmapped, thought a rare recessive)", "url": "https://doi.org/10.1002/9781119130628", "verified": false },
+    { "id": "pmc10854722", "source": "pubmed", "label": "PMC10854722: 2024 review of white coat colour in horses (no manchado gene)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false }
   ]
 }

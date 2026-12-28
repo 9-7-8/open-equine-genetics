@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "sooty",
   "species": "horse",
   "name": "Sooty",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "The dark countershading that lies over a horse's topline, crest, shoulder and croup and makes it look darker than its base colour says - a muddy palomino, a smutty buckskin, a bay people keep calling black. It does nothing visible on a plain black. Held here as a dosage of two made-up alleles: no gene, locus, variant or DNA test for sooty has been published, so no position can be given. The name probably covers several things - black hairs mixed through the coat, dark-tipped hairs along the topline, and a general darkening of chestnut towards liver - and its control may differ between chestnut-based coats and coats with black points. It is heritable: in 1,369 foals of five Franches-Montagnes stallions (Henner et al. 2002) dark chestnut and dark bay looked recessive, in that breed only and with no variant found; a 2021 genome-wide study found a region containing SALL1 associated with how intense a chestnut is, a lead for chestnut darkening, not a sooty gene. It touches only the body coat, not build, speed or the long hair, and should not be confused with dun.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": true,
   "alleles": [
     { "id": "S2", "name": "Sooty, strong", "wild_type": false, "quality": "abstracted" },
@@ -15,10 +16,42 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No dark overlay - whatever the base colour and the dilutions made, that is what shows.", "changes_coat": false },
-    { "id": "faint-sooty", "name": "Faint sooty", "description": "A dark haze along the spine and a little shading over the croup. Easy to miss, and easy to mistake for a dun's dorsal stripe - which it is not: there are no leg bars, no shoulder bar and no mask with it.", "changes_coat": true },
-    { "id": "sooty", "name": "Sooty", "description": "An obviously darker topline, crest and upper barrel over a clearer belly and flank - the countershading the word usually means.", "changes_coat": true },
-    { "id": "heavy-sooty", "name": "Heavy sooty", "description": "A dark cape over the shoulder, back and croup, with the base colour left showing mostly low on the sides. On a chestnut-based coat the lower legs go muddy with it.", "changes_coat": true },
-    { "id": "extreme-sooty", "name": "Extreme sooty", "description": "Dark over nearly the whole body. A bay reads as brown or black, a buckskin as a dark bay, and a palomino as a bronze horse - which is the commonest reason a coat cannot be identified from a photograph.", "changes_coat": true }
+    {
+      "id": "faint-sooty",
+      "name": "Faint sooty",
+      "description": "A dark haze along the spine and a little shading over the croup. Easy to miss, and easy to mistake for a dun's dorsal stripe - which it is not: there are no leg bars, no shoulder bar and no mask with it.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "darkens", "degree": "slight", "where": "body" }
+      ]
+    },
+    {
+      "id": "sooty",
+      "name": "Sooty",
+      "description": "An obviously darker topline, crest and upper barrel over a clearer belly and flank - the countershading the word usually means.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "darkens", "degree": "partial", "where": "body" }
+      ]
+    },
+    {
+      "id": "heavy-sooty",
+      "name": "Heavy sooty",
+      "description": "A dark cape over the shoulder, back and croup, with the base colour left showing mostly low on the sides. On a chestnut-based coat the lower legs go muddy with it.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "darkens", "degree": "strong", "where": "body" }
+      ]
+    },
+    {
+      "id": "extreme-sooty",
+      "name": "Extreme sooty",
+      "description": "Dark over nearly the whole body. A bay reads as brown or black, a buckskin as a dark bay, and a palomino as a bronze horse - which is the commonest reason a coat cannot be identified from a photograph.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "pheomelanin", "action": "darkens", "degree": "strong", "where": "body" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["s", "s"], "phenotype": "wild" },
@@ -43,9 +76,9 @@
     }
   ],
   "citations": [
-    { "source": "paper", "label": "Sponenberg, Equine Color Genetics, chapter 5 (sooty, its control not straightforward)", "url": "https://onlinelibrary.wiley.com/doi/10.1002/9781119130628.ch5", "verified": false },
-    { "source": "pubmed", "label": "PMID 34343312: Hammons et al. 2021, J Hered 112:443-446, a region containing SALL1 and chestnut pigment intensity", "url": "https://pubmed.ncbi.nlm.nih.gov/34343312/", "verified": false },
-    { "source": "pubmed", "label": "PMID 12224446: Henner et al. 2002, Schweiz Arch Tierheilkd 144:405-412, coat colour in Franches-Montagnes horses (dark shades recessive)", "url": "https://pubmed.ncbi.nlm.nih.gov/12224446/", "verified": false },
-    { "source": "other", "label": "Schweizer Archiv fur Tierheilkunde: Henner et al. 2002, full text", "url": "https://sat.gstsvs.ch/fileadmin/media/pdf/archive/2002/08/SAT144080405.pdf", "verified": false }
+    { "id": "sponenberg-2017-ch5", "source": "paper", "label": "Sponenberg, Equine Color Genetics, chapter 5 (sooty, its control not straightforward)", "url": "https://onlinelibrary.wiley.com/doi/10.1002/9781119130628.ch5", "verified": false },
+    { "id": "hammons-2021", "source": "pubmed", "label": "PMID 34343312: Hammons et al. 2021, J Hered 112:443-446, a region containing SALL1 and chestnut pigment intensity", "url": "https://pubmed.ncbi.nlm.nih.gov/34343312/", "verified": false },
+    { "id": "henner-2002", "source": "pubmed", "label": "PMID 12224446: Henner et al. 2002, Schweiz Arch Tierheilkd 144:405-412, coat colour in Franches-Montagnes horses (dark shades recessive)", "url": "https://pubmed.ncbi.nlm.nih.gov/12224446/", "verified": false },
+    { "id": "sat-schweizer-archiv-fur", "source": "other", "label": "Schweizer Archiv fur Tierheilkunde: Henner et al. 2002, full text", "url": "https://sat.gstsvs.ch/fileadmin/media/pdf/archive/2002/08/SAT144080405.pdf", "verified": false }
   ]
 }

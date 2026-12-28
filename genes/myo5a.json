@@ -1,22 +1,33 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "myo5a",
   "species": "horse",
   "name": "MYO5A (lavender foal)",
   "symbol": "MYO5A",
+  "aliases": ["lavender foal syndrome", "coat colour dilution lethal", "myosin Va"],
   "chromosome": "1",
+  "position": { "assembly": "EquCab3.0", "chromosome": "1", "start": 139290592, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "MYO5A encodes myosin Va, a motor protein that carries pigment granules to the edge of pigment cells and vesicles within nerve cells. A single-base deletion in exon 30 (c.4249del, p.Arg1417Alafs*13; g.139290592del on chromosome 1, EquCab3.0) shifts the reading frame and leaves no working protein. Two copies cause lavender foal syndrome, also called coat colour dilution lethal: a foal born with a pale, diluted coat and severe neurological signs that dies or is put down shortly after birth. It is recessive, and carriers are healthy and look normal. It is chiefly a disease of Arabian horses, above all Egyptian lines, and turns up in some Arabian-derived populations. No MYO5A allele is known to give a healthy diluted horse, and no effect on build or performance is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": true,
   "alleles": [
-    { "id": "lfs", "name": "Lavender foal (LFS; g.138235715del, c.4249del)", "wild_type": false, "quality": "unverified" },
+    { "id": "lfs", "name": "Lavender foal (LFS; g.138235715del, c.4249del)", "wild_type": false, "quality": "unverified", "aliases": ["LFS"], "cites": ["omia-variant-510"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Two working copies. Nothing is wrong and nothing is passed on.", "changes_coat": false },
     { "id": "myo5a-carrier", "name": "MYO5A (lavender foal) carrier", "description": "One copy. The horse is healthy and looks normal, and passes the copy to half its foals. A foal is affected only when both parents pass it on.", "changes_coat": false },
-    { "id": "lavender-foal-syndrome", "name": "Lavender foal syndrome", "description": "Two copies. The foal is born with a diluted coat - lavender, pale pink, silver or pale grey, the shade varies - and with severe neurological signs: seizures, flickering eyes, stiff paddling legs, the neck and back arched rigidly backwards, and no ability to stand or nurse properly. It dies or is put down shortly after birth.", "changes_coat": true }
+    {
+      "id": "lavender-foal-syndrome",
+      "name": "Lavender foal syndrome",
+      "description": "Two copies. The foal is born with a diluted coat - lavender, pale pink, silver or pale grey, the shade varies - and with severe neurological signs: seizures, flickering eyes, stiff paddling legs, the neck and back arched rigidly backwards, and no ability to stand or nurse properly. It dies or is put down shortly after birth.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "dilutes" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["N", "N"], "phenotype": "wild" },
@@ -28,28 +39,54 @@
   ],
   "frequencies": [
     {
-      "population": "Arabian horses on one farm in Egypt (200 horses: 170 surveyed plus 30 traced through farm records for the disease; allele frequency 0.08, 16% carriers; partly targeted, not breed-wide)",
+      "population": "Arabian horses on one farm in Egypt",
       "evidence": "published",
+      "alleles": [
+        { "allele": "lfs", "frequency": 0.08 },
+        { "allele": "N", "frequency": 0.92 }
+      ],
       "genotypes": [
         { "alleles": ["lfs", "N"], "percent": 16 },
         { "alleles": ["N", "N"], "percent": 84 }
-      ]
+      ],
+      "derived": "alleles_from_genotypes",
+      "sample_size": 200,
+      "note": "200 horses: 170 surveyed plus 30 traced through farm records for the disease; allele frequency 0.08, 16% carriers; partly targeted, not breed-wide.",
+      "cites": ["lfs-egypt-farm"]
     },
     {
-      "population": "Egyptian Arabian (6 carriers in 58 horses, 10.3%, in the mapping study, Brooks et al. 2010; allele frequency 5.2%)",
+      "population": "Egyptian Arabian",
       "evidence": "published",
+      "alleles": [
+        { "allele": "lfs", "frequency": 0.052 },
+        { "allele": "N", "frequency": 0.948 }
+      ],
       "genotypes": [
         { "alleles": ["lfs", "N"], "percent": 10.3 },
         { "alleles": ["N", "N"], "percent": 89.7 }
-      ]
+      ],
+      "derived": "alleles_from_genotypes",
+      "sample_size": 58,
+      "year": 2010,
+      "note": "6 carriers in 58 horses, 10.3%, in the mapping study, Brooks et al. 2010; allele frequency 5.2%.",
+      "cites": ["brooks-2010", "brooks-2010-journal"]
     },
     {
-      "population": "Arabian, not of Egyptian descent (1 carrier in 56 horses, 1.8%, in the mapping study, Brooks et al. 2010; allele frequency 0.89%)",
+      "population": "Arabian, not of Egyptian descent",
       "evidence": "published",
+      "alleles": [
+        { "allele": "lfs", "frequency": 0.0089 },
+        { "allele": "N", "frequency": 0.9911 }
+      ],
       "genotypes": [
         { "alleles": ["lfs", "N"], "percent": 1.8 },
         { "alleles": ["N", "N"], "percent": 98.2 }
-      ]
+      ],
+      "derived": "alleles_from_genotypes",
+      "sample_size": 56,
+      "year": 2010,
+      "note": "1 carrier in 56 horses, 1.8%, in the mapping study, Brooks et al. 2010; allele frequency 0.89%.",
+      "cites": ["brooks-2010", "brooks-2010-journal"]
     },
     {
       "population": "general population",
@@ -61,16 +98,16 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Brooks et al., PMC2855325", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2855325/", "verified": false },
-    { "source": "omia", "label": "OMIA 001501", "url": "https://omia.org/OMIA001501/9796/", "verified": false },
-    { "source": "paper", "label": "EVJ 13604", "url": "https://beva.onlinelibrary.wiley.com/doi/10.1111/evj.13604?af=R", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Lavender Foal Syndrome (LFS)", "url": "https://vgl.ucdavis.edu/test/lfs", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: Lavender Foal Syndrome (LFS)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/lavender-foal-syndrome-lfs", "verified": false },
-    { "source": "other", "label": "MedlinePlus Genetics: MYO5A gene", "url": "https://medlineplus.gov/genetics/gene/myo5a/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Cream", "url": "https://vgl.ucdavis.edu/test/cream", "verified": false },
-    { "source": "pubmed", "label": "PMC8701198: carriers in wider Arabian and Arabian-derived populations", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8701198/", "verified": false },
-    { "source": "other", "label": "University of Kentucky: evidence for the origin of lavender foal syndrome among Egyptian Arabians", "url": "https://scholars.uky.edu/en/publications/evidence-for-origin-of-lavender-foal-syndrome-among-egyptian-arab/", "verified": false },
-    { "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.1000909: Brooks et al. 2010, the mapping study (printable)", "url": "https://journals.plos.org/plosgenetics/article/file?id=10.1371/journal.pgen.1000909&type=printable", "verified": false },
-    { "source": "omia", "label": "OMIA variant 510: MYO5A c.4249del", "url": "https://omia.org/variant/omia.variant:510/", "verified": false }
+    { "id": "brooks-2010", "source": "pubmed", "label": "Brooks et al., PMC2855325", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2855325/", "verified": false },
+    { "id": "omia-001501", "source": "omia", "label": "OMIA 001501", "url": "https://omia.org/OMIA001501/9796/", "verified": false },
+    { "id": "evj-13604", "source": "paper", "label": "EVJ 13604", "url": "https://beva.onlinelibrary.wiley.com/doi/10.1111/evj.13604?af=R", "verified": false },
+    { "id": "ucdavis-lfs", "source": "ucdavis-vgl", "label": "UC Davis VGL: Lavender Foal Syndrome (LFS)", "url": "https://vgl.ucdavis.edu/test/lfs", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: Lavender Foal Syndrome (LFS)", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/lavender-foal-syndrome-lfs", "verified": false },
+    { "id": "medlineplus-genetics-myo5a-gene", "source": "other", "label": "MedlinePlus Genetics: MYO5A gene", "url": "https://medlineplus.gov/genetics/gene/myo5a/", "verified": false },
+    { "id": "ucdavis-cream", "source": "ucdavis-vgl", "label": "UC Davis VGL: Cream", "url": "https://vgl.ucdavis.edu/test/cream", "verified": false },
+    { "id": "pmc8701198", "source": "pubmed", "label": "PMC8701198: carriers in wider Arabian and Arabian-derived populations", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8701198/", "verified": false },
+    { "id": "lfs-egypt-farm", "source": "other", "label": "University of Kentucky: evidence for the origin of lavender foal syndrome among Egyptian Arabians", "url": "https://scholars.uky.edu/en/publications/evidence-for-origin-of-lavender-foal-syndrome-among-egyptian-arab/", "verified": false },
+    { "id": "brooks-2010-journal", "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.1000909: Brooks et al. 2010, the mapping study (printable)", "url": "https://journals.plos.org/plosgenetics/article/file?id=10.1371/journal.pgen.1000909&type=printable", "verified": false },
+    { "id": "omia-variant-510", "source": "omia", "label": "OMIA variant 510: MYO5A c.4249del", "url": "https://omia.org/variant/omia.variant:510/", "verified": false }
   ]
 }

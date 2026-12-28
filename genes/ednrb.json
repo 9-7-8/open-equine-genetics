@@ -1,13 +1,16 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "ednrb",
   "species": "horse",
   "name": "EDNRB (frame overo)",
   "symbol": "EDNRB",
+  "aliases": ["frame overo", "endothelin receptor type B", "overo lethal white"],
   "chromosome": "17",
+  "position": { "assembly": "EquCab3.0", "chromosome": "17", "start": 50503041, "end": 50503042, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "EDNRB, endothelin receptor type B, on chromosome 17: part of a signalling pathway that both the pigment cells and the nerve cells of the gut depend on in the embryo. One two-base missense change, c.353_354delinsAG (p.Ile118Lys; g.50503041_50503042delinsCT on EquCab3.0), causes frame overo: big, sharp-edged white splotches across the middle of the side - barrel, flank, shoulder and lower neck - that never cross the back and rarely reach the belly, so colour is left framing them above and below. Broad white face, dark legs, and two sides that need not match; some carriers show almost nothing, which is why frame is tested for. The pattern is incompletely dominant and the lethal effect recessive: two copies (O/O) is Overo Lethal White - an all-white foal whose gut lacks its nerve supply and that does not survive. Found in Paint Horses, Quarter Horses, Thoroughbreds and other breeds with Paint ancestry. It has its locus to itself, so it stacks freely with every other white pattern.",
   "inheritance": "autosomal",
+  "dosage": "other",
   "affects_coat": true,
   "alleles": [
     { "id": "O", "name": "Frame overo (O; p.Ile118Lys)", "wild_type": false, "quality": "unverified" },
@@ -15,8 +18,25 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No white patches.", "changes_coat": false },
-    { "id": "frame-overo", "name": "Frame overo", "description": "Big, sharp-edged splotches of white across the middle of the side - barrel, flank, shoulder and lower neck - that never cross the back and rarely reach the belly, so the coloured coat is left framing them above and below, which is where the name comes from. The face is broadly white, often bald, and the legs stay dark but for the occasional coronet. The two sides need not match. Some carriers are marked so little you would never guess, which is why frame is tested for and not eyeballed.", "changes_coat": true },
-    { "id": "lethal-white", "name": "Lethal white", "description": "An all-white foal with pink skin - Overo Lethal White Syndrome, which two frame carriers produce one time in four. The gut lacks its nerve supply, which is fatal: the foal is typically colicky within its first 12 hours and dies, or is put down, within the first few days.", "changes_coat": true }
+    {
+      "id": "frame-overo",
+      "name": "Frame overo",
+      "description": "Big, sharp-edged splotches of white across the middle of the side - barrel, flank, shoulder and lower neck - that never cross the back and rarely reach the belly, so the coloured coat is left framing them above and below, which is where the name comes from. The face is broadly white, often bald, and the legs stay dark but for the occasional coronet. The two sides need not match. Some carriers are marked so little you would never guess, which is why frame is tested for and not eyeballed.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "patches" }
+      ]
+    },
+    {
+      "id": "lethal-white",
+      "name": "Lethal white",
+      "description": "An all-white foal with pink skin - Overo Lethal White Syndrome, which two frame carriers produce one time in four. The gut lacks its nerve supply, which is fatal: the foal is typically colicky within its first 12 hours and dies, or is put down, within the first few days.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "whole" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "birth", "complete": false }
+    }
   ],
   "genotypes": [
     { "alleles": ["N", "N"], "phenotype": "wild" },
@@ -26,22 +46,34 @@
   "conditions": [
     { "id": "overo-lethal-white", "name": "Overo lethal white syndrome", "description": "Two frame copies. The foal is born almost wholly white, its gut lacks its nerve supply, and it dies of colic or is put down shortly after birth.", "severity": "lethal_at_birth" }
   ],
+  "seed_values": [
+    { "id": "expression", "name": "Strength of expression", "description": "Where this copy falls within the range of white that its own variant is known to give: 0 the least, 1 the most. A model: nothing measured corresponds to it, and the starting spread and the drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["O"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.2 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" },
+    { "id": "layout", "name": "Layout of the white areas", "description": "Stands for where this copy's white areas fall. Two horses with the same number have the same layout. A model: nothing measured corresponds to it; the chance of a new layout at each passing-on is ours.", "evidence": "abstracted", "kind": "pattern", "on": ["O"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.05 }, "combine": "first" }
+  ],
   "frequencies": [
     {
-      "population": "American Paint Horse, Brazil (21.6% carry O, 89.5% of those classed as overo; 2018 study, sample size not given)",
+      "population": "American Paint Horse, Brazil",
+      "breed": "american_paint",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["O", "N"], "percent": 21.6 },
         { "alleles": ["N", "N"], "percent": 78.4 }
-      ]
+      ],
+      "year": 2018,
+      "note": "21.6% carry O, 89.5% of those classed as overo; 2018 study, sample size not given.",
+      "cites": ["ednrb-brazil-2018"]
     },
     {
-      "population": "American Paint Horse, United States (10.7% of 180 horses carry O)",
+      "population": "American Paint Horse, United States",
+      "breed": "american_paint",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["O", "N"], "percent": 10.7 },
         { "alleles": ["N", "N"], "percent": 89.3 }
-      ]
+      ],
+      "sample_size": 180,
+      "note": "10.7% of 180 horses carry O.",
+      "cites": ["science-for-animal-welfare-olws"]
     },
     {
       "population": "general population",
@@ -53,13 +85,13 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Metallinos et al., PMID 9585428", "url": "https://pubmed.ncbi.nlm.nih.gov/9585428/?dopt=Abstract", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL", "url": "https://vgl.ucdavis.edu/test/lethal-white-overo", "verified": false },
-    { "source": "paper", "label": "JAVMA 235(10):1204", "url": "https://avmajournals.avma.org/view/journals/javma/235/10/javma.235.10.1204.xml", "verified": false },
-    { "source": "pubmed", "label": "PMID 11197568", "url": "https://pubmed.ncbi.nlm.nih.gov/11197568/", "verified": false },
-    { "source": "omia", "label": "OMIA 000629-9796: lethal white foal syndrome (EDNRB position on EquCab3.0)", "url": "https://omia.org/OMIA000629/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMID 30096357: EDNRB genotyping of Paint Horses in Brazil (2018)", "url": "https://pubmed.ncbi.nlm.nih.gov/30096357/", "verified": false },
-    { "source": "other", "label": "Science for Animal Welfare: overo lethal white foal syndrome in the American Paint Horse", "url": "https://scienceforanimalwelfare.org/species/horse/american-paint-horse/overo-lethal-white-foal-syndrome/", "verified": false },
-    { "source": "other", "label": "University of Minnesota Extension: overo lethal white syndrome", "url": "https://extension.umn.edu/agriculture/animals-and-livestock/horse/overo-lethal-white-syndrome-olws", "verified": false }
+    { "id": "metallinos-1998", "source": "pubmed", "label": "Metallinos et al., PMID 9585428", "url": "https://pubmed.ncbi.nlm.nih.gov/9585428/?dopt=Abstract", "verified": false },
+    { "id": "ucdavis-lethal-white-overo", "source": "ucdavis-vgl", "label": "UC Davis VGL", "url": "https://vgl.ucdavis.edu/test/lethal-white-overo", "verified": false },
+    { "id": "avmajournals-javma-235-10", "source": "paper", "label": "JAVMA 235(10):1204", "url": "https://avmajournals.avma.org/view/journals/javma/235/10/javma.235.10.1204.xml", "verified": false },
+    { "id": "pmid-11197568", "source": "pubmed", "label": "PMID 11197568", "url": "https://pubmed.ncbi.nlm.nih.gov/11197568/", "verified": false },
+    { "id": "omia-000629", "source": "omia", "label": "OMIA 000629-9796: lethal white foal syndrome (EDNRB position on EquCab3.0)", "url": "https://omia.org/OMIA000629/9796/", "verified": false },
+    { "id": "ednrb-brazil-2018", "source": "pubmed", "label": "PMID 30096357: EDNRB genotyping of Paint Horses in Brazil (2018)", "url": "https://pubmed.ncbi.nlm.nih.gov/30096357/", "verified": false },
+    { "id": "science-for-animal-welfare-olws", "source": "other", "label": "Science for Animal Welfare: overo lethal white foal syndrome in the American Paint Horse", "url": "https://scienceforanimalwelfare.org/species/horse/american-paint-horse/overo-lethal-white-foal-syndrome/", "verified": false },
+    { "id": "extension-university-minnesota-overo", "source": "other", "label": "University of Minnesota Extension: overo lethal white syndrome", "url": "https://extension.umn.edu/agriculture/animals-and-livestock/horse/overo-lethal-white-syndrome-olws", "verified": false }
   ]
 }

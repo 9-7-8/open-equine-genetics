@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "rabicano",
   "species": "horse",
   "name": "Rabicano",
@@ -7,6 +7,7 @@
   "evidence": "abstracted",
   "summary": "White ticking that starts at the tail dock and the flank and works forward - a frosted, banded coon tail, a scatter of white hairs over the rear barrel and belly, and broken vertical rib bars on the strongest ones. How much shows varies from horse to horse and can be almost nothing, so a horse recorded as solid can throw a heavily ticked foal. Not classic roan: the tail tells them apart, and it lacks the large face and leg white of sabino patterns. Held here as a made-up dominant allele: it is thought dominant in some families, but that is not established. No gene, variant or DNA test is published. The best lead is a 2021 UC Davis dissertation (Esdaile): in 61 rabicano horses and 36 controls, a possible 1.7 Mb haplotype around KITLG on chromosome 28 was associated with it, its best marker (rs397240012, g.15967332G>A on EquCab3.0) in a skin enhancer about 160 kb upstream of KITLG; no coding variant tested matched the phenotype fully. KITLG is the signal KIT receives, but no KIT allele is known to cause rabicano. Seen in Quarter Horses, Arabians, Thoroughbreds, Warmbloods, Mangalarga and Criollo horses. No known effect on build, speed or the long hair.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": true,
   "alleles": [
     { "id": "Rb", "name": "Rabicano", "wild_type": false, "quality": "abstracted" },
@@ -14,13 +15,32 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No white ticking.", "changes_coat": false },
-    { "id": "rabicano", "name": "Rabicano", "description": "White ticking from the tail dock and flank forward - a frosted, banded coon tail and a scatter of white hairs over the rear barrel and belly. How much shows varies enormously and can be almost nothing: a horse recorded as solid can carry it and throw a strongly ticked foal.", "changes_coat": true },
-    { "id": "strong-rabicano", "name": "Strong rabicano", "description": "Two copies. The same pattern with its floor raised - a horse that never comes out entirely plain, often with broken vertical rib bars up the barrel and enough white to be mistaken for a roan until you look at its tail.", "changes_coat": true }
+    {
+      "id": "rabicano",
+      "name": "Rabicano",
+      "description": "White ticking from the tail dock and flank forward - a frosted, banded coon tail and a scatter of white hairs over the rear barrel and belly. How much shows varies enormously and can be almost nothing: a horse recorded as solid can carry it and throw a strongly ticked foal.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "interspersed" }
+      ]
+    },
+    {
+      "id": "strong-rabicano",
+      "name": "Strong rabicano",
+      "description": "Two copies. The same pattern with its floor raised - a horse that never comes out entirely plain, often with broken vertical rib bars up the barrel and enough white to be mistaken for a roan until you look at its tail.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "interspersed" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["rb", "rb"], "phenotype": "wild" },
     { "alleles": ["Rb", "rb"], "phenotype": "rabicano" },
     { "alleles": ["Rb", "Rb"], "phenotype": "strong-rabicano" }
+  ],
+  "seed_values": [
+    { "id": "expression", "name": "Strength of expression", "description": "Where this copy falls within the range of white ticking that its own variant is known to give: 0 the least, 1 the most. A model: nothing measured corresponds to it, and the starting spread and the drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["Rb"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.2 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" }
   ],
   "frequencies": [
     {
@@ -34,10 +54,10 @@
     }
   ],
   "citations": [
-    { "source": "other", "label": "AQHA: five major variations in horse colour (rabicano and roan)", "url": "https://www.aqha.com/-/five-major-variations-in-horse-color", "verified": false },
-    { "source": "other", "label": "eScholarship: Esdaile 2021, UC Davis dissertation, the rabicano phenotype and a haplotype around KITLG", "url": "https://escholarship.org/uc/item/95w0q51r", "verified": false },
-    { "source": "other", "label": "University of Florida equine genetics: rabicano project", "url": "http://www.ufequinegenetics.org/rabicano.html", "verified": false },
-    { "source": "pubmed", "label": "PMC10854722: 2024 review of white coat colour in horses", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: horse tests (no rabicano test)", "url": "https://vgl.ucdavis.edu/tests", "verified": false }
+    { "id": "aqha-five-major-variations", "source": "other", "label": "AQHA: five major variations in horse colour (rabicano and roan)", "url": "https://www.aqha.com/-/five-major-variations-in-horse-color", "verified": false },
+    { "id": "esdaile-2021", "source": "other", "label": "eScholarship: Esdaile 2021, UC Davis dissertation, the rabicano phenotype and a haplotype around KITLG", "url": "https://escholarship.org/uc/item/95w0q51r", "verified": false },
+    { "id": "ufequinegenetics-university-florida-equine", "source": "other", "label": "University of Florida equine genetics: rabicano project", "url": "http://www.ufequinegenetics.org/rabicano.html", "verified": false },
+    { "id": "pmc10854722", "source": "pubmed", "label": "PMC10854722: 2024 review of white coat colour in horses", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10854722/", "verified": false },
+    { "id": "ucdavis-tests", "source": "ucdavis-vgl", "label": "UC Davis VGL: horse tests (no rabicano test)", "url": "https://vgl.ucdavis.edu/tests", "verified": false }
   ]
 }
