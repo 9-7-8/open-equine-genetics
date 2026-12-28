@@ -2,15 +2,19 @@
 // Checks every genes/*.json and breeds/*.json against the rules in knowledge/format.txt.
 // Needs Node 22 or newer, no packages.
 //
-//   node tools/validate.mjs
+//   node tools/validate.mjs            the files of this repository
+//   node tools/validate.mjs <folder>   a folder holding genes/ and breeds/
+//
+// Its companions: tools/check-schema.mjs (the shape of each file, from the JSON Schemas
+// in schema/) and tools/check-ids.mjs (no id removed, renamed or reordered since a tag).
 //
 // Exit 0 and one summary line when clean; exit 1 and a list of problems when not.
 
 import { readFileSync, readdirSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const root = process.argv[2] ? resolve(process.argv[2]) : join(dirname(fileURLToPath(import.meta.url)), "..");
 const problems = [];
 const EVIDENCE = ["published", "abstracted"];
 const FREQ_EVIDENCE = ["published", "estimated"];
