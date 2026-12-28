@@ -1,0 +1,37 @@
+{
+  "format": 3,
+  "id": "sex",
+  "species": "horse",
+  "name": "Sex",
+  "symbol": null,
+  "evidence": "abstracted",
+  "summary": "Whether a horse is a mare or a stallion, written as one locus with two alleles. It is a stand-in for the whole pair of sex chromosomes: a mare has two X chromosomes and a stallion an X and a Y. Every foal takes an X from its dam and an X or a Y from its sire. Loci marked x_linked or y_linked follow this locus. Disorders of sex development are not modelled.",
+  "inheritance": "sex_determining",
+  "affects_coat": false,
+  "alleles": [
+    { "id": "X", "name": "X chromosome", "wild_type": true, "quality": "abstracted" },
+    { "id": "Y", "name": "Y chromosome", "wild_type": false, "quality": "abstracted" }
+  ],
+  "phenotypes": [
+    { "id": "female", "name": "Mare", "description": "Two X chromosomes.", "changes_coat": false },
+    { "id": "male", "name": "Stallion", "description": "An X and a Y chromosome.", "changes_coat": false }
+  ],
+  "genotypes": [
+    { "alleles": ["X", "X"], "phenotype": "female" },
+    { "alleles": ["X", "Y"], "phenotype": "male" }
+  ],
+  "nonviable_genotypes": [
+    { "alleles": ["Y", "Y"] }
+  ],
+  "frequencies": [
+    {
+      "population": "general population",
+      "evidence": "estimated",
+      "genotypes": [
+        { "alleles": ["X", "X"], "percent": 50 },
+        { "alleles": ["X", "Y"], "percent": 50 }
+      ]
+    }
+  ],
+  "citations": []
+}
