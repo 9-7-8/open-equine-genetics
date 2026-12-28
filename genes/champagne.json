@@ -1,21 +1,31 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "champagne",
   "species": "horse",
   "name": "Champagne",
   "symbol": "SLC36A1",
+  "aliases": ["champagne dilution"],
   "chromosome": "14",
   "evidence": "published",
   "summary": "Champagne, a dominant dilution caused by one missense change in SLC36A1 on chromosome 14 (c.188C>G, T63R). It lightens both pigments: red to gold and black to brown or chocolate - gold champagne on a chestnut, amber on a bay, classic on a black. One copy and two look the same; no visible double-champagne effect is established. Its surest signs are in the skin and eyes rather than the coat: pinkish or lavender skin that gains darker mottling with age, and eyes that are blue or blue-green in the foal and darken to amber, hazel or light brown. UC Davis recognises one champagne allele only. Described as concentrated in the Tennessee Walking Horse, Missouri Fox Trotter, American Cream Draft, Quarter Horse and related breeds, without published figures.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": true,
   "alleles": [
-    { "id": "Ch", "name": "Champagne", "wild_type": false, "quality": "unverified" },
-    { "id": "c", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified" }
+    { "id": "Ch", "name": "Champagne", "wild_type": false, "quality": "unverified", "aliases": ["CH"], "cites": ["cook-2008"] },
+    { "id": "c", "name": "Wild-type (N)", "wild_type": true, "quality": "unverified", "aliases": ["N"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No dilution.", "changes_coat": false },
-    { "id": "champagne", "name": "Champagne", "description": "Both pigments diluted: red to gold and black to brown or chocolate - gold champagne on a chestnut, amber champagne with brown points on a bay, classic champagne, a dark tan or taupe, on a black. One copy and two look the same. The skin is pinkish or lavender and mottles darker with age; the eyes are blue or blue-green in the foal and darken to amber, hazel or light brown.", "changes_coat": true }
+    {
+      "id": "champagne",
+      "name": "Champagne",
+      "description": "Both pigments diluted: red to gold and black to brown or chocolate - gold champagne on a chestnut, amber champagne with brown points on a bay, classic champagne, a dark tan or taupe, on a black. One copy and two look the same. The skin is pinkish or lavender and mottles darker with age; the eyes are blue or blue-green in the foal and darken to amber, hazel or light brown.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "dilutes", "degree": "strong" }
+      ]
+    }
   ],
   "genotypes": [
     { "alleles": ["c", "c"], "phenotype": "wild" },
@@ -24,76 +34,153 @@
   ],
   "frequencies": [
     {
-      "population": "Missouri Fox Trotter (allele frequency of Ch 0.054, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Missouri Fox Trotter",
+      "breed": "missouri_fox_trotter",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.054 },
+        { "allele": "c", "frequency": 0.946 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.2916 },
         { "alleles": ["Ch", "c"], "percent": 10.2168 },
         { "alleles": ["c", "c"], "percent": 89.4916 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.054, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Rocky Mountain Horse (allele frequency of Ch 0.026, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Rocky Mountain Horse",
+      "breed": "rocky_mountain_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.026 },
+        { "allele": "c", "frequency": 0.974 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0676 },
         { "alleles": ["Ch", "c"], "percent": 5.0648 },
         { "alleles": ["c", "c"], "percent": 94.8676 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.026, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Miniature Horse (allele frequency of Ch 0.017, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Miniature Horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.017 },
+        { "allele": "c", "frequency": 0.983 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0289 },
         { "alleles": ["Ch", "c"], "percent": 3.3422 },
         { "alleles": ["c", "c"], "percent": 96.6289 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.017, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Gypsy Cob (allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Gypsy Cob",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.008 },
+        { "allele": "c", "frequency": 0.992 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0064 },
         { "alleles": ["Ch", "c"], "percent": 1.5872 },
         { "alleles": ["c", "c"], "percent": 98.4064 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Quarter Horse (allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Quarter Horse",
+      "breed": "quarter_horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.008 },
+        { "allele": "c", "frequency": 0.992 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0064 },
         { "alleles": ["Ch", "c"], "percent": 1.5872 },
         { "alleles": ["c", "c"], "percent": 98.4064 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Tennessee Walking Horse (allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Tennessee Walking Horse",
+      "breed": "tennessee_walking",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.008 },
+        { "allele": "c", "frequency": 0.992 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0064 },
         { "alleles": ["Ch", "c"], "percent": 1.5872 },
         { "alleles": ["c", "c"], "percent": 98.4064 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.008, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Paint Horse (allele frequency of Ch 0.007, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Paint Horse",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.007 },
+        { "allele": "c", "frequency": 0.993 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0049 },
         { "alleles": ["Ch", "c"], "percent": 1.3902 },
         { "alleles": ["c", "c"], "percent": 98.6049 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.007, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
-      "population": "Shetland Pony (allele frequency of Ch 0.002, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating)",
+      "population": "Shetland Pony",
+      "breed": "shetland_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "Ch", "frequency": 0.002 },
+        { "allele": "c", "frequency": 0.998 }
+      ],
       "genotypes": [
         { "alleles": ["Ch", "Ch"], "percent": 0.0004 },
         { "alleles": ["Ch", "c"], "percent": 0.3992 },
         { "alleles": ["c", "c"], "percent": 99.6004 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "method": "relatedness-filtered",
+      "year": 2022,
+      "note": "Allele frequency of Ch 0.002, relatedness-filtered, Avila et al. 2022; genotype shares worked out from it assuming random mating.",
+      "cites": ["avila-2022"]
     },
     {
       "population": "general population",
@@ -106,11 +193,11 @@
     }
   ],
   "citations": [
-    { "source": "paper", "label": "Cook et al., PLoS Genet. 4:e1000195", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1000195", "verified": false },
-    { "source": "omia", "label": "OMIA 001263", "url": "https://omia.org/OMIA001263/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMC9498372", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Champagne", "url": "https://vgl.ucdavis.edu/test/champagne", "verified": false },
-    { "source": "other", "label": "AQHA: the unusual horse color called champagne", "url": "https://www.aqha.com/widget/-/the-unusual-horse-color-called-champagne", "verified": false },
-    { "source": "other", "label": "University of Kentucky: Equine Coat Color Genetics 101", "url": "https://equine.mgcafe.uky.edu/news-story/equine-coat-color-genetics-101", "verified": false }
+    { "id": "cook-2008", "source": "paper", "label": "Cook et al., PLoS Genet. 4:e1000195", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1000195", "verified": false },
+    { "id": "omia-001263", "source": "omia", "label": "OMIA 001263", "url": "https://omia.org/OMIA001263/9796/", "verified": false },
+    { "id": "avila-2022", "source": "pubmed", "label": "PMC9498372", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498372/", "verified": false },
+    { "id": "ucdavis-champagne", "source": "ucdavis-vgl", "label": "UC Davis VGL: Champagne", "url": "https://vgl.ucdavis.edu/test/champagne", "verified": false },
+    { "id": "aqha-unusual-horse-color", "source": "other", "label": "AQHA: the unusual horse color called champagne", "url": "https://www.aqha.com/widget/-/the-unusual-horse-color-called-champagne", "verified": false },
+    { "id": "equine-university-kentucky-coat", "source": "other", "label": "University of Kentucky: Equine Coat Color Genetics 101", "url": "https://equine.mgcafe.uky.edu/news-story/equine-coat-color-genetics-101", "verified": false }
   ]
 }
