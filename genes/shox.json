@@ -47,14 +47,6 @@
         { "alleles": ["Del2", "N"], "percent": 1.996 },
         { "alleles": ["N", "N"], "percent": 88.6423 }
       ]
-    },
-    {
-      "population": "general population",
-      "evidence": "estimated",
-      "genotypes": [
-        { "alleles": ["sa", "N"], "percent": 2 },
-        { "alleles": ["N", "N"], "percent": 98 }
-      ]
     }
   ],
   "citations": [
