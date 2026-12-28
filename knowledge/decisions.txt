@@ -66,7 +66,7 @@ THE AUDIT
   and commits.
 - An outcome nobody has described is marked as undocumented, never guessed.
 - "affects_coat" means the hair coat only (body, mane, tail, feathering); a new optional
-  "affects_eye" marks loci drawn on the eye, true on tiger_eye and the eight eye loci,
+  "affects_eye" marks loci that act on the eye, true on tiger_eye and the eight eye loci,
   whose outcomes have "changes_coat": false. In the format, the validator and all five
   readers (owner, 2026-10-15).
 - Friesian hydrocephalus is added as the published locus b3galnt2 (owner, 2026-10-15).

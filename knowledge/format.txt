@@ -16,13 +16,13 @@ name          a readable name.
 symbol        the gene symbol (MC1R, KIT) or null. null for every abstraction.
 chromosome    optional. The horse chromosome the locus is on: "1" to "31", "X" or "Y".
               Left out where no source has been read for it, and on every abstraction.
-              (Added 2026-10-12. An optional field, so "format" stays 1.)
+              (Added 2026-10-12 as an optional field, with no change of format number.)
 evidence      "published" or "abstracted". See EVIDENCE below.
 summary       one to three sentences on what the locus does.
 inheritance   "autosomal", "x_linked" or "y_linked".
 affects_coat  true if any genotype changes the hair coat's colour or pattern (body, mane,
               tail, feathering). Not the eyes (owner, 2026-10-15).
-affects_eye   optional, default false. true if any genotype changes how the eye is drawn:
+affects_eye   optional, default false. true if any genotype changes how the eye looks:
               the iris, its sectors or the sclera (tiger_eye and the eight eye loci).
               An eye outcome has "changes_coat": false.
 
@@ -50,7 +50,7 @@ phenotypes    list of the outcomes this locus can produce.
   id, name, description
   documented    optional. false marks an outcome that stands for "nobody has described
                 this pair".
-  changes_coat  false means this outcome paints nothing on the coat. It does NOT mean
+  changes_coat  false means this outcome changes nothing on the coat. It does NOT mean
                 "healthy" or "normal": every outcome of a non-coat locus is false.
 
 genotypes     list covering EVERY pair of alleles that can exist, each exactly once.
@@ -150,6 +150,7 @@ pools         the breed's gene pools, one per locus it has one at. A locus with 
               here is at its usual frequency (the gene file's tables).
   locus         a locus id from genes/.
   evidence      "estimated" (a number of ours) or "published" (from a cited survey).
+                Two pools are published so far; every other one is estimated.
   genotypes     alleles + percent, as in a gene file's frequency table. Each pair must be a
                 genotype of the locus. Percents sum to 100.
 strains       optional. Named lines within a breed whose pools differ at some loci.
@@ -157,7 +158,8 @@ strains       optional. Named lines within a breed whose pools differ at some lo
   share         the percent of the breed in this strain. Shares sum to 100.
   pools         as above. At each locus a strain lists, its pool replaces the breed's for
                 horses of that strain; at every other locus the breed's pool applies.
-citations     list, as in a gene file. Empty for every breed so far.
+citations     list, as in a gene file. Empty for every breed but the two that have a
+              published pool (american_miniature, friesian).
 
 Not in a breed file yet: a real height, weight or body type, and the free-text notes on
 each breed, which have not been sorted into facts.
