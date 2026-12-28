@@ -1,35 +1,47 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "brindle",
   "species": "horse",
   "name": "Brindle (MBTPS2)",
   "symbol": "MBTPS2",
+  "aliases": ["brindle 1"],
   "chromosome": "X",
   "evidence": "published",
   "summary": "Brindle 1 (BR1), an X-linked variant in MBTPS2 that alters how the gene's transcript is spliced. A mare with one copy has irregular stripes of altered hair texture, sometimes with visible differences in pigment, running from the back down the sides and over the neck, hindquarters and upper legs; they follow which X chromosome each patch of skin uses. A stallion with the variant, and a mare with two copies, have a sparse mane and tail and no classic stripes. A stallion passes it to every daughter and to no son. It is one validated, inherited form of brindle, not the explanation for every brindle-looking horse: brindle looks have more than one cause, and some such horses are chimeras or mosaics with no inherited allele. It is rare and known from one Quarter Horse and Paint Horse family; no carrier frequency has been published, so none is given here.",
   "inheritance": "x_linked",
   "affects_coat": true,
   "alleles": [
-    { "id": "Brn", "name": "Brindle 1 (BR1)", "wild_type": false, "quality": "unverified" },
+    { "id": "Brn", "name": "Brindle 1 (BR1)", "wild_type": false, "quality": "unverified", "aliases": ["BR1"] },
     { "id": "n", "name": "Wild-type", "wild_type": true, "quality": "unverified" },
-    { "id": "Y", "name": "No copy (Y chromosome)", "wild_type": false, "placeholder": "the missing second copy in the hemizygous sex" }
+    { "id": "Y", "name": "No copy (Y chromosome)", "wild_type": false, "placeholder": "the missing second copy in the hemizygous sex", "deprecated": true }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No brindle striping.", "changes_coat": false },
     { "id": "sparse-mane-tail", "name": "Sparse mane and tail", "description": "No normal copy: a stallion with the variant on his one X, or a mare with it on both. The mane and tail are sparse and the coat has no classic stripes. The evidence for mares with two copies is thinner than for stallions: the family the variant was found in had none.", "changes_coat": false },
-    { "id": "brindle", "name": "Brindle", "description": "A mare with one copy. Irregular stripes of altered hair texture, less straight and more unruly than the hair beside them, running from the back down the sides and over the neck, hindquarters and upper legs. Some mares also show stripes of differing pigment. How much shows varies widely between horses and between the summer and winter coat, and can come on any base colour.", "changes_coat": true }
+    {
+      "id": "brindle",
+      "name": "Brindle",
+      "description": "A mare with one copy. Irregular stripes of altered hair texture, less straight and more unruly than the hair beside them, running from the back down the sides and over the neck, hindquarters and upper legs. Some mares also show stripes of differing pigment. How much shows varies widely between horses and between the summer and winter coat, and can come on any base colour.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "marks" }
+      ]
+    }
   ],
   "genotypes": [
-    { "alleles": ["n", "Y"], "phenotype": "wild" },
+    { "alleles": ["n", null], "phenotype": "wild" },
     { "alleles": ["n", "n"], "phenotype": "wild" },
-    { "alleles": ["Brn", "Y"], "phenotype": "sparse-mane-tail" },
+    { "alleles": ["Brn", null], "phenotype": "sparse-mane-tail" },
     { "alleles": ["Brn", "n"], "phenotype": "brindle" },
     { "alleles": ["Brn", "Brn"], "phenotype": "sparse-mane-tail" }
   ],
+  "seed_values": [
+    { "id": "layout", "name": "Layout of the stripes", "description": "Stands for where this copy's stripes fall. They follow which X chromosome each patch of skin uses, which is settled anew in every mare, so a foal's copy always gets a new number. A model: nothing measured corresponds to it.", "evidence": "abstracted", "kind": "pattern", "on": ["Brn"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 1 }, "combine": "first" }
+  ],
   "frequencies": [],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Brindle 1", "url": "https://vgl.ucdavis.edu/test/brindle-1-horse", "verified": false },
-    { "source": "pubmed", "label": "PMID 27449517: Murgiano et al. 2016, an intronic MBTPS2 variant results in a splicing defect in horses with brindle coat texture (G3)", "url": "https://pubmed.ncbi.nlm.nih.gov/27449517/", "verified": false },
-    { "source": "omia", "label": "OMIA 002021-9796: Brindle 1", "url": "https://www.omia.org/OMIA002021/9796/", "verified": false }
+    { "id": "ucdavis-brindle-1", "source": "ucdavis-vgl", "label": "UC Davis VGL: Brindle 1", "url": "https://vgl.ucdavis.edu/test/brindle-1-horse", "verified": false },
+    { "id": "murgiano-2016", "source": "pubmed", "label": "PMID 27449517: Murgiano et al. 2016, an intronic MBTPS2 variant results in a splicing defect in horses with brindle coat texture (G3)", "url": "https://pubmed.ncbi.nlm.nih.gov/27449517/", "verified": false },
+    { "id": "omia-002021", "source": "omia", "label": "OMIA 002021-9796: Brindle 1", "url": "https://www.omia.org/OMIA002021/9796/", "verified": false }
   ]
 }
