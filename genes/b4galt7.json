@@ -1,16 +1,19 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "b4galt7",
   "species": "horse",
   "name": "B4GALT7",
   "symbol": "B4GALT7",
+  "aliases": ["Friesian dwarfism"],
   "chromosome": "14",
+  "position": { "assembly": "EquCab3.0", "chromosome": "14", "start": 3772591, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "B4GALT7, Friesian dwarfism - a recessive disorder of the Friesian and its crosses. One change in the gene (c.50G>A, p.Arg17Lys; g.3772591C>T on chromosome 14, EquCab3.0), at the last base of exon 1, disrupts splicing of an enzyme needed to build the proteoglycans of cartilage, tendon and growing bone: an affected dwarf's cells made about 2 per cent of the normal amount of its message. A horse with two copies is a disproportionate dwarf with lax joints. A carrier is unaffected. In the study that found it, 22 of 177 Friesians were carriers (12.4 per cent); testing by the Friesian studbook (KFPS) put the share at about 15 per cent in 2000 and about 12.5 per cent in 2021, and the studbook has restricted carrier-to-carrier matings since 2014 Neither figure is a random survey of the breed; about 12 to 15 per cent, varying by year and sample, is the fair summary. No other B4GALT7 allele is established in horses. B4GALT7 has no established effect on coat colour, white markings, feathering, fertility, or the height of a carrier.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "d", "name": "Friesian dwarfism (D; c.50G>A)", "wild_type": false, "quality": "unverified" },
+    { "id": "d", "name": "Friesian dwarfism (D; c.50G>A)", "wild_type": false, "quality": "unverified", "aliases": ["D"], "cites": ["leegwater-2016"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,28 +31,41 @@
   ],
   "frequencies": [
     {
-      "population": "Friesian, KFPS testing, 2021 (about 12.5% carriers; Hermans et al. 2024)",
+      "population": "Friesian, KFPS testing, 2021",
+      "breed": "friesian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["d", "N"], "percent": 12.5 },
         { "alleles": ["N", "N"], "percent": 87.5 }
-      ]
+      ],
+      "year": 2021,
+      "note": "About 12.5% carriers; Hermans et al. 2024.",
+      "cites": ["hermans-2024"]
     },
     {
-      "population": "Friesian, KFPS testing, 2000 (about 15% carriers; Hermans et al. 2024)",
+      "population": "Friesian, KFPS testing, 2000",
+      "breed": "friesian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["d", "N"], "percent": 15 },
         { "alleles": ["N", "N"], "percent": 85 }
-      ]
+      ],
+      "year": 2000,
+      "note": "About 15% carriers; Hermans et al. 2024.",
+      "cites": ["hermans-2024"]
     },
     {
-      "population": "Friesian (22 carriers in 177 horses, 12.4%, Leegwater et al. 2016; the study's validation set, not a random sample of the breed)",
+      "population": "Friesian",
+      "breed": "friesian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["d", "N"], "percent": 12.43 },
         { "alleles": ["N", "N"], "percent": 87.57 }
-      ]
+      ],
+      "sample_size": 177,
+      "year": 2016,
+      "note": "22 carriers in 177 horses, 12.4%, Leegwater et al. 2016; the study's validation set, not a random sample of the breed.",
+      "cites": ["leegwater-2016"]
     },
     {
       "population": "general population",
@@ -61,9 +77,9 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Leegwater et al., PMC5084406", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5084406/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis", "url": "https://vgl.ucdavis.edu/test/friesian-horse-dwarfism", "verified": false },
-    { "source": "omia", "label": "OMIA 002068-9796: Friesian dwarfism (positions on EquCab2.0 and EquCab3.0)", "url": "https://omia.org/OMIA002068/9796/", "verified": false },
-    { "source": "paper", "label": "Journal of Animal Breeding and Genetics, 10.1111/jbg.12872: Hermans et al. 2024, Friesian breeding strategy (KFPS carrier figures 2000 and 2021)", "url": "https://onlinelibrary.wiley.com/doi/10.1111/jbg.12872", "verified": false }
+    { "id": "leegwater-2016", "source": "pubmed", "label": "Leegwater et al., PMC5084406", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5084406/", "verified": false },
+    { "id": "ucdavis-friesian-dwarfism", "source": "ucdavis-vgl", "label": "UC Davis", "url": "https://vgl.ucdavis.edu/test/friesian-horse-dwarfism", "verified": false },
+    { "id": "omia-002068", "source": "omia", "label": "OMIA 002068-9796: Friesian dwarfism (positions on EquCab2.0 and EquCab3.0)", "url": "https://omia.org/OMIA002068/9796/", "verified": false },
+    { "id": "hermans-2024", "source": "paper", "label": "Journal of Animal Breeding and Genetics, 10.1111/jbg.12872: Hermans et al. 2024, Friesian breeding strategy (KFPS carrier figures 2000 and 2021)", "url": "https://onlinelibrary.wiley.com/doi/10.1111/jbg.12872", "verified": false }
   ]
 }

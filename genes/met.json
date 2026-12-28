@@ -1,16 +1,19 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "met",
   "species": "horse",
   "name": "MET",
   "symbol": "MET",
+  "aliases": ["hepatocyte growth factor receptor"],
   "chromosome": "4",
+  "position": { "assembly": "EquCab3.0", "chromosome": "4", "start": 74041982, "end": 74041995, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "MET, on chromosome 4, encodes the receptor for hepatocyte growth factor, a signalling protein involved in cell growth, survival and movement during development and repair. In Friesian horses a 14 base-pair frameshift deletion in the first exon (c.1559_1572del, p.Pro392Leufs*3; g.74041982_74041995del on chromosome 4, EquCab3.0), associated with the FH2, FH3 and FH4 haplotypes, is reported as a recessive embryonic lethal (Steensma et al. 2026): matings of two carriers had about 25 per cent lower insemination success, as expected if embryos with two copies are lost. Carriers are normal. Among 8,263 Friesians born 1996-2024, the haplotypes were carried by 14.7 (FH2), 13.7 (FH3) and 8.0 (FH4) per cent of horses; the three overlap, and no share of carriers of the deletion itself was published. Fewer horses with two copies of each haplotype were found than expected (15 of 53, 5 of 45, none of 15); the few seen may be recombinants. Mice without MET die as embryos with placental defects. Nothing is seen in the coat, and no effect on build or performance is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "met", "name": "Embryonic lethal (14 bp deletion, frameshift)", "wild_type": false, "quality": "unverified" },
+    { "id": "met", "name": "Embryonic lethal (14 bp deletion, frameshift)", "wild_type": false, "quality": "unverified", "cites": ["steensma-2026"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -20,10 +23,8 @@
   ],
   "genotypes": [
     { "alleles": ["N", "N"], "phenotype": "wild" },
-    { "alleles": ["met", "N"], "phenotype": "met-carrier" }
-  ],
-  "nonviable_genotypes": [
-    { "alleles": ["met", "met"], "phenotype": "met-embryonic-lethal" }
+    { "alleles": ["met", "N"], "phenotype": "met-carrier" },
+    { "alleles": ["met", "met"], "phenotype": "met-embryonic-lethal", "suspected_nonviable": true }
   ],
   "frequencies": [
     {
@@ -36,12 +37,12 @@
     }
   ],
   "citations": [
-    { "source": "omia", "label": "OMIA 003064", "url": "https://omia.org/OMIA003064/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMC13088515: Steensma et al. 2026, BMC Genomics 27:389, harmful haplotypes in 8,263 Friesians and the MET deletion", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13088515/", "verified": false },
-    { "source": "pubmed", "label": "PMC7403398", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7403398/", "verified": false },
-    { "source": "omia", "label": "OMIA: the horse MET gene", "url": "https://omia.org/gene398299112/", "verified": false },
-    { "source": "other", "label": "UniProt Q2QLA9: MET, horse", "url": "https://www.uniprot.org/uniprotkb/Q2QLA9/entry", "verified": false },
-    { "source": "pubmed", "label": "PMC5344233: MET and hepatocyte growth factor signalling", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344233/", "verified": false },
-    { "source": "pubmed", "label": "PMC11597589: MET in development and homeostasis", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11597589/", "verified": false }
+    { "id": "omia-003064", "source": "omia", "label": "OMIA 003064", "url": "https://omia.org/OMIA003064/9796/", "verified": false },
+    { "id": "steensma-2026", "source": "pubmed", "label": "PMC13088515: Steensma et al. 2026, BMC Genomics 27:389, harmful haplotypes in 8,263 Friesians and the MET deletion", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13088515/", "verified": false },
+    { "id": "pmc7403398", "source": "pubmed", "label": "PMC7403398", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7403398/", "verified": false },
+    { "id": "omia-horse-met-gene", "source": "omia", "label": "OMIA: the horse MET gene", "url": "https://omia.org/gene398299112/", "verified": false },
+    { "id": "uniprot-q2qla9-met-horse", "source": "other", "label": "UniProt Q2QLA9: MET, horse", "url": "https://www.uniprot.org/uniprotkb/Q2QLA9/entry", "verified": false },
+    { "id": "pmc5344233", "source": "pubmed", "label": "PMC5344233: MET and hepatocyte growth factor signalling", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5344233/", "verified": false },
+    { "id": "pmc11597589", "source": "pubmed", "label": "PMC11597589: MET in development and homeostasis", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11597589/", "verified": false }
   ]
 }
