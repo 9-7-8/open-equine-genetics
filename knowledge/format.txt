@@ -69,6 +69,7 @@ conditions    optional list of health conditions.
 
 interactions  optional. Present when the outcome depends on other loci.
   depends_on    list of locus ids.
+  note          optional. A sentence on how to read the table.
   table         every combination: "alleles" at this locus, "with" the pairs at the other
                 loci, and the resulting "phenotype". Where present it overrides
                 "genotypes", which then shows the outcome with the other loci at wild type.
@@ -94,8 +95,10 @@ estimated    A number of ours for something real. Used on frequencies. Every "ge
 abstracted   A stand-in of ours for something real that is polygenic or not understood.
              The alleles are invented. Never present an abstracted locus as a real gene.
 
-RULES A CHANGE MUST KEEP  (tools/validate.mjs checks 2 to 5)
-------------------------------------------------------------
+RULES A CHANGE MUST KEEP
+------------------------
+tools/check-ids.mjs checks 1 and 2 against every tagged version; tools/validate.mjs
+checks 3 to 5.
 1. Never reorder, rename or remove an allele. Append new ones at the end of the list.
    Consumers store horses by allele id, and some align stored data by order.
 2. Never rename a locus id: consumers store it.
@@ -104,6 +107,26 @@ RULES A CHANGE MUST KEEP  (tools/validate.mjs checks 2 to 5)
 4. Every phenotype and condition id used must be declared; every declared one used.
 5. Evidence is never left out and never defaulted.
 6. A "published" claim needs a citation in the same change.
+
+THE SCHEMAS AND THE CHECKS
+--------------------------
+schema/gene.schema.json and schema/breed.schema.json state the shape of a gene file
+(format 2) and a breed file (format 1) as JSON Schema, draft 2020-12: which fields
+exist, which are required, their types and their allowed words. Any JSON Schema
+validator, in any language, can check a file against them. They are strict: a field
+this document does not name is an error. When a field is added here, add it there in
+the same change.
+A schema cannot state the rules that span fields, so three checks go together (Node 22
+or newer, no packages):
+  node tools/validate.mjs       the rules above and the sums: every pair once, ids
+                                declared and used, tables summing to 100, breed pools
+                                naming real loci and pairs
+  node tools/check-schema.mjs   every file against its schema
+  node tools/check-ids.mjs      rules 1 and 2: against every tag named v*, no locus,
+                                allele or breed id removed, renamed or reordered
+                                (needs git and the tags)
+All three, and the comparison of the five readers (apis/check.py), run on every push
+and pull request (.github/workflows/checks.yml).
 
 BREEDS (format 1, a draft)
 --------------------------

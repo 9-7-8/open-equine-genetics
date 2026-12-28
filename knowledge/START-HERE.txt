@@ -23,7 +23,13 @@ apis/               readers for the data in Python, Java, Rust, C++ and C, with 
                     port's conformance report with it
 knowledge/          what a maintainer needs to know
 knowledge/science/  the science notes for each gene, mostly the owner's research
-tools/validate.mjs  checks every gene and breed file against the format. Run it after any change
+schema/             the shape of a gene file and a breed file as JSON Schema (draft 2020-12)
+tools/              the checks. Run all three after any change:
+                    validate.mjs (the rules of the format), check-schema.mjs (every file
+                    against its schema), check-ids.mjs (no id removed, renamed or
+                    reordered since a tagged version). A workflow runs them, and the
+                    comparison of the readers, on every push and pull request
+CONTRIBUTING.md     what a contribution needs, with the licence clause
 README.md           the front page: what this is and how far to trust it
 
 ON THE MAINTAINER'S MACHINE ONLY (not in the repository, by the owner's decision)

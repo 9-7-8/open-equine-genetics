@@ -125,8 +125,10 @@ reordered or removed, so a horse you save today still reads tomorrow.
 | `knowledge/known-issues.txt` | What is known to be wrong, unproven or still being researched. |
 | `knowledge/science/` | A science note per gene. A secondary source. |
 | `knowledge/` | Everything else a maintainer needs; start at `knowledge/START-HERE.txt`. |
-| `tools/validate.mjs` | Checks every gene and breed file against the format: `node tools/validate.mjs` (Node 22+, no packages). |
+| `schema/` | The shape of a gene file and a breed file as JSON Schema (draft 2020-12), for validating in any language. |
+| `tools/` | The checks, each `node tools/<name>` (Node 22+, no packages): `validate.mjs` (the rules of the format), `check-schema.mjs` (every file against its schema), `check-ids.mjs` (no id removed, renamed or reordered since a tagged version). They run on every push and pull request. |
 
 ## Licence
 
-GPL 3 or later (`GPL-3.0-or-later`). See [LICENSE](LICENSE). A contributor guide is not written yet.
+GPL 3 or later (`GPL-3.0-or-later`). See [LICENSE](LICENSE). To send a correction or an
+addition, read [CONTRIBUTING.md](CONTRIBUTING.md).
