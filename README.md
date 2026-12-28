@@ -65,7 +65,8 @@ What is known to be wrong or unproven is listed in
 ## Versions
 
 A version is a git tag. `v0.1.0` is the baseline: the data as it stood before the file
-format's first review. Until `v1.0.0` the format may still change; pin a tag or a commit,
+format's first review; every file since is gene format 3 or breed format 2, which
+`v0.1.0` does not hold. Until `v1.0.0` the format may still change; pin a tag or a commit,
 and move to a newer one deliberately. The first number changes when an id or the meaning
 of a field changes, the second when loci, alleles, breeds or fields are added, the third
 for corrections.

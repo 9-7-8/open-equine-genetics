@@ -35,11 +35,10 @@ RESEARCHED: abstracted_jump_strength, acan, agouti, b3galnt2, b4galt7, brindle, 
   readers print the same conformance report in all seven sections (Java, Rust, C++ and C
   against Python; C++ and C built with MSVC by hand and with g++ and gcc in the automatic
   run). They check structure, not science.
-- FORMAT 3 (2026-12-27) is applied to 31 gene files: the colour loci agouti, brindle,
-  champagne, dun, extension, flaxen, grey, kit, leopard, matp, mitf, mushroom, patn1,
-  patn2, pax3, roan, silver and tobiano; sex; the four new eye loci and the eight retired
-  ones. The other 43 gene files are format 2 and every breed file is breed format 1. What
-  format 3 left open is under FORMAT 3: OPEN POINTS below.
+- FORMAT 3 is applied to all 74 gene files and breed format 2 to all 121 breed files
+  (2026-12-28). The checks and readers still take gene format 2 and breed format 1, the
+  formats of the tag v0.1.0. What the move left open is under FORMAT 3: OPEN POINTS
+  below. tools/validate.mjs passes with 45 warnings (BREED POOLS AGAINST PUBLISHED TABLES).
 
 STILL WRONG OR UNPROVEN IN THE RESEARCHED LOCI
 - abstracted_jump_strength was "ryr2" until 2026-10-12 (owner: rename it). The data has two abstractions for jumping, this and abstracted_jump; whether both are wanted is open.
@@ -92,17 +91,17 @@ THE OTHER LOCI
   a KIT-region locus. The rest are unchecked.
 - A locus whose name is a gene symbol should be asked about by its disorder: two answers
   (rapgef5, toe1) first looked for a coat-colour gene and missed the disorder.
-- Wording to check: "no wild horse is born with two" in the five abstracted body loci.
 - The eight left and right eye loci are retired since 2026-12-27 (owner); their files,
   alleles and outcomes stay so that stored data can be read, with no frequency table.
   eye_colour, eye_sclera, eye_second_colour and heterochromia replace them.
-- fertility and natural_zebra have had no research and still read as rules more than
-  descriptions: fertility gives odds ("half as likely to take", twins "one time in ten")
-  that rest on no source, and natural_zebra's summary does not say that it is an
-  abstraction of ours.
-- The five abstracted body loci describe "the percentage written on that copy", an idea
-  of each allele copy carrying its own strength that this format does not have.
-  Owner's decision.
+- fertility and natural_zebra have had no research. fertility still reads as a rule more
+  than a description: it gives odds ("half as likely to take", twins "one time in ten")
+  that rest on no source. natural_zebra's summary now says plainly that it is an
+  abstraction of this data with no cited gene (2026-12-28).
+- The five abstracted body loci: each copy's own strength is now two seed values,
+  "increase" on the raising allele and "decrease" on the lowering one (2026-12-28). The
+  numbers (0 to 30 per cent, starting about 10; draft power 0 to 2.5 score points) are
+  those the old descriptions stated and are a model, measured by no one.
 - kit holds the W series and sabino 1 as one locus. The dosage loci (shade, flaxen,
   sooty, pangare, markings) are a model, not genetics (question block H).
 - fertility: no single-locus basis for twinning or subfertility was found.
@@ -114,9 +113,9 @@ CITATIONS
   outcome rests on no source.
 - For 29 loci some citations were gathered from earlier notes, with "source" guessed from
   the host name. The rest are the owner's addresses, unopened.
-- In a format 2 file a citation hangs on the locus. In format 3 an allele, a table or a
-  figure can name its citations ("cites"); in the converted files alleles and tables do
-  where the old text named the source, and the rest still hang on the locus.
+- An allele, a table or a figure can name its citations ("cites"). Alleles and tables do
+  where the old text named the source; every published table does. The rest of the
+  citations hang on the locus as a whole.
 - tools/validate.mjs does not check that a published locus has a citation.
 
 SCIENCE NOTES
@@ -179,7 +178,18 @@ BREEDS
   dmrt3, standardbred matp.
 - No breed has a real height, weight or type; five have a description; two have a
   citation (american_miniature, friesian), for their one published pool each.
-- "country" is an id ("saudi_arabia"), not a standard code.
+- "country" is an id ("saudi_arabia"); since breed format 2 every breed also has
+  "country_code" (ISO 3166-1 alpha-2). All 121 mapped to one country; puerto_rico is PR.
+- No breed file is reviewed ("reviewed": false on all 121).
+- 37 published tables in gene files name a breed that has no pool at that locus, so that
+  breed draws the general-population table there: akhal_teke (st14); american_paint
+  (gbe1); andalusian (kit); arabian (plod1); belgian_draft (lamc2); connemara_pony (kit);
+  friesian (b4galt7); haflinger (plod1); hanoverian (kit, lcorl, plod1); knabstrupper
+  (kit, plod1); lusitano (kit); percheron (kit); pony_of_the_americas (mitf);
+  quarter_horse (champagne, gbe1, mstn, ryr1, silver); rocky_mountain_horse (kit);
+  shetland_pony (champagne, hmga2, mushroom, shox); standardbred (mstn); thoroughbred
+  (gbe1, mstn, pdk4, plod1, rapgef5); trakehner (plod1, toe1); trottatore_italiano
+  (ckm); welsh_pony (hmga2, toe1). No pool was added.
 - welsh_pony's speed score is a range, [4, 6].
 
 OPEN RESEARCH QUESTIONS
@@ -264,28 +274,55 @@ WHAT ACTS ON WHAT
 - "restricts" is taken for eumelanin kept to the points only (agouti), and the checks
   refuse any other; a second case would need the pigment state widened.
 - Silver's eye conditions on a chestnut carrier: not established, so no "requires".
-- lcorl's effect in centimetres, gys1's penetrance and acan D1/D4's chance of living have
-  fields now and no figures: each needs its source.
+- lcorl's effect in centimetres, gys1's penetrance, acan D1/D4's chance of living and the
+  height of an acan carrier have fields now and no figures: no file states a sourced
+  per-allele or per-pair number. hmga2 has the only "effects" entry (about 9.5 cm less
+  per copy of p); it was measured in 110 Shetland Ponies and is that study's figure.
+- The loci given "acts_on" on 2026-12-28, each by a session's reading of its own
+  summary: sooty (darkens pheomelanin on the body), pangare (dilutes pheomelanin on the
+  body), rabicano (depigments, interspersed, no place given), markings, manchado and
+  frame overo (depigment in patches), lethal white (depigments the whole coat and masks
+  the coat colour, marked incomplete), natural_zebra (shadow stripes as a slight
+  dilution of both pigments, zebra stripes as patches), myo5a lavender (dilutes both
+  pigments, no degree: the file gives none). Each wants the owner's eye.
+- Left WITHOUT "acts_on", open: shade (the file does not say which pigment it lightens
+  or darkens) and tiger_eye (an eye colour, outside the two coat pigments).
+- "dosage" is left out of acan, dmrt3, ckm and pdk4: their tables do not make it plain.
 
 SEED VALUES (all "abstracted": numbers of this model, measured by no one)
 - dun marking_strength, grey greying_speed, roan density, tobiano white_share and layout,
   kit, mitf, pax3 and leopard expression and layout, brindle layout, heterochromia side,
   segment_size and segment_place. Every "start" and "inherit" number is a model choice.
   Only tobiano's white_share range (4 to 98 per cent) rests on a figure in its file.
+- Added 2026-12-28: ednrb expression and layout, manchado layout, natural_zebra layout,
+  rabicano expression, markings face and four legs, and "increase" and "decrease" on the
+  five abstracted body loci.
 - Not given a seed value yet: flaxen, mushroom, silver, champagne, matp, patn1, patn2,
-  and the dosage loci still in format 2 (shade, sooty, pangare, markings, rabicano).
+  shade, sooty, pangare.
 
 FREQUENCIES
 - Two tables whose stored pairs differed from their own allele frequencies by more than
   rounding were recomputed from the allele frequencies: kit's Rocky Mountain Horse and
   mitf's Paint Horse. silver's Quarter Horse table is kept as allele frequencies only.
-- A table's breed is linked ("breed") only where the population's name is exactly a
-  breed's name. Method and year were split out of the old text where it stated them.
+- A table's breed is linked ("breed") where the population is a whole breed or a
+  country's sample of it, and not where it is a chosen part (halter or cutting lines,
+  the Arabian sub-populations of myo5a). Method, year and sample size were split out of
+  the old text where it stated them.
+- shox's Swedish Shetland table was recomputed from its own stated allele frequencies
+  (one pair moved in the fourth decimal). gbe1's Quarter Horse and Paint tables are each
+  two now: the UC Davis carrier estimate, and Wagner et al. 2006's allele frequency.
+- acan's tables leave the nonviable pairs out and scale the rest to 100; a counted
+  allele frequency is held to the rounding of both sides (myo5a). Both are rules of
+  tools/validate.mjs since 2026-12-28.
+- met/met is a living row marked "suspected_nonviable" (it was in nonviable_genotypes
+  on indirect evidence); acan's three nonviable pairs stay; ryr1 MH/MH is not marked,
+  since its file states no suspicion.
 
 COLOUR NAMES (names/coat_colours.json)
 - Not nameable from the data, so left out: seal brown and wild bay (agouti's At and A+
   have no outcome; a horse carrying one over black is "undetermined base colour");
-  sooty, pangare, shade and markings names (format 2 loci with no "acts_on");
+  shade and markings names (shade has no "acts_on"; markings are not part of a colour
+  name);
   the tiger-eye and eye colours; "sorrel" and other regional words.
 - Names chosen by a session and to be checked against UC Davis usage: "silver black"
   (also called silver dapple), the pearl names ("chestnut pearl", "pseudo-double cream"),
@@ -293,6 +330,10 @@ COLOUR NAMES (names/coat_colours.json)
   is unsure of the effect on a bay), "sabino-white" for two copies of SB1, "splash white", the leopard pattern
   words, and every combination of two dilutions, which is the first's name with the
   second's word added ("palomino dun", "red dun roan", "gold champagne" plus "dun").
+- Added 2026-12-28 by a session, wording to be checked: "sooty" (not for the faint
+  outcome), "pangare" (not for the trace outcome), "lavender", "manchado"; each is added
+  after the base name ("bay sooty", "chestnut pangare"). Sooty and pangare on a black
+  horse add nothing, since they act on red pigment. Shadow and zebra stripes add no word.
 - A grey horse is "grey (born X)"; dominant white and lethal white are "white". How far
   a grey has greyed is not named.
 - A second language has no file yet.
@@ -307,6 +348,28 @@ EYES
   alleles; the draft named two for some, which the format's own rule 3 does not allow.
 
 READERS
-- No reader works out "requires", "penetrance" or "sex_limited" (no file sets them).
+- No reader works out "requires", "penetrance" or "sex_limited" (no file sets them), and
+  none applies "effects" (hmga2's is handed over as data).
+- The readers hand over the five body loci's seed values like any other; adding up
+  "increase" less "decrease" into one figure is left to the caller.
 - A horse's linked loci are passed together only if its pairs are kept in the order
   (copy from the dam, copy from the sire); the files cannot say which copy came from whom.
+
+BREED POOLS AGAINST PUBLISHED TABLES (2026-12-28)
+=================================================
+tools/validate.mjs warns, and passes, where a breed's ESTIMATED pool gives an allele a
+share outside every published table its gene file has for that breed (by more than
+0.005). 45 warnings, 16 breeds. Nothing was changed: the pool may be the older guess, or
+the table may be one sample of several. For the owner or a source to settle.
+- american_paint: ppib, gys1          - andalusian: grey (G2, G3)
+- appaloosa: mitf, kit (4 alleles)    - arabian: kit (5 alleles), toe1
+- fjord: agouti, dun (d1, d2)         - gypsy_vanner: agouti, dun
+- icelandic_horse: mitf, dmrt3        - knabstrupper: mitf
+- lusitano: matp                      - oldenburg: mitf
+- percheron: agouti                   - pony_of_the_americas: extension
+- quarter_horse: mitf, gys1           - rocky_mountain_horse: agouti, champagne, silver
+- shetland_pony: mitf                 - standardbred: kit (4 alleles)
+- tennessee_walking: agouti, champagne - thoroughbred: agouti
+- welsh_pony: kit (4 alleles), mitf
+Many of the mitf and kit lines come from a pool that spreads its share over alleles the
+published table did not find or did not test for. Run the validator for the figures.

@@ -178,4 +178,30 @@ MADE BY A SESSION, NOT ASKED (change freely, tell the owner)
   random source (apis/README.md). A port may leave a section out; none does.
 - (2026-12-27, format 3) Format 2 and format 3 gene files live side by side until the
   rest are converted; no tag was made.
+- (2026-12-28) The rest were converted: every gene file is format 3, every breed file
+  breed format 2. The reading of gene format 2 and breed format 1 is KEPT in the checks
+  and the readers: nothing in knowledge/format.txt says an old format is dropped, and
+  v0.1.0 is in them.
+- (2026-12-28) The one lethal rule, case by case: met/met moved out of
+  nonviable_genotypes to a living row with "suspected_nonviable" (its evidence is
+  indirect); acan's D1/D1, D1/D2 and D1/D3s stay nonviable; ryr1 MH/MH is not marked.
+- (2026-12-28) The five abstracted body loci: seed values "increase" and "decrease",
+  their ranges and starting numbers taken from the old descriptions, combined by sum.
+- (2026-12-28) Every "acts_on" of sooty, pangare, rabicano, markings, manchado, ednrb,
+  natural_zebra and myo5a; shade and tiger_eye left without. natural_zebra's summary
+  rewritten to say it is an abstraction.
+- (2026-12-28) hmga2 carries the first "effects" entry; no other figure was found stated
+  with its source in a file.
+- (2026-12-28) Tables: shox's Swedish Shetland recomputed from its stated allele
+  frequencies; gbe1's Quarter Horse and Paint tables split by source; b3galnt2's and
+  slc5a3's populations renamed to plain breed names; which tables link a breed.
+- (2026-12-28) tools/validate.mjs: a table worked out from allele frequencies may leave
+  nonviable pairs out and rescale; a counted allele frequency is held to the rounding of
+  both sides; an estimated breed pool outside the published tables for its breed is a
+  WARNING, not an error, and no pool was changed.
+- (2026-12-28) Breeds: "country_code" for all 121 from the country id; "reviewed" false
+  everywhere; the two published pools copied from their gene file's table. The readers
+  give a breed's format, reviewed flag and country codes.
+- (2026-12-28) Colour words "sooty", "pangare", "lavender" and "manchado", and that the
+  faint and trace outcomes add no word.
 - The gene symbols filled into "symbol" (see known-issues.txt).

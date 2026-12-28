@@ -16,10 +16,10 @@ WHAT IS HERE TODAY
 ------------------
 genes/              one JSON file per locus (74: 66 in use, of which 43 published and 23
                     abstracted, and 8 retired eye loci kept for old data).
-                    Format: knowledge/format.txt (31 files are format 3, 43 format 2)
+                    Format: knowledge/format.txt (every file is format 3)
 names/              whole-horse colour names as rules (coat_colours.json)
 breeds/             one JSON file per natural breed (121), first written 2026-10-14.
-                    Format: knowledge/format.txt, BREEDS (a draft)
+                    Format: knowledge/format.txt, BREEDS (breed format 2)
 apis/               readers for the data in Python, Java, Rust, C++ and C, with the same
                     calls in each (apis/README.md). The Python one is the reference; after
                     a format change, update it and run apis/check.py, which compares every
@@ -53,12 +53,14 @@ Read knowledge/known-issues.txt before trusting anything. In short:
 - Nothing has been checked against a source by a maintainer. Of the 297 alleles none is
   "verified" (149 are "unverified", 116 "abstracted", 31 "invalid", and one is a
   deprecated placeholder), and all 401 citations are "verified": false.
-- Breeds: 121 natural breeds, written 2026-10-14 in a format the owner has not reviewed.
-  Every gene pool is an estimate but two (american_miniature acan, friesian b3galnt2),
+- Breeds: 121 natural breeds, written 2026-10-14, in breed format 2 since 2026-12-28.
+  The owner has not reviewed any of them: every file says "reviewed": false. Every gene
+  pool is an estimate but two (american_miniature acan, friesian b3galnt2),
   which are the only breeds with a citation; no breed has a real height or weight yet.
-- Format 3 (owner, 2026-12-27) is applied to the colour loci, sex and the eye loci; the
-  other 43 gene files and every breed file are still to be moved, and no version has
-  been tagged since v0.1.0. What it left open: knowledge/known-issues.txt, FORMAT 3.
+- Format 3 (owner, 2026-12-27) is applied to every gene file and breed format 2 to every
+  breed file (2026-12-28). No version has been tagged since v0.1.0. What the move left
+  open: knowledge/known-issues.txt, FORMAT 3. The validator prints 45 warnings: breed
+  pools that are estimates and lie outside a published table for the same breed.
   LICENSE is the unmodified GPL 3 text.
 (Counts as of 2026-12-27.)
 
