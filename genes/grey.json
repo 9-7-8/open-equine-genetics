@@ -1,24 +1,53 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "grey",
   "species": "horse",
   "name": "Grey",
   "symbol": "STX17",
+  "aliases": ["gray", "progressive grey"],
   "chromosome": "25",
   "evidence": "published",
   "summary": "Progressive loss of pigment from the hair with age, caused by extra copies of a 4.6 kb sequence in intron 6 of STX17. A foal is born its base colour and whitens over the years, often to nearly white; the genes for its base colour are unchanged underneath. Dominant: one G2 or G3 allele is enough. G3 carries three copies of the sequence, greys fast and raises the risk of melanoma. G2 carries two, greys slowly, and in the one study that separated them showed a melanoma incidence like that of non-grey horses. UC Davis calls the wild-type allele G1.",
   "inheritance": "autosomal",
+  "dosage": "dominant",
   "affects_coat": true,
   "alleles": [
     { "id": "G3", "name": "Fast grey, three copies of the sequence", "wild_type": false, "quality": "unverified" },
     { "id": "G2", "name": "Slow grey, two copies of the sequence", "wild_type": false, "quality": "unverified" },
-    { "id": "N", "name": "Wild-type (G1)", "wild_type": true, "quality": "unverified" }
+    { "id": "N", "name": "Wild-type (G1)", "wild_type": true, "quality": "unverified", "aliases": ["G1"] }
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "The coat keeps its colour for life.", "changes_coat": false },
-    { "id": "grey-slow", "name": "Slow grey (G2 without G3)", "description": "Greys slowly. Born its base colour, the horse gains white hairs gradually and is typically still a moderate grey in middle age.", "changes_coat": true },
-    { "id": "grey-fast", "name": "Fast grey (one G3)", "description": "Greys quickly. Born its base colour, noticeably grey or dappled as a young adult, and usually white or nearly white in later life. UC Davis says a horse with G2 and G3 also greys fast, faster than one with G2 alone.", "changes_coat": true },
-    { "id": "grey-rapid", "name": "Fastest grey (G3/G3)", "description": "Two G3 alleles: the fastest greying and the highest melanoma incidence.", "changes_coat": true }
+    {
+      "id": "grey-slow",
+      "name": "Slow grey (G2 without G3)",
+      "description": "Greys slowly. Born its base colour, the horse gains white hairs gradually and is typically still a moderate grey in middle age.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "whole", "onset": "progressive" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "progressive" }
+    },
+    {
+      "id": "grey-fast",
+      "name": "Fast grey (one G3)",
+      "description": "Greys quickly. Born its base colour, noticeably grey or dappled as a young adult, and usually white or nearly white in later life. UC Davis says a horse with G2 and G3 also greys fast, faster than one with G2 alone.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "whole", "onset": "progressive" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "progressive" }
+    },
+    {
+      "id": "grey-rapid",
+      "name": "Fastest grey (G3/G3)",
+      "description": "Two G3 alleles: the fastest greying and the highest melanoma incidence.",
+      "changes_coat": true,
+      "acts_on": [
+        { "pigment": "both", "action": "depigments", "extent": "whole", "onset": "progressive" }
+      ],
+      "masks": { "what": "coat_colour", "onset": "progressive" }
+    }
   ],
   "genotypes": [
     { "alleles": ["N", "N"], "phenotype": "wild" },
@@ -32,10 +61,19 @@
     { "id": "melanoma-risk-2", "name": "Melanoma risk (raised)", "description": "One G3 allele. A raised incidence of melanoma, mostly tumours in the skin under the tail, around the anus and genitals, and on the head. UC Davis gives a horse with G2 and G3 a high incidence too. Across grey horses about half to four fifths develop melanomas by 15 or older, a figure driven by G3 carriers; greys born black-based are reported at higher risk than those born bay or brown.", "severity": "informational" },
     { "id": "melanoma-risk-3", "name": "Melanoma risk (highest)", "description": "Two G3 alleles: the highest melanoma incidence of any genotype at this locus.", "severity": "informational" }
   ],
+  "seed_values": [
+    { "id": "greying_speed", "name": "Speed of greying", "description": "How fast this copy whitens the coat, compared with other copies of the same allele: 0 the slowest, 1 the fastest. The difference between G2 and G3 is the alleles' own and is not in this number. A model: nothing measured corresponds to it, and its starting spread and drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0, 1], "on": ["G3", "G2"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.15 }, "inherit": { "drift_sd": 0.05 }, "combine": "max" }
+  ],
   "frequencies": [
     {
-      "population": "Andalusian (allele frequencies G2 0.05 and G3 0.36 in the 2024 copy-number study's sample; genotype shares worked out from them)",
+      "population": "Andalusian",
+      "breed": "andalusian",
       "evidence": "published",
+      "alleles": [
+        { "allele": "G3", "frequency": 0.36 },
+        { "allele": "G2", "frequency": 0.05 },
+        { "allele": "N", "frequency": 0.59 }
+      ],
       "genotypes": [
         { "alleles": ["G3", "G3"], "percent": 12.96 },
         { "alleles": ["G3", "G2"], "percent": 3.6 },
@@ -43,7 +81,11 @@
         { "alleles": ["G2", "G2"], "percent": 0.25 },
         { "alleles": ["G2", "N"], "percent": 5.9 },
         { "alleles": ["N", "N"], "percent": 34.81 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "note": "Allele frequencies G2 0.05 and G3 0.36 in the 2024 copy-number study's sample; genotype shares worked out from them.",
+      "year": 2024,
+      "cites": ["stx17-copy-number-2024"]
     },
     {
       "population": "general population",
@@ -59,14 +101,14 @@
     }
   ],
   "citations": [
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Gray Copy Number", "url": "https://vgl.ucdavis.edu/test/gray_copy_number", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Gray Presence/Absence", "url": "https://vgl.ucdavis.edu/test/gray_presence_absence", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: New study identifies distinct gray alleles", "url": "https://vgl.ucdavis.edu/news/new-study-identifies-distinct-gray-alleles-contributing-difference-rate-depigmentation", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "paper", "label": "An intronic copy number variation in Syntaxin 17 determines speed of greying and melanoma susceptibility in horses (Nature Communications, 2024)", "url": "https://www.nature.com/articles/s41467-024-51898-2", "verified": false },
-    { "source": "pubmed", "label": "PMC3443021: Copy number expansion of the STX17 duplication in melanoma", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3443021/", "verified": false },
-    { "source": "pubmed", "label": "PMC3567150: Complex Inheritance of Melanoma and Pigmentation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3567150/", "verified": false },
-    { "source": "omia", "label": "OMIA 001356-9796: Coat colour, grey", "url": "https://omia.org/OMIA001356/9796/", "verified": false },
-    { "source": "other", "label": "Labogen: greying, melanoma risk by base colour", "url": "https://labogen.com/en/farbe-haarlaenge-haarstruktur-pferd/graying/", "verified": false }
+    { "id": "ucdavis-gray-copy-number", "source": "ucdavis-vgl", "label": "UC Davis VGL: Gray Copy Number", "url": "https://vgl.ucdavis.edu/test/gray_copy_number", "verified": false },
+    { "id": "ucdavis-gray-presence-absence", "source": "ucdavis-vgl", "label": "UC Davis VGL: Gray Presence/Absence", "url": "https://vgl.ucdavis.edu/test/gray_presence_absence", "verified": false },
+    { "id": "ucdavis-new-study-identifies-distinct", "source": "ucdavis-vgl", "label": "UC Davis VGL: New study identifies distinct gray alleles", "url": "https://vgl.ucdavis.edu/news/new-study-identifies-distinct-gray-alleles-contributing-difference-rate-depigmentation", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Coat Color Genetics", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "stx17-copy-number-2024", "source": "paper", "label": "An intronic copy number variation in Syntaxin 17 determines speed of greying and melanoma susceptibility in horses (Nature Communications, 2024)", "url": "https://www.nature.com/articles/s41467-024-51898-2", "verified": false },
+    { "id": "pmc3443021", "source": "pubmed", "label": "PMC3443021: Copy number expansion of the STX17 duplication in melanoma", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3443021/", "verified": false },
+    { "id": "pmc3567150", "source": "pubmed", "label": "PMC3567150: Complex Inheritance of Melanoma and Pigmentation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3567150/", "verified": false },
+    { "id": "omia-001356", "source": "omia", "label": "OMIA 001356-9796: Coat colour, grey", "url": "https://omia.org/OMIA001356/9796/", "verified": false },
+    { "id": "labogen-greying-melanoma-risk", "source": "other", "label": "Labogen: greying, melanoma risk by base colour", "url": "https://labogen.com/en/farbe-haarlaenge-haarstruktur-pferd/graying/", "verified": false }
   ]
 }
