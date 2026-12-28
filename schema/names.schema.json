@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/names.schema.json",
+  "title": "Open Equine Genetics whole-horse colour names, format 1",
+  "description": "The shape of one names/*.json file, as described in knowledge/format.txt. tools/validate.mjs checks that every locus, phenotype and term referred to exists.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "species", "language", "terms", "base", "rewrites", "additions", "overrides"],
+  "properties": {
+    "format": { "const": 1 },
+    "species": { "const": "horse" },
+    "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
+    "terms": { "type": "object", "minProperties": 1, "propertyNames": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }, "additionalProperties": { "type": "string", "minLength": 1 } },
+    "base": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "to"],
+        "properties": {
+          "when": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["showing"], "properties": { "showing": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["present"], "properties": { "present": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["unnamed"], "properties": { "unnamed": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["pigment", "is"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] }, "is": { "enum": ["absent", "points", "body", "whole"] } } },
+                { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } } }
+              ]
+            },
+            "minItems": 1
+          },
+          "to": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      },
+      "minItems": 1
+    },
+    "rewrites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "to"],
+        "properties": {
+          "when": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["showing"], "properties": { "showing": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["present"], "properties": { "present": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["unnamed"], "properties": { "unnamed": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["pigment", "is"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] }, "is": { "enum": ["absent", "points", "body", "whole"] } } },
+                { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } } }
+              ]
+            },
+            "minItems": 1
+          },
+          "to": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      }
+    },
+    "additions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "add"],
+        "properties": {
+          "when": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["showing"], "properties": { "showing": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["present"], "properties": { "present": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["unnamed"], "properties": { "unnamed": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["pigment", "is"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] }, "is": { "enum": ["absent", "points", "body", "whole"] } } },
+                { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } } }
+              ]
+            },
+            "minItems": 1
+          },
+          "add": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" }
+        }
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["when", "text"],
+        "properties": {
+          "when": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "object", "additionalProperties": false, "required": ["showing"], "properties": { "showing": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["present"], "properties": { "present": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["unnamed"], "properties": { "unnamed": { "type": "string", "pattern": "^[a-z][a-z0-9_]*\\.[a-z0-9]+(-[a-z0-9]+)*$" } } },
+                { "type": "object", "additionalProperties": false, "required": ["pigment", "is"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] }, "is": { "enum": ["absent", "points", "body", "whole"] } } },
+                { "type": "object", "additionalProperties": false, "required": ["name"], "properties": { "name": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" } } }
+              ]
+            },
+            "minItems": 1
+          },
+          "text": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

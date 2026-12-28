@@ -1,69 +1,124 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/gene.schema.json",
-  "title": "Open Equine Genetics gene file, format 2",
-  "description": "The shape of one genes/<id>.json file, as described in knowledge/format.txt. It checks shape only; tools/validate.mjs checks the rules that span fields (every pair listed once, ids declared and used, tables summing to 100).",
+  "title": "Open Equine Genetics gene file, formats 2 and 3",
+  "description": "The shape of one genes/<id>.json file, as described in knowledge/format.txt. Format 3 is the current format; format 2 files are accepted until every locus has been moved. It checks shape only; tools/validate.mjs checks the rules that span fields.",
   "type": "object",
-  "additionalProperties": false,
-  "required": ["format", "id", "species", "name", "symbol", "evidence", "summary", "inheritance", "affects_coat", "alleles", "phenotypes", "genotypes", "frequencies", "citations"],
-  "properties": {
-    "format": { "const": 2 },
-    "id": { "$ref": "#/$defs/locusId" },
-    "species": { "const": "horse" },
-    "name": { "$ref": "#/$defs/text" },
-    "symbol": { "anyOf": [{ "type": "null" }, { "type": "string", "pattern": "^[A-Z0-9]+$" }] },
-    "chromosome": { "type": "string", "pattern": "^([1-9]|[12][0-9]|3[01]|X|Y)$" },
-    "evidence": { "enum": ["published", "abstracted"] },
-    "summary": { "$ref": "#/$defs/text" },
-    "inheritance": { "enum": ["autosomal", "x_linked", "y_linked"] },
-    "affects_coat": { "type": "boolean" },
-    "affects_eye": { "type": "boolean" },
-    "alleles": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/allele" } },
-    "phenotypes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phenotype" } },
-    "genotypes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/genotype" } },
-    "nonviable_genotypes": { "type": "array", "items": { "$ref": "#/$defs/nonviableGenotype" } },
-    "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition" } },
-    "interactions": { "$ref": "#/$defs/interactions" },
-    "frequencies": { "type": "array", "items": { "$ref": "#/$defs/frequencyTable" } },
-    "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } }
-  },
-  "if": { "properties": { "evidence": { "const": "abstracted" } } },
-  "then": { "properties": { "symbol": { "type": "null" }, "chromosome": false } },
+  "required": ["format"],
+  "properties": { "format": { "enum": [2, 3] } },
+  "if": { "properties": { "format": { "const": 3 } }, "required": ["format"] },
+  "then": { "$ref": "#/$defs/gene3" },
+  "else": { "$ref": "#/$defs/gene2" },
   "$defs": {
     "text": { "type": "string", "minLength": 1 },
     "locusId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" },
+    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+_]+$" },
     "outcomeId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
-    "pair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/alleleId" } },
+    "citationId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "seedId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
     "percent": { "type": "number", "minimum": 0, "maximum": 100 },
-    "allele": {
-      "oneOf": [
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["id", "name", "wild_type", "quality"],
-          "properties": {
-            "id": { "$ref": "#/$defs/alleleId" },
-            "name": { "$ref": "#/$defs/text" },
-            "wild_type": { "type": "boolean" },
-            "quality": { "enum": ["verified", "unverified", "abstracted", "invalid"] }
-          }
+    "pair2": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" }, "minItems": 2, "maxItems": 2 },
+    "pair3": {
+      "description": "Two allele ids; null is the missing copy on a sex-linked locus.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/alleleId" },
+          { "type": "null" }
+        ]
+      }
+    },
+    "gene2": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "id", "species", "name", "symbol", "evidence", "summary", "inheritance", "affects_coat", "alleles", "phenotypes", "genotypes", "frequencies", "citations"],
+      "properties": {
+        "id": { "$ref": "#/$defs/locusId" },
+        "species": { "const": "horse" },
+        "name": { "$ref": "#/$defs/text" },
+        "symbol": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[A-Z0-9]+$" }
+          ]
         },
-        {
-          "description": "The stand-in for the missing second copy on a sex-linked locus. It carries no quality.",
-          "type": "object",
-          "additionalProperties": false,
-          "required": ["id", "name", "wild_type", "placeholder"],
-          "properties": {
-            "id": { "$ref": "#/$defs/alleleId" },
-            "name": { "$ref": "#/$defs/text" },
-            "wild_type": { "const": false },
-            "placeholder": { "$ref": "#/$defs/text" }
-          }
-        }
+        "chromosome": { "type": "string", "pattern": "^([1-9]|[12][0-9]|3[01]|X|Y)$" },
+        "evidence": { "enum": ["published", "abstracted"] },
+        "summary": { "$ref": "#/$defs/text" },
+        "affects_coat": { "type": "boolean" },
+        "affects_eye": { "type": "boolean" },
+        "format": { "const": 2 },
+        "inheritance": { "enum": ["autosomal", "x_linked", "y_linked"] },
+        "alleles": { "type": "array", "items": { "$ref": "#/$defs/allele2" }, "minItems": 1 },
+        "phenotypes": { "type": "array", "items": { "$ref": "#/$defs/phenotype2" }, "minItems": 1 },
+        "genotypes": { "type": "array", "items": { "$ref": "#/$defs/genotype2" }, "minItems": 1 },
+        "nonviable_genotypes": { "type": "array", "items": { "$ref": "#/$defs/nonviable2" } },
+        "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition2" } },
+        "interactions": { "$ref": "#/$defs/interactions2" },
+        "frequencies": { "type": "array", "items": { "$ref": "#/$defs/frequencyTable2" } },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation2" } }
+      },
+      "if": { "properties": { "evidence": { "const": "abstracted" } } },
+      "then": { "properties": { "symbol": { "type": "null" }, "chromosome": false, "position": false } }
+    },
+    "gene3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "id", "species", "name", "symbol", "evidence", "summary", "inheritance", "affects_coat", "alleles", "phenotypes", "genotypes", "frequencies", "citations"],
+      "properties": {
+        "id": { "$ref": "#/$defs/locusId" },
+        "species": { "const": "horse" },
+        "name": { "$ref": "#/$defs/text" },
+        "symbol": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[A-Z0-9]+$" }
+          ]
+        },
+        "chromosome": { "type": "string", "pattern": "^([1-9]|[12][0-9]|3[01]|X|Y)$" },
+        "evidence": { "enum": ["published", "abstracted"] },
+        "summary": { "$ref": "#/$defs/text" },
+        "affects_coat": { "type": "boolean" },
+        "affects_eye": { "type": "boolean" },
+        "format": { "const": 3 },
+        "aliases": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 },
+        "identifiers": { "type": "object", "additionalProperties": false, "required": [], "properties": { "omia": { "$ref": "#/$defs/text" }, "ncbi_gene": { "$ref": "#/$defs/text" } }, "minProperties": 1 },
+        "position": { "type": "object", "additionalProperties": false, "required": ["assembly", "chromosome", "start"], "properties": { "assembly": { "$ref": "#/$defs/text" }, "chromosome": { "type": "string", "pattern": "^([1-9]|[12][0-9]|3[01]|X|Y)$" }, "start": { "type": "integer", "minimum": 0 }, "end": { "type": "integer", "minimum": 0 }, "note": { "$ref": "#/$defs/text" } } },
+        "inheritance": { "enum": ["autosomal", "x_linked", "y_linked", "sex_determining"] },
+        "dosage": { "enum": ["additive", "dominant", "recessive", "other"] },
+        "replaces": { "type": "array", "items": { "$ref": "#/$defs/locusId" }, "minItems": 1 },
+        "retired": { "type": "object", "additionalProperties": false, "required": ["since", "replaced_by", "note"], "properties": { "since": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }, "replaced_by": { "type": "array", "items": { "$ref": "#/$defs/locusId" }, "minItems": 1 }, "note": { "$ref": "#/$defs/text" } } },
+        "linkage": { "type": "array", "items": { "$ref": "#/$defs/linkage" }, "minItems": 1 },
+        "effects": { "type": "array", "items": { "$ref": "#/$defs/effect" }, "minItems": 1 },
+        "seed_values": { "type": "array", "items": { "$ref": "#/$defs/seedValue" }, "minItems": 1 },
+        "alleles": { "type": "array", "items": { "$ref": "#/$defs/allele3" }, "minItems": 1 },
+        "phenotypes": { "type": "array", "items": { "$ref": "#/$defs/phenotype3" }, "minItems": 1 },
+        "genotypes": { "type": "array", "items": { "$ref": "#/$defs/genotype3" }, "minItems": 1 },
+        "nonviable_genotypes": { "type": "array", "items": { "$ref": "#/$defs/nonviable3" } },
+        "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition3" } },
+        "interactions": { "$ref": "#/$defs/interactions3" },
+        "frequencies": { "type": "array", "items": { "$ref": "#/$defs/frequencyTable3" } },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation3" } }
+      },
+      "if": { "properties": { "evidence": { "const": "abstracted" } } },
+      "then": { "properties": { "symbol": { "type": "null" }, "chromosome": false, "position": false } }
+    },
+    "allele2": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["id", "name", "wild_type", "quality"], "properties": { "id": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" }, "name": { "$ref": "#/$defs/text" }, "wild_type": { "type": "boolean" }, "quality": { "enum": ["verified", "unverified", "abstracted", "invalid"] } } },
+        { "type": "object", "additionalProperties": false, "required": ["id", "name", "wild_type", "placeholder"], "properties": { "id": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" }, "name": { "$ref": "#/$defs/text" }, "wild_type": { "const": false }, "placeholder": { "$ref": "#/$defs/text" } }, "description": "The stand-in for the missing second copy on a sex-linked locus. It carries no quality." }
       ]
     },
-    "phenotype": {
+    "allele3": {
+      "oneOf": [
+        { "type": "object", "additionalProperties": false, "required": ["id", "name", "wild_type", "quality"], "properties": { "id": { "$ref": "#/$defs/alleleId" }, "name": { "$ref": "#/$defs/text" }, "wild_type": { "type": "boolean" }, "quality": { "enum": ["verified", "unverified", "abstracted", "invalid"] }, "aliases": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 }, "composed_of": { "type": "array", "items": { "$ref": "#/$defs/alleleId" }, "minItems": 2 }, "deprecated": { "const": true }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } } },
+        { "type": "object", "additionalProperties": false, "required": ["id", "name", "wild_type", "placeholder", "deprecated"], "properties": { "id": { "$ref": "#/$defs/alleleId" }, "name": { "$ref": "#/$defs/text" }, "wild_type": { "const": false }, "placeholder": { "$ref": "#/$defs/text" }, "deprecated": { "const": true } }, "description": "The old stand-in for the missing second copy on a sex-linked locus: kept as an id, deprecated, read as null." }
+      ]
+    },
+    "phenotype2": { "type": "object", "additionalProperties": false, "required": ["id", "name", "description", "changes_coat"], "properties": { "id": { "$ref": "#/$defs/outcomeId" }, "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "documented": { "type": "boolean" }, "changes_coat": { "type": "boolean" } } },
+    "phenotype3": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "name", "description", "changes_coat"],
@@ -72,29 +127,83 @@
         "name": { "$ref": "#/$defs/text" },
         "description": { "$ref": "#/$defs/text" },
         "documented": { "type": "boolean" },
-        "changes_coat": { "type": "boolean" }
+        "changes_coat": { "type": "boolean" },
+        "acts_on": { "type": "array", "items": { "$ref": "#/$defs/actsOn" }, "minItems": 1 },
+        "masks": { "$ref": "#/$defs/masks" },
+        "requires": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["pigment"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] } } },
+            { "type": "object", "additionalProperties": false, "required": ["locus", "phenotypes"], "properties": { "locus": { "$ref": "#/$defs/locusId" }, "phenotypes": { "type": "array", "items": { "$ref": "#/$defs/outcomeId" }, "minItems": 1 } } }
+          ]
+        },
+        "otherwise": { "$ref": "#/$defs/outcomeId" },
+        "sex_limited": { "enum": ["female", "male"] },
+        "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 }
       }
     },
-    "genotype": {
+    "actsOn": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pigment", "action"],
+      "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin", "both"] }, "action": { "enum": ["removes", "restricts", "dilutes", "darkens", "depigments", "marks"] }, "degree": { "enum": ["slight", "partial", "strong"] }, "where": { "enum": ["whole", "body", "points", "hair_only"] }, "extent": { "enum": ["patches", "interspersed", "whole", "spots"] }, "onset": { "enum": ["birth", "progressive"] } },
+      "allOf": [
+        { "if": { "properties": { "action": { "const": "depigments" } }, "required": ["action"] }, "then": { "required": ["extent"] }, "else": { "properties": { "extent": false } } },
+        { "if": { "properties": { "action": { "enum": ["dilutes", "darkens"] } }, "required": ["action"] }, "else": { "properties": { "degree": false } } },
+        { "if": { "properties": { "action": { "const": "restricts" } }, "required": ["action"] }, "then": { "required": ["where"] } }
+      ]
+    },
+    "masks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["what", "onset"],
+      "properties": {
+        "what": {
+          "anyOf": [
+            { "const": "coat_colour" },
+            { "type": "array", "items": { "$ref": "#/$defs/locusId" }, "minItems": 1 }
+          ]
+        },
+        "onset": { "enum": ["birth", "progressive"] },
+        "complete": { "type": "boolean" }
+      }
+    },
+    "genotype2": { "type": "object", "additionalProperties": false, "required": ["alleles", "phenotype"], "properties": { "alleles": { "$ref": "#/$defs/pair2" }, "phenotype": { "$ref": "#/$defs/outcomeId" }, "conditions": { "type": "array", "items": { "$ref": "#/$defs/outcomeId" }, "minItems": 1 } } },
+    "genotype3": {
       "type": "object",
       "additionalProperties": false,
       "required": ["alleles", "phenotype"],
       "properties": {
-        "alleles": { "$ref": "#/$defs/pair" },
+        "alleles": { "$ref": "#/$defs/pair3" },
         "phenotype": { "$ref": "#/$defs/outcomeId" },
-        "conditions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/outcomeId" } }
-      }
+        "conditions": { "type": "array", "items": { "$ref": "#/$defs/outcomeId" }, "minItems": 1 },
+        "suspected_nonviable": { "const": true },
+        "penetrance": {
+          "anyOf": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "penetrance_evidence": { "enum": ["published", "estimated"] },
+        "penetrance_cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 },
+        "survival": {
+          "anyOf": [
+            { "type": "number", "minimum": 0, "maximum": 1 },
+            { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 1 }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "survival_evidence": { "enum": ["published", "estimated"] },
+        "survival_cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 },
+        "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 }
+      },
+      "allOf": [
+        { "if": { "required": ["penetrance"] }, "then": { "required": ["penetrance_evidence"] } },
+        { "if": { "required": ["survival"] }, "then": { "required": ["survival_evidence"] } }
+      ]
     },
-    "nonviableGenotype": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["alleles"],
-      "properties": {
-        "alleles": { "$ref": "#/$defs/pair" },
-        "phenotype": { "$ref": "#/$defs/outcomeId" }
-      }
-    },
-    "condition": {
+    "nonviable2": { "type": "object", "additionalProperties": false, "required": ["alleles"], "properties": { "alleles": { "$ref": "#/$defs/pair2" }, "phenotype": { "$ref": "#/$defs/outcomeId" } } },
+    "nonviable3": { "type": "object", "additionalProperties": false, "required": ["alleles"], "properties": { "alleles": { "$ref": "#/$defs/pair3" }, "phenotype": { "$ref": "#/$defs/outcomeId" }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } } },
+    "condition2": { "type": "object", "additionalProperties": false, "required": ["id", "name", "description", "severity"], "properties": { "id": { "$ref": "#/$defs/outcomeId" }, "name": { "$ref": "#/$defs/text" }, "description": { "$ref": "#/$defs/text" }, "severity": { "enum": ["informational", "impairing", "lethal_in_early_life", "lethal_at_birth", "lethal_at_conception"] } } },
+    "condition3": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "name", "description", "severity"],
@@ -102,67 +211,88 @@
         "id": { "$ref": "#/$defs/outcomeId" },
         "name": { "$ref": "#/$defs/text" },
         "description": { "$ref": "#/$defs/text" },
-        "severity": { "enum": ["informational", "impairing", "lethal_in_early_life", "lethal_at_birth", "lethal_at_conception"] }
+        "severity": { "enum": ["informational", "impairing", "lethal_in_early_life", "lethal_at_birth", "lethal_at_conception"] },
+        "requires": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["pigment"], "properties": { "pigment": { "enum": ["eumelanin", "pheomelanin"] } } },
+            { "type": "object", "additionalProperties": false, "required": ["locus", "phenotypes"], "properties": { "locus": { "$ref": "#/$defs/locusId" }, "phenotypes": { "type": "array", "items": { "$ref": "#/$defs/outcomeId" }, "minItems": 1 } } }
+          ]
+        },
+        "sex_limited": { "enum": ["female", "male"] },
+        "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 }
       }
     },
-    "interactions": {
+    "interactions2": { "type": "object", "additionalProperties": false, "required": ["depends_on", "table"], "properties": { "depends_on": { "type": "array", "items": { "$ref": "#/$defs/locusId" }, "minItems": 1 }, "note": { "$ref": "#/$defs/text" }, "table": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "with", "phenotype"], "properties": { "alleles": { "$ref": "#/$defs/pair2" }, "with": { "description": "The pair at each other locus this row needs, keyed by locus id.", "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/locusId" }, "additionalProperties": { "$ref": "#/$defs/pair2" } }, "phenotype": { "$ref": "#/$defs/outcomeId" } } }, "minItems": 1 } } },
+    "interactions3": { "type": "object", "additionalProperties": false, "required": ["depends_on", "table"], "properties": { "depends_on": { "type": "array", "items": { "$ref": "#/$defs/locusId" }, "minItems": 1 }, "note": { "$ref": "#/$defs/text" }, "table": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "with", "phenotype"], "properties": { "alleles": { "$ref": "#/$defs/pair3" }, "with": { "description": "The pair at each other locus this row needs, keyed by locus id.", "type": "object", "minProperties": 1, "propertyNames": { "$ref": "#/$defs/locusId" }, "additionalProperties": { "$ref": "#/$defs/pair3" } }, "phenotype": { "$ref": "#/$defs/outcomeId" } } }, "minItems": 1 } } },
+    "frequencyTable2": { "type": "object", "additionalProperties": false, "required": ["population", "evidence", "genotypes"], "properties": { "population": { "$ref": "#/$defs/text" }, "evidence": { "enum": ["published", "estimated"] }, "genotypes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "percent"], "properties": { "alleles": { "$ref": "#/$defs/pair2" }, "percent": { "$ref": "#/$defs/percent" } } }, "minItems": 1 } } },
+    "frequencyTable3": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["depends_on", "table"],
+      "required": ["population", "evidence"],
+      "properties": { "population": { "$ref": "#/$defs/text" }, "breed": { "$ref": "#/$defs/locusId" }, "evidence": { "enum": ["published", "estimated"] }, "alleles": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["allele", "frequency"], "properties": { "allele": { "$ref": "#/$defs/alleleId" }, "frequency": { "type": "number", "minimum": 0, "maximum": 1 } } }, "minItems": 1 }, "genotypes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "percent"], "properties": { "alleles": { "$ref": "#/$defs/pair3" }, "percent": { "$ref": "#/$defs/percent" } } }, "minItems": 1 }, "derived": { "enum": ["genotypes_from_alleles", "alleles_from_genotypes"] }, "sample_size": { "type": "integer", "minimum": 1 }, "year": { "type": "integer" }, "method": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } },
+      "anyOf": [
+        { "required": ["alleles"] },
+        { "required": ["genotypes"] }
+      ],
+      "allOf": [
+        { "if": { "required": ["alleles", "genotypes"] }, "then": { "required": ["derived"] } },
+        { "if": { "properties": { "evidence": { "const": "published" } }, "required": ["evidence"] }, "then": { "required": ["cites"] } }
+      ]
+    },
+    "citation2": { "type": "object", "additionalProperties": false, "required": ["source", "label", "url", "verified"], "properties": { "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] }, "label": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https?://" }, "verified": { "type": "boolean" } } },
+    "citation3": { "type": "object", "additionalProperties": false, "required": ["id", "source", "label", "url", "verified"], "properties": { "id": { "$ref": "#/$defs/citationId" }, "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] }, "label": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https?://" }, "verified": { "type": "boolean" } } },
+    "linkage": { "type": "object", "additionalProperties": false, "required": ["with", "separation"], "properties": { "with": { "$ref": "#/$defs/locusId" }, "note": { "$ref": "#/$defs/text" }, "separation": { "type": "object", "additionalProperties": false, "required": ["percent", "evidence"], "properties": { "percent": { "type": "number", "minimum": 0, "maximum": 50 }, "evidence": { "enum": ["published", "estimated"] }, "basis": { "enum": ["physical distance", "none"] }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } }, "if": { "properties": { "evidence": { "const": "published" } }, "required": ["evidence"] }, "then": { "required": ["cites"] }, "else": { "required": ["basis"] } } } },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trait", "of", "per_copy", "unit", "evidence", "cites"],
       "properties": {
-        "depends_on": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/locusId" } },
-        "note": { "$ref": "#/$defs/text" },
-        "table": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["alleles", "with", "phenotype"],
-            "properties": {
-              "alleles": { "$ref": "#/$defs/pair" },
-              "with": {
-                "description": "The pair at each other locus this row needs, keyed by locus id.",
-                "type": "object",
-                "minProperties": 1,
-                "propertyNames": { "$ref": "#/$defs/locusId" },
-                "additionalProperties": { "$ref": "#/$defs/pair" }
-              },
-              "phenotype": { "$ref": "#/$defs/outcomeId" }
-            }
-          }
-        }
+        "trait": { "$ref": "#/$defs/seedId" },
+        "of": { "$ref": "#/$defs/alleleId" },
+        "per_copy": {
+          "anyOf": [
+            { "type": "number" },
+            { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }
+          ]
+        },
+        "unit": { "$ref": "#/$defs/text" },
+        "evidence": { "const": "published" },
+        "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 }
       }
     },
-    "frequencyRow": {
+    "seedValue": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["alleles", "percent"],
+      "required": ["id", "name", "description", "evidence", "kind", "on", "start", "inherit", "combine"],
       "properties": {
-        "alleles": { "$ref": "#/$defs/pair" },
-        "percent": { "$ref": "#/$defs/percent" }
-      }
-    },
-    "frequencyTable": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["population", "evidence", "genotypes"],
-      "properties": {
-        "population": { "$ref": "#/$defs/text" },
-        "evidence": { "enum": ["published", "estimated"] },
-        "genotypes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/frequencyRow" } }
-      }
-    },
-    "citation": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["source", "label", "url", "verified"],
-      "properties": {
-        "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] },
-        "label": { "$ref": "#/$defs/text" },
-        "url": { "type": "string", "pattern": "^https?://" },
-        "verified": { "type": "boolean" }
-      }
+        "id": { "$ref": "#/$defs/seedId" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "$ref": "#/$defs/text" },
+        "evidence": { "const": "abstracted" },
+        "kind": { "enum": ["scalar", "integer", "category", "side", "pattern"] },
+        "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 },
+        "values": { "type": "array", "items": { "$ref": "#/$defs/text" }, "minItems": 1 },
+        "unit": { "$ref": "#/$defs/text" },
+        "on": { "type": "array", "items": { "$ref": "#/$defs/alleleId" }, "minItems": 1 },
+        "start": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["shape"], "properties": { "shape": { "const": "uniform" } } },
+            { "type": "object", "additionalProperties": false, "required": ["shape", "mean", "sd"], "properties": { "shape": { "const": "normal" }, "mean": { "type": "number" }, "sd": { "type": "number", "minimum": 0 } } }
+          ]
+        },
+        "inherit": {
+          "oneOf": [
+            { "type": "object", "additionalProperties": false, "required": ["drift_sd"], "properties": { "drift_sd": { "type": "number", "minimum": 0, "maximum": 1 } } },
+            { "type": "object", "additionalProperties": false, "required": ["redraw_chance"], "properties": { "redraw_chance": { "type": "number", "minimum": 0, "maximum": 1 } } }
+          ]
+        },
+        "combine": { "enum": ["sum", "mean", "max", "min", "first"] },
+        "observed": { "type": "object", "additionalProperties": false, "required": ["range", "cites"], "properties": { "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } } }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "enum": ["scalar", "integer"] } }, "required": ["kind"] }, "then": { "required": ["range"], "properties": { "values": false, "inherit": { "required": ["drift_sd"] } } }, "else": { "properties": { "range": false, "start": { "properties": { "shape": { "const": "uniform" } } }, "inherit": { "required": ["redraw_chance"] }, "combine": { "const": "first" } } } },
+        { "if": { "properties": { "kind": { "const": "category" } }, "required": ["kind"] }, "then": { "required": ["values"] }, "else": { "properties": { "values": false } } }
+      ]
     }
   }
 }

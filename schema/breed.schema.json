@@ -1,52 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/breed.schema.json",
-  "title": "Open Equine Genetics breed file, format 1",
-  "description": "The shape of one breeds/<id>.json file, as described in knowledge/format.txt, BREEDS. It checks shape only; tools/validate.mjs checks that every pool names a real locus and real pairs, and that pools and strain shares sum to 100.",
+  "title": "Open Equine Genetics breed file, formats 1 and 2",
+  "description": "The shape of one breeds/<id>.json file, as described in knowledge/format.txt, BREEDS. Format 2 is approved and not yet applied to the breed files. It checks shape only; tools/validate.mjs checks that every pool names a real locus and real pairs, and that pools and strain shares sum to 100.",
   "type": "object",
-  "additionalProperties": false,
-  "required": ["format", "id", "species", "name", "country", "scores", "pools", "citations"],
-  "properties": {
-    "format": { "const": 1 },
-    "id": { "$ref": "#/$defs/id" },
-    "species": { "const": "horse" },
-    "name": { "$ref": "#/$defs/text" },
-    "country": { "$ref": "#/$defs/id" },
-    "description": { "$ref": "#/$defs/text" },
-    "scores": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["evidence", "speed", "jump", "health", "pull"],
-      "properties": {
-        "evidence": { "const": "abstracted" },
-        "speed": { "$ref": "#/$defs/score" },
-        "jump": { "$ref": "#/$defs/score" },
-        "health": { "$ref": "#/$defs/score" },
-        "pull": { "$ref": "#/$defs/score" }
-      }
-    },
-    "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } },
-    "strains": {
-      "type": "array",
-      "minItems": 1,
-      "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["name", "share", "pools"],
-        "properties": {
-          "name": { "$ref": "#/$defs/text" },
-          "share": { "$ref": "#/$defs/percent" },
-          "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } }
-        }
-      }
-    },
-    "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } }
-  },
+  "required": ["format"],
+  "properties": { "format": { "enum": [1, 2] } },
+  "if": { "properties": { "format": { "const": 2 } }, "required": ["format"] },
+  "then": { "$ref": "#/$defs/breed2" },
+  "else": { "$ref": "#/$defs/breed1" },
   "$defs": {
     "text": { "type": "string", "minLength": 1 },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
-    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+]+$" },
+    "locusId": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+_]+$" },
+    "citationId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
     "pair": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/alleleId" } },
+    "pair3": {
+      "description": "Two allele ids; null is the missing copy on a sex-linked locus.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "anyOf": [
+          { "$ref": "#/$defs/alleleId" },
+          { "type": "null" }
+        ]
+      }
+    },
     "percent": { "type": "number", "minimum": 0, "maximum": 100 },
     "oneScore": { "type": "number", "minimum": 1, "maximum": 10 },
     "score": {
@@ -56,37 +37,49 @@
         { "type": "array", "minItems": 2, "maxItems": 2, "items": { "$ref": "#/$defs/oneScore" } }
       ]
     },
-    "pool": {
+    "pool": { "type": "object", "additionalProperties": false, "required": ["locus", "evidence", "genotypes"], "properties": { "locus": { "$ref": "#/$defs/id" }, "evidence": { "enum": ["published", "estimated"] }, "genotypes": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "percent"], "properties": { "alleles": { "$ref": "#/$defs/pair" }, "percent": { "$ref": "#/$defs/percent" } } } } } },
+    "citation": { "type": "object", "additionalProperties": false, "required": ["source", "label", "url", "verified"], "properties": { "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] }, "label": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https?://" }, "verified": { "type": "boolean" } } },
+    "citation2": { "type": "object", "additionalProperties": false, "required": ["id", "source", "label", "url", "verified"], "properties": { "id": { "$ref": "#/$defs/citationId" }, "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] }, "label": { "$ref": "#/$defs/text" }, "url": { "type": "string", "pattern": "^https?://" }, "verified": { "type": "boolean" } } },
+    "scores": { "type": "object", "additionalProperties": false, "required": ["evidence", "speed", "jump", "health", "pull"], "properties": { "evidence": { "const": "abstracted" }, "speed": { "$ref": "#/$defs/score" }, "jump": { "$ref": "#/$defs/score" }, "health": { "$ref": "#/$defs/score" }, "pull": { "$ref": "#/$defs/score" } } },
+    "pool2": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["locus", "evidence", "genotypes"],
-      "properties": {
-        "locus": { "$ref": "#/$defs/id" },
-        "evidence": { "enum": ["published", "estimated"] },
-        "genotypes": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "object",
-            "additionalProperties": false,
-            "required": ["alleles", "percent"],
-            "properties": {
-              "alleles": { "$ref": "#/$defs/pair" },
-              "percent": { "$ref": "#/$defs/percent" }
-            }
-          }
-        }
-      }
+      "required": ["locus", "evidence"],
+      "properties": { "locus": { "$ref": "#/$defs/id" }, "breed": { "$ref": "#/$defs/locusId" }, "evidence": { "enum": ["published", "estimated"] }, "alleles": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["allele", "frequency"], "properties": { "allele": { "$ref": "#/$defs/alleleId" }, "frequency": { "type": "number", "minimum": 0, "maximum": 1 } } }, "minItems": 1 }, "genotypes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["alleles", "percent"], "properties": { "alleles": { "$ref": "#/$defs/pair3" }, "percent": { "$ref": "#/$defs/percent" } } }, "minItems": 1 }, "derived": { "enum": ["genotypes_from_alleles", "alleles_from_genotypes"] }, "sample_size": { "type": "integer", "minimum": 1 }, "year": { "type": "integer" }, "method": { "$ref": "#/$defs/text" }, "note": { "$ref": "#/$defs/text" }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } },
+      "anyOf": [
+        { "required": ["alleles"] },
+        { "required": ["genotypes"] }
+      ],
+      "allOf": [
+        { "if": { "required": ["alleles", "genotypes"] }, "then": { "required": ["derived"] } },
+        { "if": { "properties": { "evidence": { "const": "published" } }, "required": ["evidence"] }, "then": { "required": ["cites"] } }
+      ]
     },
-    "citation": {
+    "measure": { "type": "object", "additionalProperties": false, "required": ["range", "evidence", "cites"], "properties": { "range": { "type": "array", "items": { "type": "number" }, "minItems": 2, "maxItems": 2 }, "evidence": { "const": "published" }, "cites": { "type": "array", "items": { "$ref": "#/$defs/citationId" }, "minItems": 1 } } },
+    "breed1": { "type": "object", "additionalProperties": false, "required": ["format", "id", "species", "name", "country", "scores", "pools", "citations"], "properties": { "format": { "const": 1 }, "id": { "$ref": "#/$defs/id" }, "species": { "const": "horse" }, "name": { "$ref": "#/$defs/text" }, "country": { "$ref": "#/$defs/id" }, "description": { "$ref": "#/$defs/text" }, "scores": { "$ref": "#/$defs/scores" }, "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } }, "strains": { "type": "array", "minItems": 1, "items": { "type": "object", "additionalProperties": false, "required": ["name", "share", "pools"], "properties": { "name": { "$ref": "#/$defs/text" }, "share": { "$ref": "#/$defs/percent" }, "pools": { "type": "array", "items": { "$ref": "#/$defs/pool" } } } } }, "citations": { "type": "array", "items": { "$ref": "#/$defs/citation" } } } },
+    "breed2": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source", "label", "url", "verified"],
+      "required": ["format", "id", "species", "name", "country", "reviewed", "scores", "pools", "citations"],
       "properties": {
-        "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] },
-        "label": { "$ref": "#/$defs/text" },
-        "url": { "type": "string", "pattern": "^https?://" },
-        "verified": { "type": "boolean" }
+        "format": { "const": 2 },
+        "id": { "$ref": "#/$defs/id" },
+        "species": { "const": "horse" },
+        "name": { "$ref": "#/$defs/text" },
+        "country": { "$ref": "#/$defs/id" },
+        "country_code": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[A-Z]{2}$" },
+            { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}$" }, "minItems": 2 }
+          ]
+        },
+        "reviewed": { "type": "boolean" },
+        "description": { "$ref": "#/$defs/text" },
+        "scores": { "$ref": "#/$defs/scores" },
+        "measurements": { "type": "object", "additionalProperties": false, "required": [], "properties": { "height_cm": { "$ref": "#/$defs/measure" }, "weight_kg": { "$ref": "#/$defs/measure" } }, "minProperties": 1 },
+        "pools": { "type": "array", "items": { "$ref": "#/$defs/pool2" } },
+        "strains": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["name", "share", "pools"], "properties": { "name": { "$ref": "#/$defs/text" }, "share": { "$ref": "#/$defs/percent" }, "pools": { "type": "array", "items": { "$ref": "#/$defs/pool2" } } } }, "minItems": 1 },
+        "citations": { "type": "array", "items": { "$ref": "#/$defs/citation2" } }
       }
     }
   }
