@@ -134,6 +134,13 @@ THE AUDIT
   acan D5, for which round two found no report at all, was made "unconfirmed" by the
   session on the earlier ruling, without asking.
 
+- (2026-12-27) Gene format 3 and breed format 2 as drafted (knowledge/format.txt): the
+  owner approved the draft. It adds aliases, positions, linkage, a sex locus with null for
+  a missing copy, what an outcome does to pigment and what it hides, effects and seed
+  values, citations that an allele or table can name, frequency tables by allele, the
+  colour-names file, and four eye loci in place of the eight left and right ones, which
+  are retired and kept. Where the draft and a gene file disagreed, the file won.
+
 MADE BY A SESSION, NOT ASKED (change freely, tell the owner)
 - (2026-10-14) The breed format in knowledge/format.txt, BREEDS, and every field name in
   it; strains as named lines whose pools replace the breed's at the loci they list;
@@ -155,5 +162,20 @@ MADE BY A SESSION, NOT ASKED (change freely, tell the owner)
 - (2026-12-27) The automatic run (.github/workflows/checks.yml): what it runs, on Linux,
   with Node 22 and Java 17, the oldest versions the READMEs promise.
 - genes/ is one flat folder with a "species" field in each file.
-- "sex" is not a locus.
+- (2026-12-27, format 3) Phenotype ids, condition ids, seed-value ids and citation ids
+  are permanent like allele ids, held by tools/check-ids.mjs from the first tag with
+  format 3 files.
+- (2026-12-27, format 3) What the owner's approved draft left to the session:
+  names/coat_colours.json has a fifth kind of condition, "unnamed", for the general
+  rule that adds a word when no special name covered an outcome; "restricts" is only
+  eumelanin to the points; a "removes" always shows; "dosage" describes the alleles
+  that are not the wild type; a retired locus names one replacement; an outcome with
+  "documented": false needs no "acts_on"; every seed value, its range and its numbers;
+  the degrees in "acts_on"; the citation ids; the four combined-copy alleles of kit;
+  the colour names beyond the draft's ten.
+- (2026-12-27, format 3) The readers: what "showing" means step by step, the order of
+  every random draw in random_horse and cross, the report's seven sections and its
+  random source (apis/README.md). A port may leave a section out; none does.
+- (2026-12-27, format 3) Format 2 and format 3 gene files live side by side until the
+  rest are converted; no tag was made.
 - The gene symbols filled into "symbol" (see known-issues.txt).

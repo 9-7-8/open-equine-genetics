@@ -1,6 +1,6 @@
 # Open Equine Genetics
 
-Real horse genetics as plain JSON, for any game, app or study that wants it: 69 loci
+Real horse genetics as plain JSON, for any game, app or study that wants it: 66 loci
 (coat colour, white patterns, size, health) and 121 natural breeds. One file per gene, one
 file per breed. Any language with a JSON parser can read it, and there are ready-made
 readers for five.
@@ -127,14 +127,15 @@ reordered or removed, so a horse you save today still reads tomorrow.
 
 | Path | What it is |
 | --- | --- |
-| `genes/` | 69 loci, one JSON file each: 43 published, 26 abstracted. |
+| `genes/` | 66 loci in use, one JSON file each: 43 published, 23 abstracted. Eight retired loci keep their files so that old data can be read. |
+| `names/` | Whole-horse colour names ("buckskin", "grey (born bay)") as rules over what shows on a horse. |
 | `breeds/` | 121 natural breeds, one JSON file each: gene pools and estimated 1-10 scores. |
 | `apis/` | Readers in Python, Java, Rust, C++ and C, with examples. |
 | `knowledge/format.txt` | The file format, field by field, and the rules a change must keep. |
 | `knowledge/known-issues.txt` | What is known to be wrong, unproven or still being researched. |
 | `knowledge/science/` | A science note per gene. A secondary source. |
 | `knowledge/` | Everything else a maintainer needs; start at `knowledge/START-HERE.txt`. |
-| `schema/` | The shape of a gene file and a breed file as JSON Schema (draft 2020-12), for validating in any language. |
+| `schema/` | The shape of a gene, breed and names file as JSON Schema (draft 2020-12), for validating in any language. |
 | `tools/` | The checks, each `node tools/<name>` (Node 22+, no packages): `validate.mjs` (the rules of the format), `check-schema.mjs` (every file against its schema), `check-ids.mjs` (no id removed, renamed or reordered since a tagged version). They run on every push and pull request. |
 
 ## Licence

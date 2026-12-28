@@ -36,8 +36,9 @@ summary       what the locus does.
 inheritance   "autosomal", "x_linked", "y_linked" or "sex_determining" (the one sex
               locus; see SEX).
 dosage        optional. "additive" (each copy adds to the effect), "dominant",
-              "recessive" or "other". A summary of the genotype table for a reader's
-              convenience; the table stays the authority.
+              "recessive" or "other". It describes the alleles that are not the wild
+              type: "recessive" means they need two copies to act. A summary of the
+              genotype table for a reader's convenience; the table stays the authority.
 affects_coat  true if any genotype changes the hair coat's colour or pattern (body, mane,
               tail, feathering). Not the eyes.
 affects_eye   optional, default false. true if any genotype changes how the eye looks.
