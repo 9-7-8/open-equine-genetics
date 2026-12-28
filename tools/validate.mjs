@@ -333,7 +333,8 @@ for (const { file, data: g } of geneFiles) {
       if (a.where !== undefined && !WHERES.includes(a.where)) bad(`phenotype "${p.id}": acts_on where "${a.where}"`);
       if (a.extent !== undefined && !EXTENTS.includes(a.extent)) bad(`phenotype "${p.id}": acts_on extent "${a.extent}"`);
       if (a.onset !== undefined && !ONSETS.includes(a.onset)) bad(`phenotype "${p.id}": acts_on onset "${a.onset}"`);
-      if (a.action === "restricts" && (a.where === undefined || a.where === "whole")) bad(`phenotype "${p.id}": "restricts" needs a "where" that is not the whole coat`);
+      // The pigment state has three cases only; the one restriction known is agouti's.
+      if (a.action === "restricts" && (a.pigment !== "eumelanin" || a.where !== "points")) bad(`phenotype "${p.id}": "restricts" is known only for eumelanin, where "points"`);
       if (a.action === "depigments" && a.extent === undefined) bad(`phenotype "${p.id}": "depigments" needs an "extent"`);
     }
     if (p.masks !== undefined) {

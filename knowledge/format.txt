@@ -218,6 +218,7 @@ acts_on      on a phenotype. A list; each entry says which pigment and what kind
 
   removes      The pigment is not made anywhere.          extension chestnut: eumelanin
   restricts    The pigment is kept only in "where".       agouti bay: eumelanin, points
+               (the one case known; the checks take no other)
   dilutes      The pigment is paler.                      silver, cream, champagne, dun
   darkens      The pigment is deeper or more is laid down.
   depigments   No pigment at all reaches the hair: white. tobiano, roan, grey, leopard
@@ -243,8 +244,9 @@ data alone:
 4. An outcome SHOWS if the pigment it acts on is present somewhere in its "where".
    ("points" and "hair_only" overlap; "body" overlaps neither.) Silver on a chestnut
    does not show: "removes" took the eumelanin first. Silver on a bay shows on the
-   points. An outcome with "changes_coat": true and no "acts_on" (one an "interactions"
-   table decides) shows.
+   points. A "removes" always shows (it is what took the pigment away), and a
+   "restricts" shows wherever the pigment is made at all. An outcome with
+   "changes_coat": true and no "acts_on" (one an "interactions" table decides) shows.
 5. An outcome is HIDDEN if a "masks" entry of another locus's outcome covers it.
 6. Where a locus has an "interactions" table and, on this horse, the table gives an
    outcome with "changes_coat": false where the plain "genotypes" row gives one with
