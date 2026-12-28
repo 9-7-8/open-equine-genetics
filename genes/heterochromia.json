@@ -1,0 +1,40 @@
+{
+  "format": 3,
+  "id": "heterochromia",
+  "species": "horse",
+  "name": "Heterochromia",
+  "symbol": null,
+  "evidence": "abstracted",
+  "summary": "Whether a horse's two irises match. A model, not a known gene: complete heterochromia is one eye of a second colour, sectoral heterochromia is a segment of a second colour within one iris. Which colour is the eye_second_colour locus's. In real horses a blue or part-blue eye most often comes with white face markings or a white pattern; this locus stands for the cases that do not. Sectoral heterochromia is real, but no gene, locus or variant for it is published; it may arise in development rather than be inherited. That it is recessive here follows the retired eye-sector loci and is a choice of this model.",
+  "inheritance": "autosomal",
+  "dosage": "recessive",
+  "affects_coat": false,
+  "affects_eye": true,
+  "replaces": ["eye_sector_left", "eye_sector_right"],
+  "alleles": [
+    { "id": "n", "name": "Matching eyes", "wild_type": true, "quality": "abstracted" },
+    { "id": "Hc", "name": "Complete", "wild_type": false, "quality": "abstracted" },
+    { "id": "Hs", "name": "Sectoral", "wild_type": false, "quality": "abstracted" }
+  ],
+  "phenotypes": [
+    { "id": "wild", "name": "Matching eyes", "description": "Both irises are the eye_colour locus's colour.", "changes_coat": false },
+    { "id": "carrier", "name": "Carrier", "description": "Matching eyes; one copy is passed on.", "changes_coat": false },
+    { "id": "complete", "name": "Complete heterochromia", "description": "One whole iris is the second colour.", "changes_coat": false },
+    { "id": "sectoral", "name": "Sectoral heterochromia", "description": "A segment of one iris is the second colour.", "changes_coat": false }
+  ],
+  "genotypes": [
+    { "alleles": ["n", "n"], "phenotype": "wild" },
+    { "alleles": ["Hc", "n"], "phenotype": "carrier" },
+    { "alleles": ["Hs", "n"], "phenotype": "carrier" },
+    { "alleles": ["Hc", "Hc"], "phenotype": "complete" },
+    { "alleles": ["Hc", "Hs"], "phenotype": "sectoral" },
+    { "alleles": ["Hs", "Hs"], "phenotype": "sectoral" }
+  ],
+  "seed_values": [
+    { "id": "side", "name": "Which eye", "description": "The eye that differs. A model: the even start and the chance of a new side at each passing-on are ours.", "evidence": "abstracted", "kind": "side", "on": ["Hc", "Hs"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.5 }, "combine": "first" },
+    { "id": "segment_size", "name": "Size of the segment", "description": "The share of the iris the segment covers. A model: the range, the even start and the drift are ours.", "evidence": "abstracted", "kind": "scalar", "range": [0.1, 0.5], "unit": "share_of_iris", "on": ["Hs"], "start": { "shape": "uniform" }, "inherit": { "drift_sd": 0.1 }, "combine": "mean" },
+    { "id": "segment_place", "name": "Where the segment sits", "description": "The part of the iris the segment is in. A model: the eight places, the even start and the chance of a new place are ours.", "evidence": "abstracted", "kind": "category", "values": ["top", "upper_outer", "outer", "lower_outer", "bottom", "lower_inner", "inner", "upper_inner"], "on": ["Hs"], "start": { "shape": "uniform" }, "inherit": { "redraw_chance": 0.1 }, "combine": "first" }
+  ],
+  "frequencies": [],
+  "citations": []
+}

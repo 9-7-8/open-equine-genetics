@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "eye_sector_right",
   "species": "horse",
   "name": "Right eye sector",
@@ -9,6 +9,7 @@
   "inheritance": "autosomal",
   "affects_coat": false,
   "affects_eye": true,
+  "retired": { "since": "1.0.0", "replaced_by": ["heterochromia"], "note": "Left and right are no longer separate loci: one locus gives both eyes, and the heterochromia locus says whether and how they differ." },
   "alleles": [
     { "id": "WT", "name": "Wild type", "wild_type": true, "quality": "abstracted" },
     { "id": "UL", "name": "Upper left", "wild_type": false, "quality": "abstracted" },
@@ -105,34 +106,6 @@
     { "alleles": ["WT", "UL"], "phenotype": "eye-sector-carrier" },
     { "alleles": ["WT", "WT"], "phenotype": "wild" }
   ],
-  "frequencies": [
-    {
-      "population": "general population",
-      "evidence": "estimated",
-      "genotypes": [
-        { "alleles": ["UL", "UL"], "percent": 0.12 },
-        { "alleles": ["WT", "UL"], "percent": 0.36 },
-        { "alleles": ["Top", "Top"], "percent": 0.12 },
-        { "alleles": ["WT", "Top"], "percent": 0.36 },
-        { "alleles": ["UR", "UR"], "percent": 0.12 },
-        { "alleles": ["WT", "UR"], "percent": 0.36 },
-        { "alleles": ["Rt", "Rt"], "percent": 0.12 },
-        { "alleles": ["WT", "Rt"], "percent": 0.36 },
-        { "alleles": ["LR", "LR"], "percent": 0.12 },
-        { "alleles": ["WT", "LR"], "percent": 0.36 },
-        { "alleles": ["Bot", "Bot"], "percent": 0.12 },
-        { "alleles": ["WT", "Bot"], "percent": 0.36 },
-        { "alleles": ["LL", "LL"], "percent": 0.12 },
-        { "alleles": ["WT", "LL"], "percent": 0.36 },
-        { "alleles": ["Lf", "Lf"], "percent": 0.12 },
-        { "alleles": ["WT", "Lf"], "percent": 0.36 },
-        { "alleles": ["URLL", "URLL"], "percent": 0.12 },
-        { "alleles": ["WT", "URLL"], "percent": 0.36 },
-        { "alleles": ["ULLR", "ULLR"], "percent": 0.12 },
-        { "alleles": ["WT", "ULLR"], "percent": 0.36 },
-        { "alleles": ["WT", "WT"], "percent": 95.2 }
-      ]
-    }
-  ],
+  "frequencies": [],
   "citations": []
 }

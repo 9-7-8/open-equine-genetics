@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "eye_colour_left",
   "species": "horse",
   "name": "Left eye colour",
@@ -9,6 +9,7 @@
   "inheritance": "autosomal",
   "affects_coat": false,
   "affects_eye": true,
+  "retired": { "since": "1.0.0", "replaced_by": ["eye_colour"], "note": "Left and right are no longer separate loci: one locus gives both eyes, and the heterochromia locus says whether and how they differ." },
   "alleles": [
     { "id": "Brn", "name": "Brown", "wild_type": true, "quality": "abstracted" },
     { "id": "Grn", "name": "Green", "wild_type": false, "quality": "abstracted" },
@@ -101,24 +102,6 @@
     { "alleles": ["Brn", "Grn"], "phenotype": "eye-colour-carrier" },
     { "alleles": ["Brn", "Brn"], "phenotype": "wild" }
   ],
-  "frequencies": [
-    {
-      "population": "general population",
-      "evidence": "estimated",
-      "genotypes": [
-        { "alleles": ["Grn", "Grn"], "percent": 1.2 },
-        { "alleles": ["Brn", "Grn"], "percent": 3.6 },
-        { "alleles": ["Gld", "Gld"], "percent": 1.2 },
-        { "alleles": ["Brn", "Gld"], "percent": 3.6 },
-        { "alleles": ["DBl", "DBl"], "percent": 0.6 },
-        { "alleles": ["Brn", "DBl"], "percent": 1.8 },
-        { "alleles": ["MBl", "MBl"], "percent": 0.6 },
-        { "alleles": ["Brn", "MBl"], "percent": 1.8 },
-        { "alleles": ["LBl", "LBl"], "percent": 0.4 },
-        { "alleles": ["Brn", "LBl"], "percent": 1.2 },
-        { "alleles": ["Brn", "Brn"], "percent": 84 }
-      ]
-    }
-  ],
+  "frequencies": [],
   "citations": []
 }

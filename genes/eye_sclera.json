@@ -1,0 +1,46 @@
+{
+  "format": 3,
+  "id": "eye_sclera",
+  "species": "horse",
+  "name": "Eye sclera",
+  "symbol": null,
+  "evidence": "abstracted",
+  "summary": "What colour the white of this horse's eyes is - a model of ours, not a known gene. How much white shows round the eye is real and has one known genetic cause, the leopard complex (LP, TRPM1); broad white on the face can show it too. No other sclera locus is published. Black, invisible and chaos sclera are colours no horse has and are marked invalid (owner, 2026-10-15). Both eyes take this colour.",
+  "inheritance": "autosomal",
+  "dosage": "recessive",
+  "affects_coat": false,
+  "affects_eye": true,
+  "replaces": ["eye_sclera_left", "eye_sclera_right"],
+  "alleles": [
+    { "id": "Wht", "name": "White", "wild_type": true, "quality": "abstracted" },
+    { "id": "Blk", "name": "Black (invalid: no horse has a sclera of this colour)", "wild_type": false, "quality": "invalid" },
+    { "id": "Inv", "name": "Invisible (invalid: no horse has a sclera of this colour)", "wild_type": false, "quality": "invalid" },
+    { "id": "Cha", "name": "Chaos (invalid: no horse has a sclera of this colour)", "wild_type": false, "quality": "invalid" }
+  ],
+  "phenotypes": [
+    { "id": "wild", "name": "Wild type", "description": "The ordinary white of the eye.", "changes_coat": false },
+    { "id": "invalid-allele", "name": "Pair with an invalid colour", "documented": false, "description": "A pair that includes black, invisible or chaos. Round-four research (2026-10-15) found no locus for these and no horse with such a colour; they are kept, marked invalid, so stored data lines up and nobody adds them back. No outcome is given.", "changes_coat": false }
+  ],
+  "genotypes": [
+    { "alleles": ["Cha", "Cha"], "phenotype": "invalid-allele" },
+    { "alleles": ["Inv", "Cha"], "phenotype": "invalid-allele" },
+    { "alleles": ["Inv", "Inv"], "phenotype": "invalid-allele" },
+    { "alleles": ["Blk", "Cha"], "phenotype": "invalid-allele" },
+    { "alleles": ["Blk", "Inv"], "phenotype": "invalid-allele" },
+    { "alleles": ["Blk", "Blk"], "phenotype": "invalid-allele" },
+    { "alleles": ["Wht", "Cha"], "phenotype": "invalid-allele" },
+    { "alleles": ["Wht", "Inv"], "phenotype": "invalid-allele" },
+    { "alleles": ["Wht", "Blk"], "phenotype": "invalid-allele" },
+    { "alleles": ["Wht", "Wht"], "phenotype": "wild" }
+  ],
+  "frequencies": [
+    {
+      "population": "general population",
+      "evidence": "estimated",
+      "genotypes": [
+        { "alleles": ["Wht", "Wht"], "percent": 100 }
+      ]
+    }
+  ],
+  "citations": []
+}

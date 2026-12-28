@@ -1,5 +1,5 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "eye_sclera_left",
   "species": "horse",
   "name": "Left eye sclera",
@@ -9,6 +9,7 @@
   "inheritance": "autosomal",
   "affects_coat": false,
   "affects_eye": true,
+  "retired": { "since": "1.0.0", "replaced_by": ["eye_sclera"], "note": "Left and right are no longer separate loci: one locus gives both eyes, and the heterochromia locus says whether and how they differ." },
   "alleles": [
     { "id": "Wht", "name": "White", "wild_type": true, "quality": "abstracted" },
     { "id": "Blk", "name": "Black (invalid: no horse has a sclera of this colour)", "wild_type": false, "quality": "invalid" },
@@ -31,14 +32,6 @@
     { "alleles": ["Wht", "Blk"], "phenotype": "invalid-allele" },
     { "alleles": ["Wht", "Wht"], "phenotype": "wild" }
   ],
-  "frequencies": [
-    {
-      "population": "general population",
-      "evidence": "estimated",
-      "genotypes": [
-        { "alleles": ["Wht", "Wht"], "percent": 100 }
-      ]
-    }
-  ],
+  "frequencies": [],
   "citations": []
 }
