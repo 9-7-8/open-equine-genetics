@@ -14,7 +14,7 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "No striping.", "changes_coat": false },
-    { "id": "shadow-striped", "name": "Shadow-striped", "description": "One copy suppresses pigment part of the way, so the horse wears the full zebra map as faint bands a shade off its own colour rather than as white ones - a plains zebra's shadow stripes. Visible, and worth breeding from.", "changes_coat": true },
+    { "id": "shadow-striped", "name": "Shadow-striped", "description": "One copy suppresses pigment part of the way, so the horse has the full zebra pattern as faint bands a shade off its own colour rather than as white ones - a plains zebra's shadow stripes.", "changes_coat": true },
     { "id": "zebra-striped", "name": "Zebra-striped", "description": "White stripes taken out of the horse's own colour: vertical bands off the spine, arcs round the hip, rings down the legs, narrow bands on the neck and face, a dark dorsal stripe and muzzle, and a pale belly. Black and white on a black horse, red and white on a chestnut, gold and white on a palomino.", "changes_coat": true }
   ],
   "genotypes": [
