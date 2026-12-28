@@ -1,12 +1,13 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "abstracted_draft_power",
   "species": "horse",
   "name": "Abstracted draft power",
   "symbol": null,
   "evidence": "abstracted",
-  "summary": "A stand-in for the many loci that set a horse's pulling power. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene.",
+  "summary": "A stand-in for the many loci that set a horse's pulling power. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene. How much a copy raises or lowers is not the same for every copy: each copy carries its own number of score points, a seed value of this model (\"increase\" on a copy of the raising allele, \"decrease\" on a copy of the lowering one), which is handed on unchanged with that copy. The seed values are a model, as the locus is.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": false,
   "alleles": [
     { "id": "Strong", "name": "Strength", "wild_type": false, "quality": "abstracted" },
@@ -15,11 +16,11 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Ordinary pulling ability - a score of five, which is what a horse carrying nothing at this locus is worth and what most riding breeds sit on.", "changes_coat": false },
-    { "id": "less", "name": "Weak", "description": "One weak copy. The horse pulls worse than an ordinary one by the number written on that copy.", "changes_coat": false },
+    { "id": "less", "name": "Weak", "description": "One weak copy. The horse pulls worse than an ordinary one by the number that copy carries, its seed value \"decrease\".", "changes_coat": false },
     { "id": "double-less", "name": "Very weak", "description": "Two weak copies, and the numbers add. The miniatures and the smallest ponies; a horse that is very nearly not worth hitching to anything.", "changes_coat": false },
-    { "id": "more", "name": "Strong", "description": "One strong copy. The horse pulls better than an ordinary one by the number written on that copy - usually half a point, sometimes rather more. The copy is inherited with the allele, so a good one is worth passing on.", "changes_coat": false },
+    { "id": "more", "name": "Strong", "description": "One strong copy. The horse pulls better than an ordinary one by the number that copy carries, its seed value \"increase\", in points of the 1 to 10 score - usually half a point, sometimes rather more. The copy hands that number on.", "changes_coat": false },
     { "id": "balanced", "name": "Balanced", "description": "One strong copy and one weak one. They cancel as far as they go, so the horse lands near ordinary - but it is carrying both, and its foals will not all be near ordinary.", "changes_coat": false },
-    { "id": "double-more", "name": "Very strong", "description": "Two strong copies, and the numbers add. This is where the draught breeds live, and no wild horse is born with two - a doubled horse is one somebody bred.", "changes_coat": false }
+    { "id": "double-more", "name": "Very strong", "description": "Two strong copies, and the numbers add. This is where the draught breeds sit. The general-population table gives no horse two.", "changes_coat": false }
   ],
   "genotypes": [
     { "alleles": ["n", "n"], "phenotype": "wild" },
@@ -28,6 +29,10 @@
     { "alleles": ["Strong", "n"], "phenotype": "more" },
     { "alleles": ["Strong", "Weak"], "phenotype": "balanced" },
     { "alleles": ["Strong", "Strong"], "phenotype": "double-more" }
+  ],
+  "seed_values": [
+    { "id": "increase", "name": "Increase carried by the copy", "description": "The number of points, on the 1 to 10 score, by which this copy of the raising allele lifts the horse's pulling score above what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 2.5], "unit": "score_points", "on": ["Strong"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.25 }, "inherit": { "drift_sd": 0 }, "combine": "sum" },
+    { "id": "decrease", "name": "Decrease carried by the copy", "description": "The number of points, on the 1 to 10 score, by which this copy of the lowering allele takes the horse's pulling score below what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 2.5], "unit": "score_points", "on": ["Weak"], "start": { "shape": "normal", "mean": 0.5, "sd": 0.25 }, "inherit": { "drift_sd": 0 }, "combine": "sum" }
   ],
   "frequencies": [
     {

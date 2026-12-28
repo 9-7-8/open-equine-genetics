@@ -1,12 +1,13 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "abstracted_jump",
   "species": "horse",
   "name": "Abstracted jump",
   "symbol": null,
   "evidence": "abstracted",
-  "summary": "A stand-in for the many loci that set a horse's jumping ability. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene.",
+  "summary": "A stand-in for the many loci that set a horse's jumping ability. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene. How much a copy raises or lowers is not the same for every copy: each copy carries its own percentage, a seed value of this model (\"increase\" on a copy of the raising allele, \"decrease\" on a copy of the lowering one), which is handed on unchanged with that copy. The seed values are a model, as the locus is.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": false,
   "alleles": [
     { "id": "Springy", "name": "Springiness", "wild_type": false, "quality": "abstracted" },
@@ -15,11 +16,11 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Ordinary jump for whatever the horse's own jump genes say - which, since most horses carry a copy of this one, is itself slightly unusual.", "changes_coat": false },
-    { "id": "less", "name": "Lower jumper", "description": "One leaden copy. The same thing in reverse: less height by the percentage on that copy, usually around a tenth, and inherited with the allele.", "changes_coat": false },
+    { "id": "less", "name": "Lower jumper", "description": "One leaden copy. The same thing in reverse: less height by the percentage that copy carries, its seed value \"decrease\", usually around a tenth, and handed on with the copy.", "changes_coat": false },
     { "id": "double-less", "name": "Much lower jumper", "description": "Two leaden copies, and the percentages subtract together. Around a fifth under on average and a great deal less at the extreme.", "changes_coat": false },
-    { "id": "more", "name": "Higher jumper", "description": "One springy copy. The horse clears more than its own genes would let it, by the percentage written on that copy - usually around a tenth. It passes that exact percentage on with the allele.", "changes_coat": false },
+    { "id": "more", "name": "Higher jumper", "description": "One springy copy. The horse clears more than its own genes would let it, by the percentage that copy carries, its seed value \"increase\" - usually around a tenth. The copy hands that exact percentage on.", "changes_coat": false },
     { "id": "balanced", "name": "Balanced", "description": "One springy copy and one leaden copy. Their percentages very nearly cancel, so the horse jumps close to its ordinary height while carrying, and passing on, both extremes.", "changes_coat": false },
-    { "id": "double-more", "name": "Much higher jumper", "description": "Two springy copies, and the percentages add. Around a fifth over on average, and far more when both copies are strong ones - the highest jumpers in the world are bred here, because no wild horse is born with two.", "changes_coat": false }
+    { "id": "double-more", "name": "Much higher jumper", "description": "Two springy copies, and the percentages add. Around a fifth over on average, and far more when both copies are strong ones - the highest jumpers of this model are here. The general-population table gives no horse two.", "changes_coat": false }
   ],
   "genotypes": [
     { "alleles": ["n", "n"], "phenotype": "wild" },
@@ -28,6 +29,10 @@
     { "alleles": ["Springy", "n"], "phenotype": "more" },
     { "alleles": ["Springy", "Leaden"], "phenotype": "balanced" },
     { "alleles": ["Springy", "Springy"], "phenotype": "double-more" }
+  ],
+  "seed_values": [
+    { "id": "increase", "name": "Increase carried by the copy", "description": "The percentage by which this copy of the raising allele lifts the horse's jump above what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 30], "unit": "percent", "on": ["Springy"], "start": { "shape": "normal", "mean": 10, "sd": 4 }, "inherit": { "drift_sd": 0 }, "combine": "sum" },
+    { "id": "decrease", "name": "Decrease carried by the copy", "description": "The percentage by which this copy of the lowering allele takes the horse's jump below what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 30], "unit": "percent", "on": ["Leaden"], "start": { "shape": "normal", "mean": 10, "sd": 4 }, "inherit": { "drift_sd": 0 }, "combine": "sum" }
   ],
   "frequencies": [
     {

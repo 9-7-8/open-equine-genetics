@@ -1,12 +1,13 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "abstracted_hardiness",
   "species": "horse",
   "name": "Abstracted hardiness",
   "symbol": null,
   "evidence": "abstracted",
-  "summary": "A stand-in for the many loci that set a horse's hardiness. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene.",
+  "summary": "A stand-in for the many loci that set a horse's hardiness. One allele raises it, one lowers it, and the two copies add. The real trait is polygenic; this single locus is an abstraction, not a claim about a real gene. How much a copy raises or lowers is not the same for every copy: each copy carries its own percentage, a seed value of this model (\"increase\" on a copy of the raising allele, \"decrease\" on a copy of the lowering one), which is handed on unchanged with that copy. The seed values are a model, as the locus is.",
   "inheritance": "autosomal",
+  "dosage": "additive",
   "affects_coat": false,
   "alleles": [
     { "id": "Hardy", "name": "Hardiness", "wild_type": false, "quality": "abstracted" },
@@ -15,11 +16,11 @@
   ],
   "phenotypes": [
     { "id": "wild", "name": "Wild type", "description": "Ordinary constitution for whatever the horse's own genes say - which, since most horses carry a copy of this one, is itself slightly unusual.", "changes_coat": false },
-    { "id": "less", "name": "Frailer", "description": "One frail copy. The same thing in reverse: less hardy by the percentage on that copy, usually around a tenth, and inherited with the allele.", "changes_coat": false },
+    { "id": "less", "name": "Frailer", "description": "One frail copy. The same thing in reverse: less hardy by the percentage that copy carries, its seed value \"decrease\", usually around a tenth, and handed on with the copy.", "changes_coat": false },
     { "id": "double-less", "name": "Much frailer", "description": "Two frail copies, and the percentages subtract together. Around a fifth under on average and a great deal less at the extreme - though never all the way to nothing.", "changes_coat": false },
-    { "id": "more", "name": "Hardier", "description": "One hardy copy. Hardier than the horse's own genes would make it, by the percentage written on that copy - usually around a tenth. It passes that exact percentage on with the allele.", "changes_coat": false },
+    { "id": "more", "name": "Hardier", "description": "One hardy copy. Hardier than the horse's own genes would make it, by the percentage that copy carries, its seed value \"increase\" - usually around a tenth. The copy hands that exact percentage on.", "changes_coat": false },
     { "id": "balanced", "name": "Balanced", "description": "One hardy copy and one frail copy. Their percentages very nearly cancel, so the horse keeps close to its ordinary hardiness while carrying, and passing on, both extremes.", "changes_coat": false },
-    { "id": "double-more", "name": "Much hardier", "description": "Two hardy copies, and the percentages add. Around a fifth over on average, and far more when both copies are strong ones - the toughest horses in the world are bred here, because no wild horse is born with two.", "changes_coat": false }
+    { "id": "double-more", "name": "Much hardier", "description": "Two hardy copies, and the percentages add. Around a fifth over on average, and far more when both copies are strong ones - the toughest horses of this model are here. The general-population table gives no horse two.", "changes_coat": false }
   ],
   "genotypes": [
     { "alleles": ["n", "n"], "phenotype": "wild" },
@@ -28,6 +29,10 @@
     { "alleles": ["Hardy", "n"], "phenotype": "more" },
     { "alleles": ["Hardy", "Frail"], "phenotype": "balanced" },
     { "alleles": ["Hardy", "Hardy"], "phenotype": "double-more" }
+  ],
+  "seed_values": [
+    { "id": "increase", "name": "Increase carried by the copy", "description": "The percentage by which this copy of the raising allele lifts the horse's hardiness above what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 30], "unit": "percent", "on": ["Hardy"], "start": { "shape": "normal", "mean": 10, "sd": 4 }, "inherit": { "drift_sd": 0 }, "combine": "sum" },
+    { "id": "decrease", "name": "Decrease carried by the copy", "description": "The percentage by which this copy of the lowering allele takes the horse's hardiness below what it would otherwise be. Two copies add. A model: nothing measured corresponds to it, and the range and the starting spread are ours. It is handed on unchanged with the copy.", "evidence": "abstracted", "kind": "scalar", "range": [0, 30], "unit": "percent", "on": ["Frail"], "start": { "shape": "normal", "mean": 10, "sd": 4 }, "inherit": { "drift_sd": 0 }, "combine": "sum" }
   ],
   "frequencies": [
     {
