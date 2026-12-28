@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "toe1",
   "species": "horse",
   "name": "TOE1 (cerebellar abiotrophy)",
   "symbol": "TOE1",
+  "aliases": ["cerebellar abiotrophy"],
   "chromosome": "2",
   "evidence": "published",
   "summary": "Cerebellar abiotrophy (CA) of Arabian horses, an inherited loss of the cerebellum's Purkinje cells that leaves the horse unable to coordinate its movements. It is associated with one variant on chromosome 2, TOE1 g.2171G>A, which changes an amino acid in TOE1 (R95H) and also lies in the regulatory region of the neighbouring gene MUTYH, read from the opposite strand; which of the two matters is not settled. It is recessive: carriers are clinically normal, and a horse with two copies is affected, mildly or severely. It occurs almost only in Arabians, where about one horse in five was found to be a carrier, and in breeds with Arabian ancestry. UC Davis writes the genotypes N/N, N/CA and CA/CA. No effect on coat or build is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "ca", "name": "Cerebellar abiotrophy (CA; TOE1 g.2171G>A, R95H)", "wild_type": false, "quality": "unverified" },
+    { "id": "ca", "name": "Cerebellar abiotrophy (CA; TOE1 g.2171G>A, R95H)", "wild_type": false, "quality": "unverified", "aliases": ["CA"], "cites": ["pmc3671216"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,54 +30,92 @@
   ],
   "frequencies": [
     {
-      "population": "Arabian, Egypt (5 carriers in 80 horses, none affected; 2021 study)",
+      "population": "Arabian, Egypt",
+      "breed": "arabian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ca", "N"], "percent": 6.25 },
         { "alleles": ["N", "N"], "percent": 93.75 }
-      ]
+      ],
+      "sample_size": 80,
+      "year": 2021,
+      "note": "5 carriers in 80 horses, none affected; 2021 study.",
+      "cites": ["pmc8701198"]
     },
     {
-      "population": "Bashkir Curly (allele frequency of ca 0.028, Brault and Penedo 2011; brought in by one Arabian stallion; genotype shares worked out from it assuming random mating)",
+      "population": "Bashkir Curly",
+      "breed": "bashkir_curly",
       "evidence": "published",
+      "alleles": [
+        { "allele": "ca", "frequency": 0.028 },
+        { "allele": "N", "frequency": 0.972 }
+      ],
       "genotypes": [
         { "alleles": ["ca", "ca"], "percent": 0.0784 },
         { "alleles": ["ca", "N"], "percent": 5.4432 },
         { "alleles": ["N", "N"], "percent": 94.4784 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2011,
+      "note": "Allele frequency of ca 0.028, Brault and Penedo 2011; brought in by one Arabian stallion; genotype shares worked out from it assuming random mating.",
+      "cites": ["brault-2011"]
     },
     {
-      "population": "Trakehner (allele frequency of ca 0.0068, Brault and Penedo 2011; carriers at least half-Arabian; genotype shares worked out from it assuming random mating)",
+      "population": "Trakehner",
+      "breed": "trakehner",
       "evidence": "published",
+      "alleles": [
+        { "allele": "ca", "frequency": 0.0068 },
+        { "allele": "N", "frequency": 0.9932 }
+      ],
       "genotypes": [
         { "alleles": ["ca", "ca"], "percent": 0.0046 },
         { "alleles": ["ca", "N"], "percent": 1.3508 },
         { "alleles": ["N", "N"], "percent": 98.6446 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2011,
+      "note": "Allele frequency of ca 0.0068, Brault and Penedo 2011; carriers at least half-Arabian; genotype shares worked out from it assuming random mating.",
+      "cites": ["brault-2011"]
     },
     {
-      "population": "Welsh Pony (allele frequency of ca 0.0033, Brault and Penedo 2011; carriers at least half-Arabian; genotype shares worked out from it assuming random mating)",
+      "population": "Welsh Pony",
+      "breed": "welsh_pony",
       "evidence": "published",
+      "alleles": [
+        { "allele": "ca", "frequency": 0.0033 },
+        { "allele": "N", "frequency": 0.9967 }
+      ],
       "genotypes": [
         { "alleles": ["ca", "ca"], "percent": 0.0011 },
         { "alleles": ["ca", "N"], "percent": 0.6578 },
         { "alleles": ["N", "N"], "percent": 99.3411 }
-      ]
+      ],
+      "derived": "genotypes_from_alleles",
+      "year": 2011,
+      "note": "Allele frequency of ca 0.0033, Brault and Penedo 2011; carriers at least half-Arabian; genotype shares worked out from it assuming random mating.",
+      "cites": ["brault-2011"]
     },
     {
-      "population": "Barb and Arab-Barb (not found; 2021 study, sample size not given)",
+      "population": "Barb and Arab-Barb",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "year": 2021,
+      "note": "Not found; 2021 study, sample size not given.",
+      "cites": ["pmc8701198"]
     },
     {
-      "population": "Arabian (about 20% carriers on average, from screening nearly 11,000 horses; the share of affected horses is not given, and it differs widely between families)",
+      "population": "Arabian",
+      "breed": "arabian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ca", "N"], "percent": 20 },
         { "alleles": ["N", "N"], "percent": 80 }
-      ]
+      ],
+      "note": "About 20% carriers on average, from screening nearly 11,000 horses; the share of affected horses is not given, and it differs widely between families.",
+      "cites": ["ucdavis-ca"]
     },
     {
       "population": "general population",
@@ -87,14 +127,14 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Scott et al., PMC5336519", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336519/", "verified": false },
-    { "source": "omia", "label": "OMIA 000175", "url": "https://omia.org/OMIA000175/9796/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Cerebellar Abiotrophy (CA)", "url": "https://vgl.ucdavis.edu/test/ca", "verified": false },
-    { "source": "paper", "label": "Genomics, S0888754310002430: mapping of cerebellar abiotrophy in Arabians", "url": "https://www.sciencedirect.com/science/article/pii/S0888754310002430", "verified": false },
-    { "source": "pubmed", "label": "PMC5905334: the CA variant, TOE1 and MUTYH regulation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905334/", "verified": false },
-    { "source": "pubmed", "label": "PMC3671216: the TOE1 g.2171G>A variant and cerebellar abiotrophy", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3671216/", "verified": false },
-    { "source": "other", "label": "Kentucky Equine Research: Arabian mutation linked to cerebellar abiotrophy", "url": "https://ker.com/equinews/arabian-horse-mutation-linked-cerebellar-abiotrophy/", "verified": false },
-    { "source": "pubmed", "label": "PMID 21496100: Brault and Penedo 2011, the CA allele in non-Arabian breeds", "url": "https://pubmed.ncbi.nlm.nih.gov/21496100/", "verified": false },
-    { "source": "pubmed", "label": "PMC8701198: inherited-disease variants in Egyptian Arabians, Barbs and Arab-Barbs (2021)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8701198/", "verified": false }
+    { "id": "pmc5336519", "source": "pubmed", "label": "Scott et al., PMC5336519", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5336519/", "verified": false },
+    { "id": "omia-000175", "source": "omia", "label": "OMIA 000175", "url": "https://omia.org/OMIA000175/9796/", "verified": false },
+    { "id": "ucdavis-ca", "source": "ucdavis-vgl", "label": "UC Davis VGL: Cerebellar Abiotrophy (CA)", "url": "https://vgl.ucdavis.edu/test/ca", "verified": false },
+    { "id": "sciencedirect-genomics-s0888754310002430-mapping", "source": "paper", "label": "Genomics, S0888754310002430: mapping of cerebellar abiotrophy in Arabians", "url": "https://www.sciencedirect.com/science/article/pii/S0888754310002430", "verified": false },
+    { "id": "pmc5905334", "source": "pubmed", "label": "PMC5905334: the CA variant, TOE1 and MUTYH regulation", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5905334/", "verified": false },
+    { "id": "pmc3671216", "source": "pubmed", "label": "PMC3671216: the TOE1 g.2171G>A variant and cerebellar abiotrophy", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3671216/", "verified": false },
+    { "id": "ker-kentucky-equine-research", "source": "other", "label": "Kentucky Equine Research: Arabian mutation linked to cerebellar abiotrophy", "url": "https://ker.com/equinews/arabian-horse-mutation-linked-cerebellar-abiotrophy/", "verified": false },
+    { "id": "brault-2011", "source": "pubmed", "label": "PMID 21496100: Brault and Penedo 2011, the CA allele in non-Arabian breeds", "url": "https://pubmed.ncbi.nlm.nih.gov/21496100/", "verified": false },
+    { "id": "pmc8701198", "source": "pubmed", "label": "PMC8701198: inherited-disease variants in Egyptian Arabians, Barbs and Arab-Barbs (2021)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8701198/", "verified": false }
   ]
 }

@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "lamc2",
   "species": "horse",
   "name": "LAMC2",
   "symbol": "LAMC2",
+  "aliases": ["junctional epidermolysis bullosa type 1"],
   "chromosome": "5",
   "evidence": "published",
   "summary": "LAMC2, junctional epidermolysis bullosa type 1 (JEB1), the form found in Belgian and related draft breeds, including the Trait Breton, Trait Comtois and Italian Draft - a recessive lethal. A single cytosine inserted in exon 10 (1368insC) cuts short the gamma-2 chain of laminin-332, the protein that anchors the outer skin to the layer beneath, so the skin and mucous membranes blister and come away. A different gene from LAMA3 (JEB2), so a horse can carry one and be clear of the other.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "jeb", "name": "Junctional epidermolysis bullosa 1 (JEB1, J)", "wild_type": false, "quality": "unverified" },
+    { "id": "jeb", "name": "Junctional epidermolysis bullosa 1 (JEB1, J)", "wild_type": false, "quality": "unverified", "aliases": ["JEB1", "J"], "cites": ["spirito-2003"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,12 +30,16 @@
   ],
   "frequencies": [
     {
-      "population": "Belgian Draft, North America (31 carriers in 76 horses, on 11 of 12 farms)",
+      "population": "Belgian Draft, North America",
+      "breed": "belgian_draft",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["jeb", "N"], "percent": 40.7895 },
         { "alleles": ["N", "N"], "percent": 59.2105 }
-      ]
+      ],
+      "sample_size": 76,
+      "note": "31 carriers in 76 horses, on 11 of 12 farms.",
+      "cites": ["cabi-jeb1-belgian-drafts"]
     },
     {
       "population": "general population",
@@ -45,12 +51,12 @@
     }
   ],
   "citations": [
-    { "source": "paper", "label": "Spirito et al. 2003, a mutation in LAMC2 causes Herlitz junctional epidermolysis bullosa in two French draft horse breeds (Genetics Selection Evolution)", "url": "https://www.gse-journal.org/articles/gse/abs/2003/02/g350207/g350207.html", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Junctional Epidermolysis Bullosa (JEB1) in Belgians", "url": "https://vgl.ucdavis.edu/test/jeb-belgian", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: Junctional Epidermolysis Bullosa", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/junctional-epidermolysis-bullosa-jeb", "verified": false },
-    { "source": "omia", "label": "OMIA 001678-9796: Epidermolysis bullosa, junctional, LAMC2-related", "url": "https://omia.org/OMIA001678/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMC3297474: the two equine JEB forms, LAMC2 (JEB1) and LAMA3 (JEB2)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3297474/", "verified": false },
-    { "source": "other", "label": "Equiseq: junctional epidermolysis bullosa JEB1 and JEB2", "url": "https://www.equiseq.com/junctional-epidermolysis-bullosa-jeb1-jeb2/", "verified": false },
-    { "source": "other", "label": "CABI Digital Library: JEB1 carriers in North American Belgian Drafts", "url": "https://www.cabidigitallibrary.org/doi/pdf/10.5555/20053192979", "verified": false }
+    { "id": "spirito-2003", "source": "paper", "label": "Spirito et al. 2003, a mutation in LAMC2 causes Herlitz junctional epidermolysis bullosa in two French draft horse breeds (Genetics Selection Evolution)", "url": "https://www.gse-journal.org/articles/gse/abs/2003/02/g350207/g350207.html", "verified": false },
+    { "id": "ucdavis-jeb-belgian", "source": "ucdavis-vgl", "label": "UC Davis VGL: Junctional Epidermolysis Bullosa (JEB1) in Belgians", "url": "https://vgl.ucdavis.edu/test/jeb-belgian", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: Junctional Epidermolysis Bullosa", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/junctional-epidermolysis-bullosa-jeb", "verified": false },
+    { "id": "omia-001678", "source": "omia", "label": "OMIA 001678-9796: Epidermolysis bullosa, junctional, LAMC2-related", "url": "https://omia.org/OMIA001678/9796/", "verified": false },
+    { "id": "pmc3297474", "source": "pubmed", "label": "PMC3297474: the two equine JEB forms, LAMC2 (JEB1) and LAMA3 (JEB2)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3297474/", "verified": false },
+    { "id": "equiseq-junctional-epidermolysis-bullosa", "source": "other", "label": "Equiseq: junctional epidermolysis bullosa JEB1 and JEB2", "url": "https://www.equiseq.com/junctional-epidermolysis-bullosa-jeb1-jeb2/", "verified": false },
+    { "id": "cabi-jeb1-belgian-drafts", "source": "other", "label": "CABI Digital Library: JEB1 carriers in North American Belgian Drafts", "url": "https://www.cabidigitallibrary.org/doi/pdf/10.5555/20053192979", "verified": false }
   ]
 }

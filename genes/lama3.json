@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "lama3",
   "species": "horse",
   "name": "LAMA3",
   "symbol": "LAMA3",
+  "aliases": ["junctional epidermolysis bullosa type 2"],
   "chromosome": "8",
   "evidence": "published",
   "summary": "LAMA3, junctional epidermolysis bullosa type 2 (JEB2), the form found in the American Saddlebred and related breeds - a recessive lethal. A deletion of 6,589 base pairs spanning exons 24 to 27 leaves no working alpha-3 chain of laminin-332, the protein that anchors the outer skin to the layer beneath. A random sample of American Saddlebred foals born in 2007 found 9 carriers in 175, about 5 percent. A different gene from the draft breeds' LAMC2 form (JEB1).",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "jeb", "name": "Junctional epidermolysis bullosa 2 (JEB2, J2)", "wild_type": false, "quality": "unverified" },
+    { "id": "jeb", "name": "Junctional epidermolysis bullosa 2 (JEB2, J2)", "wild_type": false, "quality": "unverified", "aliases": ["JEB2", "J2"], "cites": ["graves-2009"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,12 +30,17 @@
   ],
   "frequencies": [
     {
-      "population": "American Saddlebred (9 carriers in 175 foals born in 2007, a random sample, Graves et al. 2009)",
+      "population": "American Saddlebred",
+      "breed": "american_saddlebred",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["jeb", "N"], "percent": 5.1429 },
         { "alleles": ["N", "N"], "percent": 94.8571 }
-      ]
+      ],
+      "sample_size": 175,
+      "year": 2009,
+      "note": "9 carriers in 175 foals born in 2007, a random sample, Graves et al. 2009.",
+      "cites": ["graves-2009"]
     },
     {
       "population": "general population",
@@ -45,8 +52,8 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "PMID 19016681: Graves et al. 2009, partial deletion of LAMA3 and junctional epidermolysis bullosa in the American Saddlebred (Animal Genetics)", "url": "https://pubmed.ncbi.nlm.nih.gov/19016681/", "verified": false },
-    { "source": "pubmed", "label": "PMC3297474: the two equine JEB forms, LAMC2 (JEB1) and LAMA3 (JEB2)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3297474/", "verified": false },
-    { "source": "other", "label": "Equiseq: junctional epidermolysis bullosa JEB1 and JEB2", "url": "https://www.equiseq.com/junctional-epidermolysis-bullosa-jeb1-jeb2/", "verified": false }
+    { "id": "graves-2009", "source": "pubmed", "label": "PMID 19016681: Graves et al. 2009, partial deletion of LAMA3 and junctional epidermolysis bullosa in the American Saddlebred (Animal Genetics)", "url": "https://pubmed.ncbi.nlm.nih.gov/19016681/", "verified": false },
+    { "id": "pmc3297474", "source": "pubmed", "label": "PMC3297474: the two equine JEB forms, LAMC2 (JEB1) and LAMA3 (JEB2)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3297474/", "verified": false },
+    { "id": "equiseq-junctional-epidermolysis-bullosa", "source": "other", "label": "Equiseq: junctional epidermolysis bullosa JEB1 and JEB2", "url": "https://www.equiseq.com/junctional-epidermolysis-bullosa-jeb1-jeb2/", "verified": false }
   ]
 }

@@ -1,16 +1,18 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "plod1",
   "species": "horse",
   "name": "PLOD1",
   "symbol": "PLOD1",
+  "aliases": ["fragile foal syndrome type 1", "Warmblood fragile foal syndrome", "lysyl hydroxylase 1"],
   "chromosome": "2",
   "evidence": "published",
   "summary": "PLOD1 encodes lysyl hydroxylase 1, an enzyme needed for the cross-links that give collagen its strength. One missense change, c.2032G>A (p.Gly678Arg), impairs it. Two copies cause fragile foal syndrome type 1, formerly Warmblood fragile foal syndrome: a foal with fragile, tearing skin and lax joints that is stillborn or cannot survive. It is recessive, and carriers have no known health problem. The allele is commonest in Warmbloods, where about 11 per cent of horses tested are carriers and it was found in 17 of 19 breeds; it is rare in Thoroughbreds, has been found in Knabstruppers, Haflingers and American Sport Ponies, and was not found in 302 Arabians. It was not associated with catastrophic breakdown in Thoroughbreds. No effect on coat, height, speed or build is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "ffs", "name": "Fragile foal (FFS; c.2032G>A, p.Gly678Arg)", "wild_type": false, "quality": "unverified" },
+    { "id": "ffs", "name": "Fragile foal (FFS; c.2032G>A, p.Gly678Arg)", "wild_type": false, "quality": "unverified", "aliases": ["FFS"], "cites": ["pmc9213567"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,131 +30,191 @@
   ],
   "frequencies": [
     {
-      "population": "Swedish Warmblood, 2017 birth cohort (7.4% carriers, Akerstrom et al. 2022; 0-12% across cohorts tested since 1971)",
+      "population": "Swedish Warmblood, 2017 birth cohort",
+      "breed": "swedish_warmblood",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 7.4 },
         { "alleles": ["N", "N"], "percent": 92.6 }
-      ]
+      ],
+      "year": 2022,
+      "note": "7.4% carriers, Akerstrom et al. 2022; 0-12% across cohorts tested since 1971.",
+      "cites": ["akerstrom-2022"]
     },
     {
-      "population": "Silesian (14.6% carriers, 2025 surveillance study)",
+      "population": "Silesian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 14.6 },
         { "alleles": ["N", "N"], "percent": 85.4 }
-      ]
+      ],
+      "year": 2025,
+      "note": "14.6% carriers, 2025 surveillance study.",
+      "cites": ["silesian-wffs-2025"]
     },
     {
-      "population": "Maremmano (10.24% carriers, 2026 Italian study)",
+      "population": "Maremmano",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 10.24 },
         { "alleles": ["N", "N"], "percent": 89.76 }
-      ]
+      ],
+      "year": 2026,
+      "note": "10.24% carriers, 2026 Italian study.",
+      "cites": ["maremmano-wffs-2026"]
     },
     {
-      "population": "Brazilian Warmblood (11% carriers, Dias et al. 2019, via OMIA)",
+      "population": "Brazilian Warmblood",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 11 },
         { "alleles": ["N", "N"], "percent": 89 }
-      ]
+      ],
+      "year": 2019,
+      "note": "11% carriers, Dias et al. 2019, via OMIA.",
+      "cites": ["omia-001982"]
     },
     {
-      "population": "Warmbloods (UC Davis's average carrier share across the Warmbloods it tested, about 11%)",
+      "population": "Warmbloods",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 11 },
         { "alleles": ["N", "N"], "percent": 89 }
-      ]
+      ],
+      "note": "UC Davis's average carrier share across the Warmbloods it tested, about 11%.",
+      "cites": ["ucdavis-wffs-breed-distribution"]
     },
     {
-      "population": "Hanoverian (about 17.3% carriers)",
+      "population": "Hanoverian",
+      "breed": "hanoverian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 17.3 },
         { "alleles": ["N", "N"], "percent": 82.7 }
-      ]
+      ],
+      "note": "About 17.3% carriers.",
+      "cites": ["ucdavis-wffs-breed-distribution"]
     },
     {
-      "population": "Danish Warmblood (about 17.3% carriers)",
+      "population": "Danish Warmblood",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 17.3 },
         { "alleles": ["N", "N"], "percent": 82.7 }
-      ]
+      ],
+      "note": "About 17.3% carriers.",
+      "cites": ["ucdavis-wffs-breed-distribution"]
     },
     {
-      "population": "Thoroughbred (17 carriers in 716 horses, given as 2.4%)",
+      "population": "Thoroughbred",
+      "breed": "thoroughbred",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 2.4 },
         { "alleles": ["N", "N"], "percent": 97.6 }
-      ]
+      ],
+      "sample_size": 716,
+      "note": "17 carriers in 716 horses, given as 2.4%.",
+      "cites": ["ucdavis-wffs-breed-distribution", "bellone-2020"]
     },
     {
-      "population": "Holsteiner (11 carriers in 132 horses, 8.33%, Reiter et al. 2020)",
+      "population": "Holsteiner",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 8.33 },
         { "alleles": ["N", "N"], "percent": 91.67 }
-      ]
+      ],
+      "sample_size": 132,
+      "year": 2020,
+      "note": "11 carriers in 132 horses, 8.33%, Reiter et al. 2020.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Oldenburg (34 carriers in 219 horses, 15.53%, Reiter et al. 2020)",
+      "population": "Oldenburg",
+      "breed": "oldenburg",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 15.53 },
         { "alleles": ["N", "N"], "percent": 84.47 }
-      ]
+      ],
+      "sample_size": 219,
+      "year": 2020,
+      "note": "34 carriers in 219 horses, 15.53%, Reiter et al. 2020.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Dutch Warmblood, KWPN (19 carriers in 249 horses, 7.63%, Reiter et al. 2020, which labels the breed Dutch Warmblood)",
+      "population": "Dutch Warmblood, KWPN",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 7.63 },
         { "alleles": ["N", "N"], "percent": 92.37 }
-      ]
+      ],
+      "sample_size": 249,
+      "year": 2020,
+      "note": "19 carriers in 249 horses, 7.63%, Reiter et al. 2020, which labels the breed Dutch Warmblood.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Trakehner (1 carrier in 64 horses, 1.56%, Reiter et al. 2020; one carrier, so very uncertain)",
+      "population": "Trakehner",
+      "breed": "trakehner",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 1.56 },
         { "alleles": ["N", "N"], "percent": 98.44 }
-      ]
+      ],
+      "sample_size": 64,
+      "year": 2020,
+      "note": "1 carrier in 64 horses, 1.56%, Reiter et al. 2020; one carrier, so very uncertain.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Knabstrupper (3 carriers in 46 horses tested, Reiter et al. 2020; a small sample)",
+      "population": "Knabstrupper",
+      "breed": "knabstrupper",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 6.52 },
         { "alleles": ["N", "N"], "percent": 93.48 }
-      ]
+      ],
+      "sample_size": 46,
+      "year": 2020,
+      "note": "3 carriers in 46 horses tested, Reiter et al. 2020; a small sample.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Haflinger (2 carriers in 48 horses tested, Reiter et al. 2020; a small sample)",
+      "population": "Haflinger",
+      "breed": "haflinger",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 4.17 },
         { "alleles": ["N", "N"], "percent": 95.83 }
-      ]
+      ],
+      "sample_size": 48,
+      "year": 2020,
+      "note": "2 carriers in 48 horses tested, Reiter et al. 2020; a small sample.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "American Sport Pony (1 carrier in 12 horses tested, Reiter et al. 2020; a small sample)",
+      "population": "American Sport Pony",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["ffs", "N"], "percent": 8.33 },
         { "alleles": ["N", "N"], "percent": 91.67 }
-      ]
+      ],
+      "sample_size": 12,
+      "year": 2020,
+      "note": "1 carrier in 12 horses tested, Reiter et al. 2020; a small sample.",
+      "cites": ["reiter-2020", "reiter-2020-journal"]
     },
     {
-      "population": "Arabian (not found in 302 horses tested)",
+      "population": "Arabian",
+      "breed": "arabian",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["N", "N"], "percent": 100 }
-      ]
+      ],
+      "sample_size": 302,
+      "note": "Not found in 302 horses tested.",
+      "cites": ["ucdavis-wffs-breed-distribution"]
     },
     {
       "population": "general population",
@@ -164,19 +226,19 @@
     }
   ],
   "citations": [
-    { "source": "omia", "label": "OMIA 001982", "url": "https://omia.org/OMIA001982/9796/", "verified": false },
-    { "source": "pubmed", "label": "PMC8524838", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8524838/", "verified": false },
-    { "source": "pubmed", "label": "Bellone et al., PMC7062577: not associated with catastrophic breakdown in Thoroughbreds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7062577/", "verified": false },
-    { "source": "paper", "label": "Genes 11(12):1518: Reiter et al. 2020, the WFFS variant in 38 breeds", "url": "https://www.mdpi.com/2073-4425/11/12/1518", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: Fragile Foal Syndrome Type 1", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/warmblood-fragile-foal-syndrome-type-1-wffs", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: survey of the WFFS variant in 38 horse breeds", "url": "https://vgl.ucdavis.edu/research/wffs-breed-distribution", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
-    { "source": "other", "label": "MedlinePlus Genetics: PLOD1 gene", "url": "https://medlineplus.gov/genetics/gene/plod1/", "verified": false },
-    { "source": "pubmed", "label": "PMC9213567: the PLOD1 c.2032G>A variant, first associated with Warmbloods", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213567/", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Fragile Foal Syndrome type I test, with breed table", "url": "https://vgl.ucdavis.edu/test/ffs", "verified": false },
-    { "source": "pubmed", "label": "PMID 33353040: Reiter et al. 2020, the WFFS variant in 4,081 horses of 38 breeds", "url": "https://pubmed.ncbi.nlm.nih.gov/33353040/", "verified": false },
-    { "source": "pubmed", "label": "PMC8783495: Akerstrom et al. 2022, WFFS in Swedish Warmbloods 1971-2020", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8783495/", "verified": false },
-    { "source": "pubmed", "label": "PMC12767152: WFFS surveillance in Silesian horses (2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12767152/", "verified": false },
-    { "source": "paper", "label": "Italian Journal of Animal Science, 10.1080/1828051X.2026.2710504: WFFS in the Maremmano (2026)", "url": "https://www.tandfonline.com/doi/full/10.1080/1828051X.2026.2710504", "verified": false }
+    { "id": "omia-001982", "source": "omia", "label": "OMIA 001982", "url": "https://omia.org/OMIA001982/9796/", "verified": false },
+    { "id": "pmc8524838", "source": "pubmed", "label": "PMC8524838", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8524838/", "verified": false },
+    { "id": "bellone-2020", "source": "pubmed", "label": "Bellone et al., PMC7062577: not associated with catastrophic breakdown in Thoroughbreds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7062577/", "verified": false },
+    { "id": "reiter-2020-journal", "source": "paper", "label": "Genes 11(12):1518: Reiter et al. 2020, the WFFS variant in 38 breeds", "url": "https://www.mdpi.com/2073-4425/11/12/1518", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: Fragile Foal Syndrome Type 1", "url": "https://ceh.vetmed.ucdavis.edu/health-topics/warmblood-fragile-foal-syndrome-type-1-wffs", "verified": false },
+    { "id": "ucdavis-wffs-breed-distribution", "source": "ucdavis-vgl", "label": "UC Davis VGL: survey of the WFFS variant in 38 horse breeds", "url": "https://vgl.ucdavis.edu/research/wffs-breed-distribution", "verified": false },
+    { "id": "ucdavis-horse-coat-color", "source": "ucdavis-vgl", "label": "UC Davis VGL: Horse Coat Color", "url": "https://vgl.ucdavis.edu/resources/horse-coat-color", "verified": false },
+    { "id": "medlineplus-genetics-plod1-gene", "source": "other", "label": "MedlinePlus Genetics: PLOD1 gene", "url": "https://medlineplus.gov/genetics/gene/plod1/", "verified": false },
+    { "id": "pmc9213567", "source": "pubmed", "label": "PMC9213567: the PLOD1 c.2032G>A variant, first associated with Warmbloods", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9213567/", "verified": false },
+    { "id": "ucdavis-ffs", "source": "ucdavis-vgl", "label": "UC Davis VGL: Fragile Foal Syndrome type I test, with breed table", "url": "https://vgl.ucdavis.edu/test/ffs", "verified": false },
+    { "id": "reiter-2020", "source": "pubmed", "label": "PMID 33353040: Reiter et al. 2020, the WFFS variant in 4,081 horses of 38 breeds", "url": "https://pubmed.ncbi.nlm.nih.gov/33353040/", "verified": false },
+    { "id": "akerstrom-2022", "source": "pubmed", "label": "PMC8783495: Akerstrom et al. 2022, WFFS in Swedish Warmbloods 1971-2020", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8783495/", "verified": false },
+    { "id": "silesian-wffs-2025", "source": "pubmed", "label": "PMC12767152: WFFS surveillance in Silesian horses (2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12767152/", "verified": false },
+    { "id": "maremmano-wffs-2026", "source": "paper", "label": "Italian Journal of Animal Science, 10.1080/1828051X.2026.2710504: WFFS in the Maremmano (2026)", "url": "https://www.tandfonline.com/doi/full/10.1080/1828051X.2026.2710504", "verified": false }
   ]
 }

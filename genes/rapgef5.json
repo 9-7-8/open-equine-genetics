@@ -1,16 +1,19 @@
 {
-  "format": 2,
+  "format": 3,
   "id": "rapgef5",
   "species": "horse",
   "name": "RAPGEF5",
   "symbol": "RAPGEF5",
+  "aliases": ["equine familial isolated hypoparathyroidism", "idiopathic hypocalcaemia"],
   "chromosome": "4",
+  "position": { "assembly": "EquCab3.0", "chromosome": "4", "start": 54108297, "note": "The variant's position as the summary gives it; not the span of the gene." },
   "evidence": "published",
   "summary": "RAPGEF5, on chromosome 4. A nonsense variant, c.2624C>A (p.Ser875*; g.54108297G>T on EquCab 3.0), truncates the protein and causes equine familial isolated hypoparathyroidism (EFIH), formerly called idiopathic hypocalcaemia: a Thoroughbred foal that cannot regulate its blood calcium and dies young. It is recessive; carriers show no signs, and colts and fillies are affected alike. It has been found only in Thoroughbreds, at a low allele frequency of about 0.8 per cent in a United States survey, after a first estimate of 1.8 per cent. UC Davis writes the genotypes N/N, N/EFIH and EFIH/EFIH. No effect on coat, build or performance is established.",
   "inheritance": "autosomal",
+  "dosage": "recessive",
   "affects_coat": false,
   "alleles": [
-    { "id": "efih", "name": "EFIH (c.2624C>A, p.Ser875*)", "wild_type": false, "quality": "unverified" },
+    { "id": "efih", "name": "EFIH (c.2624C>A, p.Ser875*)", "wild_type": false, "quality": "unverified", "aliases": ["EFIH"], "cites": ["rivas-2020-journal"] },
     { "id": "N", "name": "Wild-type", "wild_type": true, "quality": "unverified" }
   ],
   "phenotypes": [
@@ -28,28 +31,46 @@
   ],
   "frequencies": [
     {
-      "population": "Thoroughbred, Australia (12 carriers in 880 anonymous horses tested by the Equine Genetics Research Centre)",
+      "population": "Thoroughbred, Australia",
+      "breed": "thoroughbred",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["efih", "N"], "percent": 1.36 },
         { "alleles": ["N", "N"], "percent": 98.64 }
-      ]
+      ],
+      "sample_size": 880,
+      "note": "12 carriers in 880 anonymous horses tested by the Equine Genetics Research Centre.",
+      "cites": ["egrc-efih"]
     },
     {
-      "population": "Thoroughbred, United States, born 1988-2019 (28 carriers in 1,789 horses, Elcombe et al.; allele frequency 0.83% for 1988-2000 and 0.77% for 2001-2019)",
+      "population": "Thoroughbred, United States, born 1988-2019",
+      "breed": "thoroughbred",
       "evidence": "published",
       "genotypes": [
         { "alleles": ["efih", "N"], "percent": 1.57 },
         { "alleles": ["N", "N"], "percent": 98.43 }
-      ]
+      ],
+      "sample_size": 1789,
+      "note": "28 carriers in 1,789 horses, Elcombe et al.; allele frequency 0.83% for 1988-2000 and 0.77% for 2001-2019.",
+      "cites": ["elcombe-2023"]
     },
     {
-      "population": "Thoroughbred, first estimate (3 carriers among 82 randomly chosen unaffected horses, allele frequency 1.8%, Rivas et al. 2020; a small, preliminary sample)",
+      "population": "Thoroughbred, first estimate",
+      "breed": "thoroughbred",
       "evidence": "published",
+      "alleles": [
+        { "allele": "efih", "frequency": 0.018 },
+        { "allele": "N", "frequency": 0.982 }
+      ],
       "genotypes": [
         { "alleles": ["efih", "N"], "percent": 3.66 },
         { "alleles": ["N", "N"], "percent": 96.34 }
-      ]
+      ],
+      "derived": "alleles_from_genotypes",
+      "sample_size": 82,
+      "year": 2020,
+      "note": "3 carriers among 82 randomly chosen unaffected horses, allele frequency 1.8%, Rivas et al. 2020; a small, preliminary sample.",
+      "cites": ["rivas-2020", "rivas-2020-journal"]
     },
     {
       "population": "general population",
@@ -61,12 +82,12 @@
     }
   ],
   "citations": [
-    { "source": "pubmed", "label": "Rocha et al., PMC7544121", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7544121/", "verified": false },
-    { "source": "pubmed", "label": "PMC10073348: prevalence of the EFIH variant in United States Thoroughbreds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10073348/", "verified": false },
-    { "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.1009028: a RAPGEF5 nonsense variant and EFIH", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1009028", "verified": false },
-    { "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Familial Isolated Hypoparathyroidism (EFIH)", "url": "https://vgl.ucdavis.edu/test/efih", "verified": false },
-    { "source": "other", "label": "UC Davis Center for Equine Health: news on the EFIH variant", "url": "https://ceh.vetmed.ucdavis.edu/news/uc-davis-researchers-identify-genetic-variant-equine-familial-isolated-hypoparathyroidism", "verified": false },
-    { "source": "other", "label": "UC Davis School of Veterinary Medicine: student poster on EFIH frequency", "url": "https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/STAR%20TG%20Poster%20-%20Elcombe.pdf", "verified": false },
-    { "source": "other", "label": "Equine Genetics Research Centre (Australia): horse genetics, EFIH carriers in Thoroughbreds", "url": "https://equinegeneticsresearchcentre.horse/horse-genetics/", "verified": false }
+    { "id": "rivas-2020", "source": "pubmed", "label": "Rocha et al., PMC7544121", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7544121/", "verified": false },
+    { "id": "elcombe-2023", "source": "pubmed", "label": "PMC10073348: prevalence of the EFIH variant in United States Thoroughbreds", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10073348/", "verified": false },
+    { "id": "rivas-2020-journal", "source": "paper", "label": "PLoS Genetics, 10.1371/journal.pgen.1009028: a RAPGEF5 nonsense variant and EFIH", "url": "https://journals.plos.org/plosgenetics/article?id=10.1371/journal.pgen.1009028", "verified": false },
+    { "id": "ucdavis-efih", "source": "ucdavis-vgl", "label": "UC Davis VGL: Equine Familial Isolated Hypoparathyroidism (EFIH)", "url": "https://vgl.ucdavis.edu/test/efih", "verified": false },
+    { "id": "ceh-uc-davis-center", "source": "other", "label": "UC Davis Center for Equine Health: news on the EFIH variant", "url": "https://ceh.vetmed.ucdavis.edu/news/uc-davis-researchers-identify-genetic-variant-equine-familial-isolated-hypoparathyroidism", "verified": false },
+    { "id": "vetmed-uc-davis-school", "source": "other", "label": "UC Davis School of Veterinary Medicine: student poster on EFIH frequency", "url": "https://www.vetmed.ucdavis.edu/sites/g/files/dgvnsk491/files/inline-files/STAR%20TG%20Poster%20-%20Elcombe.pdf", "verified": false },
+    { "id": "egrc-efih", "source": "other", "label": "Equine Genetics Research Centre (Australia): horse genetics, EFIH carriers in Thoroughbreds", "url": "https://equinegeneticsresearchcentre.horse/horse-genetics/", "verified": false }
   ]
 }
