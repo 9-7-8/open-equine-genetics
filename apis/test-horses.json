@@ -1,5 +1,5 @@
 {
-  "find": ["extension", "red factor", "Red Factor", "TO", "N", "PMEL17", "nd1", "Camarillo White", "e", "E", "W20_22", "gray", "eye_colour_left", "heterochromia", "Y", "no-such-name"],
+  "find": ["extension", "red factor", "Red Factor", "TO", "N", "PMEL17", "nd1", "Camarillo White", "e", "E", "W20_22", "gray", "eye_colour_left", "heterochromia", "Y", "no-such-name", "PSSM1", "HERDA", "mealy", "frame overo", "D3*", "G", "FIS"],
   "horses": [
     { "id": "chestnut", "genotype": { "dun": ["d2", "d2"], "extension": ["e", "e"] }, "name": "chestnut" },
     { "id": "chestnut-ea", "genotype": { "dun": ["d2", "d2"], "extension": ["ea", "e"] }, "name": "chestnut" },
@@ -61,7 +61,20 @@
     { "id": "dwarf-carrier", "genotype": { "acan": ["D1", "N"], "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] }, "name": "bay" },
     { "id": "spotted-dun-grey", "genotype": { "dun": ["D", "d1"], "extension": ["e", "e"], "grey": ["G2", "G3"], "leopard": ["LP", "lp"], "patn1": ["PATN1", "PATN1"] }, "name": "grey (born red dun leopard)" },
     { "id": "odd-eyes", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "eye_second_colour": ["MBl", "MBl"], "heterochromia": ["Hs", "Hs"] }, "name": "bay" },
-    { "id": "odd-eyes-mixed", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "heterochromia": ["Hc", "Hs"], "sex": ["X", "Y"] }, "name": "bay" }
+    { "id": "odd-eyes-mixed", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "heterochromia": ["Hc", "Hs"], "sex": ["X", "Y"] }, "name": "bay" },
+    { "id": "bay-sooty", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "sooty": ["S2", "s"] }, "name": "bay sooty" },
+    { "id": "sooty-hidden-on-black", "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"], "sooty": ["S2", "S2"] }, "name": "black" },
+    { "id": "faint-sooty", "genotype": { "dun": ["d2", "d2"], "extension": ["e", "e"], "sooty": ["S1", "s"] }, "name": "chestnut" },
+    { "id": "chestnut-pangare", "genotype": { "dun": ["d2", "d2"], "extension": ["e", "e"], "pangare": ["Pa2", "Pa1"] }, "name": "chestnut pangare" },
+    { "id": "pangare-hidden-on-black", "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"], "pangare": ["Pa2", "Pa2"] }, "name": "black" },
+    { "id": "trace-pangare", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "pangare": ["Pa1", "pa"] }, "name": "bay" },
+    { "id": "buckskin-sooty-pangare", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "matp": ["Cr", "N"], "pangare": ["Pa1", "Pa1"], "sooty": ["S1", "S1"] }, "name": "buckskin sooty pangare" },
+    { "id": "lavender-foal", "genotype": { "dun": ["d2", "d2"], "extension": ["e", "e"], "myo5a": ["lfs", "lfs"] }, "name": "chestnut lavender" },
+    { "id": "bay-manchado", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "manchado": ["ma", "ma"] }, "name": "bay manchado" },
+    { "id": "lethal-white", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "ednrb": ["O", "O"], "extension": ["E", "e"] }, "name": "white" },
+    { "id": "shadow-striped", "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "natural_zebra": ["Zeb", "n"] }, "name": "bay" },
+    { "id": "marked", "genotype": { "abstracted_draft_power": ["Strong", "Strong"], "abstracted_height": ["Big", "Small"], "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"], "markings": ["M2", "M1"] }, "name": "bay" },
+    { "id": "marked-2", "genotype": { "abstracted_draft_power": ["Strong", "Weak"], "abstracted_height": ["Big", "n"], "dun": ["d2", "d2"], "ednrb": ["O", "N"], "extension": ["e", "e"], "markings": ["M1", "m"], "rabicano": ["rb", "rb"] }, "name": "chestnut frame overo" }
   ],
   "random": [
     { "id": "general-1", "seed": 1 },
@@ -83,6 +96,8 @@
     { "id": "brindle-2", "dam": "brindle-mare", "sire": "brindle-stallion", "seed": 23, "show": ["brindle", "sex"] },
     { "id": "brindle-3", "dam": "brindle-mare", "sire": "old-placeholder", "seed": 24, "show": ["brindle", "sex"] },
     { "id": "seeds", "dam": "spotted-dun-grey", "sire": "grey-born-buckskin-tobiano", "seed": 31, "show": ["dun", "grey", "leopard", "tobiano", "sex"] },
-    { "id": "eyes", "dam": "odd-eyes", "sire": "odd-eyes-mixed", "seed": 41, "show": ["heterochromia", "eye_second_colour", "sex"] }
+    { "id": "eyes", "dam": "odd-eyes", "sire": "odd-eyes-mixed", "seed": 41, "show": ["heterochromia", "eye_second_colour", "sex"] },
+    { "id": "body-seeds", "dam": "marked", "sire": "marked-2", "seed": 51, "show": ["abstracted_height", "abstracted_draft_power", "markings", "ednrb", "sex"] },
+    { "id": "body-seeds-2", "dam": "marked-2", "sire": "marked", "seed": 52, "show": ["abstracted_height", "abstracted_draft_power", "markings", "ednrb", "sex"] }
   ]
 }

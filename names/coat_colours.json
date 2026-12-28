@@ -2,7 +2,7 @@
   "format": 1,
   "species": "horse",
   "language": "en",
-  "terms": { "chestnut": "chestnut", "bay": "bay", "black": "black", "undetermined": "undetermined base colour", "palomino": "palomino", "buckskin": "buckskin", "smoky-black": "smoky black", "cremello": "cremello", "perlino": "perlino", "smoky-cream": "smoky cream", "gold-champagne": "gold champagne", "amber-champagne": "amber champagne", "classic-champagne": "classic champagne", "red-dun": "red dun", "bay-dun": "bay dun", "grullo": "grullo", "silver-bay": "silver bay", "silver-black": "silver black", "mushroom": "mushroom", "red-roan": "red roan", "bay-roan": "bay roan", "blue-roan": "blue roan", "flaxen-chestnut": "flaxen chestnut", "pearl": "pearl", "pseudo-double-cream": "pseudo-double cream", "snowdrop": "snowdrop", "champagne": "champagne", "dun": "dun", "silver": "silver", "roan": "roan", "tobiano": "tobiano", "sabino": "sabino", "sabino-white": "sabino-white", "frame-overo": "frame overo", "splash-white": "splash white", "leopard": "leopard", "fewspot-leopard": "fewspot leopard", "spotted-blanket": "spotted blanket", "snowcap-blanket": "snowcap blanket", "semi-leopard": "semi-leopard", "varnish-roan": "varnish roan", "rabicano": "rabicano", "brindle": "brindle" },
+  "terms": { "chestnut": "chestnut", "bay": "bay", "black": "black", "undetermined": "undetermined base colour", "palomino": "palomino", "buckskin": "buckskin", "smoky-black": "smoky black", "cremello": "cremello", "perlino": "perlino", "smoky-cream": "smoky cream", "gold-champagne": "gold champagne", "amber-champagne": "amber champagne", "classic-champagne": "classic champagne", "red-dun": "red dun", "bay-dun": "bay dun", "grullo": "grullo", "silver-bay": "silver bay", "silver-black": "silver black", "mushroom": "mushroom", "red-roan": "red roan", "bay-roan": "bay roan", "blue-roan": "blue roan", "flaxen-chestnut": "flaxen chestnut", "pearl": "pearl", "pseudo-double-cream": "pseudo-double cream", "snowdrop": "snowdrop", "champagne": "champagne", "dun": "dun", "silver": "silver", "roan": "roan", "tobiano": "tobiano", "sabino": "sabino", "sabino-white": "sabino-white", "frame-overo": "frame overo", "splash-white": "splash white", "leopard": "leopard", "fewspot-leopard": "fewspot leopard", "spotted-blanket": "spotted blanket", "snowcap-blanket": "snowcap blanket", "semi-leopard": "semi-leopard", "varnish-roan": "varnish roan", "rabicano": "rabicano", "brindle": "brindle", "sooty": "sooty", "pangare": "pangare", "lavender": "lavender", "manchado": "manchado" },
   "base": [
     {
       "when": [
@@ -230,6 +230,48 @@
     },
     {
       "when": [
+        { "showing": "sooty.sooty" }
+      ],
+      "add": "sooty"
+    },
+    {
+      "when": [
+        { "showing": "sooty.heavy-sooty" }
+      ],
+      "add": "sooty"
+    },
+    {
+      "when": [
+        { "showing": "sooty.extreme-sooty" }
+      ],
+      "add": "sooty"
+    },
+    {
+      "when": [
+        { "showing": "pangare.mild-pangare" }
+      ],
+      "add": "pangare"
+    },
+    {
+      "when": [
+        { "showing": "pangare.pangare" }
+      ],
+      "add": "pangare"
+    },
+    {
+      "when": [
+        { "showing": "pangare.strong-pangare" }
+      ],
+      "add": "pangare"
+    },
+    {
+      "when": [
+        { "showing": "myo5a.lavender-foal-syndrome" }
+      ],
+      "add": "lavender"
+    },
+    {
+      "when": [
         { "showing": "tobiano.tobiano" }
       ],
       "add": "tobiano"
@@ -251,6 +293,12 @@
         { "showing": "ednrb.frame-overo" }
       ],
       "add": "frame-overo"
+    },
+    {
+      "when": [
+        { "showing": "manchado.manchado" }
+      ],
+      "add": "manchado"
     },
     {
       "when": [
