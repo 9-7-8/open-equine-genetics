@@ -5,10 +5,11 @@
 //   - each locus's allele ids start with the tag's allele ids, in the tag's order
 //     (new alleles may only be appended at the end);
 //   - every breed the tag had is still there, under the same id and file name;
+//   - every famous horse the tag had (horses/) is still there, likewise;
 //   - where the tag's gene file is format 3 or later: every phenotype id, condition id,
 //     seed-value id and citation id it had is still there (rule 7; these may be
 //     reordered, not removed or renamed).
-// New loci, new breeds, appended alleles and new ids of the other kinds are fine.
+// New loci, new breeds, new horses, appended alleles and new ids of the other kinds are fine.
 //
 //   node tools/check-ids.mjs                  against every tag named v*
 //   node tools/check-ids.mjs v0.1.0           against the tags (or commits) named
@@ -25,7 +26,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
-const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 1 << 28 });
+const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8", maxBuffer: 1 << 28, stdio: ["ignore", "pipe", "pipe"] });
 
 let refs = process.argv[2] ? [process.argv[2]] : git("tag", "--list", "v*").split("\n").filter(Boolean);
 const dataRoot = process.argv[3] ? resolve(process.argv[3]) : repo;
@@ -36,9 +37,15 @@ if (!refs.length) {
 
 // What is in the working files now: folder -> id -> the parsed file.
 const now = {};
-for (const folder of ["genes", "breeds"]) {
+for (const folder of ["genes", "breeds", "horses"]) {
   now[folder] = new Map();
-  for (const file of readdirSync(join(dataRoot, folder)).filter((f) => f.endsWith(".json"))) {
+  let listed = [];
+  try {
+    listed = readdirSync(join(dataRoot, folder));
+  } catch {
+    // horses/ is newer than v0.1.0; a copy without it has no horse to compare.
+  }
+  for (const file of listed.filter((f) => f.endsWith(".json"))) {
     try {
       now[folder].set(file, JSON.parse(readFileSync(join(dataRoot, folder, file), "utf8")));
     } catch {
@@ -50,13 +57,20 @@ for (const folder of ["genes", "breeds"]) {
 const problems = [];
 let compared = 0;
 for (const ref of refs) {
-  for (const folder of ["genes", "breeds"]) {
-    const files = git("ls-tree", "--name-only", `${ref}:${folder}`).split("\n").filter((f) => f.endsWith(".json"));
+  for (const folder of ["genes", "breeds", "horses"]) {
+    let tree = "";
+    try {
+      tree = git("ls-tree", "--name-only", `${ref}:${folder}`);
+    } catch {
+      if (folder !== "horses") throw new Error(`${ref} has no ${folder}/ folder`);
+      continue; // horses/ came after this tag
+    }
+    const files = tree.split("\n").filter((f) => f.endsWith(".json"));
     for (const file of files) {
       compared++;
       const was = JSON.parse(git("show", `${ref}:${folder}/${file}`));
       const is = now[folder].get(file);
-      const what = folder === "genes" ? "locus" : "breed";
+      const what = folder === "genes" ? "locus" : folder === "breeds" ? "breed" : "horse";
       if (is === undefined) {
         problems.push(`${folder}/${file}: ${what} "${was.id}" of ${ref} is gone (removed or renamed)`);
         continue;
@@ -91,4 +105,4 @@ if (problems.length) {
   console.log(`\n${problems.length} problem(s): an id that a tagged version published must stay, and an allele must stay in its place. Append new alleles at the end.`);
   process.exit(1);
 }
-console.log(`OK - no locus, allele, breed or other permanent id of ${refs.join(", ")} was removed, renamed or reordered (${compared} files compared)`);
+console.log(`OK - no locus, allele, breed, horse or other permanent id of ${refs.join(", ")} was removed, renamed or reordered (${compared} files compared)`);

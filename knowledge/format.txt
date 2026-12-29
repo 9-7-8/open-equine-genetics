@@ -410,7 +410,16 @@ WHAT THE VALIDATOR ADDS FOR FORMAT 3
     An estimated pool outside every published table the gene file has for the breed is
     a warning, printed and not failed (BREEDS).
 18. Against the last tag (tools/check-ids.mjs): no allele, locus, phenotype, condition,
-    seed-value or citation id removed, renamed or (alleles) reordered.
+    seed-value or citation id removed, renamed or (alleles) reordered; no breed or horse
+    id removed or renamed.
+19. horses/ (FAMOUS HORSES): every locus is in use and not the sex locus; every pair is a
+    living row of its locus with no lethal condition and no invalid or deprecated
+    allele, with null only for a stallion's missing copy on an x-linked locus; "basis"
+    gives two words for each locus of "genotype" and no other; the layer is "tested"
+    exactly when some copy is, and then "tested_by" names citations of the file; "work"
+    is there exactly on the fictional layer; a breed is in breeds/; a parent that is a
+    record here is of the right sex, born earlier, and able to give the horse its pair at
+    every autosomal locus either of them lists.
 
 WHOLE-HORSE COLOUR NAMES: names/coat_colours.json
 -------------------------------------------------
@@ -497,8 +506,8 @@ the owner tags it.
 
 THE SCHEMAS AND THE CHECKS
 --------------------------
-schema/gene.schema.json (formats 2 and 3), schema/breed.schema.json (formats 1 and 2)
-and schema/names.schema.json state the shape of each file as JSON Schema, draft 2020-12:
+schema/gene.schema.json (formats 2 and 3), schema/breed.schema.json (formats 1 and 2),
+schema/names.schema.json and schema/horse.schema.json (horse format 1) state the shape of each file as JSON Schema, draft 2020-12:
 which fields exist, which are required, their types and their allowed words. Any JSON
 Schema validator, in any language, can check a file against them. They are strict: a
 field this document does not name is an error. When a field is added here, add it there
@@ -564,3 +573,83 @@ the validator and the readers still take it, so that the tagged version can be r
 
 Not in a breed file yet: a real height, weight or body type, and the free-text notes on
 each breed, which have not been sorted into facts.
+
+FAMOUS HORSES (horse format 1)
+------------------------------
+One file per named horse: horses/<id>.json, so that a consumer can start from Seabiscuit
+or Black Beauty without working out the genes itself (owner, 2026-12-29). A record is a
+genotype in this database's ids, how each copy is known, and who the horse is. It claims
+nothing about a gene: it only uses the gene files. SILENCE MEANS WILD TYPE: a locus the
+record does not list is the wild-type pair (on an x-linked locus a stallion's is the wild
+type and null), exactly as the readers' "complete" fills it. The wild type of dun is dun,
+so a horse that is not dun lists dun d2/d2.
+
+Three layers, one per record ("layer"):
+  tested       at least one copy rests on a published DNA test of THIS horse, and
+               "tested_by" names the citation that reports it. The other copies may still
+               be shown or assumed: the layer says a test exists, not that every locus
+               was tested.
+  appearance   a real horse whose colour is recorded but who has no published test. The
+               genotype is worked out from the colour, the pedigree and the foals.
+  fictional    a horse from a book, film, programme or game. The genotype gives the colour
+               the work shows or describes; "work" names it.
+
+format        integer. 1.
+id            lower case with underscores. The file name without .json. Permanent: a
+              consumer may store it (tools/check-ids.mjs holds it once tagged).
+species       "horse".
+name          the horse's name as usually written.
+aliases       optional list: other names a reader may search by ("American Pharaoh").
+layer         "tested", "appearance" or "fictional". See above.
+reviewed      true or false. Whether the owner has checked this record. Every record
+              starts false; only the owner sets it true.
+confidence    "high", "medium" or "low": how sure the record is that its genotype gives
+              the horse's real colour (or the colour its work gives it). A judgement, not
+              a measurement. As first written (2026-12-29):
+                high     the colour is well recorded, and every copy that makes it is
+                         tested, family or shown; assumed copies are only ones the colour
+                         cannot show (the second E of a bay).
+                medium   some copy marked "assumed" or "breed" decides the colour (another
+                         allele in its place would change the colour name: "pinto" read
+                         as tobiano, a sabino or splash gene picked from a breed history,
+                         dun on a horse described as dun by some), or the look rests on an
+                         abstracted locus (sooty for dark bay and brown, flaxen, patn2).
+                low      the colour itself is in doubt: witnesses disagree, or the horse
+                         is known from paintings and legend (born before 1750).
+sex           "mare" or "stallion": the sex locus's pair, X/X or X/Y.
+gelding       optional, true. A gelding is a stallion here, so that he can be bred from
+              in a consumer that wants to; this says what he really was.
+breed         optional breed id from breeds/. Left out where the horse's breed is not one
+              in breeds/ or the work does not give one.
+born, died    optional integers, years. Negative is BC. Left out where unknown or living.
+dates_approximate   optional, true: the years are approximate.
+colour        the colour as the sources record it, in words. It may differ from the name
+              the database's rules give the genotype ("dark bay" is "bay sooty").
+markings      optional text. White face and leg markings are not in the genotype.
+known_for     one sentence, in our own words.
+renown        "famous" (known beyond the colour world) or "colour_history" (matters
+              to the history of a colour more than to the wider world).
+work          fictional layer only, and required there:
+  title         the work's title.
+  creator       optional: the author, studio or maker.
+  year          optional integer: first published or released.
+  medium        "book", "film", "tv", "game" or "other".
+sire, dam     optional: { "name": text, "horse": optional id of a record in horses/ }.
+genotype      { locus id: [allele, allele] }, in this database's ids. Never the sex locus
+              ("sex" gives it), never a retired locus.
+basis         { locus id: [word, word] }: how each copy of the same position in
+              "genotype" is known. Exactly the loci of "genotype".
+                tested    a source reports a DNA test of this horse at this locus.
+                family    a parent's, foal's or line's colour proves it, or research
+                          names the horse as the source of the variant.
+                shown     the recorded colour cannot happen without it.
+                breed     taken from the breed's colour; no source gives the horse's own.
+                assumed   a guess that fills in the pair. A consumer may change it.
+              On an abstracted locus every word describes the model, not a real gene.
+tested_by     tested layer only, and required there: citation ids of this file that
+              report the test.
+note          optional text: what the genotype assumes, or a health locus a consumer may
+              want to leave out (scn4a, ppib).
+citations     list, as in a gene file, each with its "id"; at least one. Most records
+              cite an encyclopaedia page, which knowledge/sources.txt counts as a lead,
+              not a source: knowledge/known-issues.txt, FAMOUS HORSES.

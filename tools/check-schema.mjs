@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Checks every genes/*.json against schema/gene.schema.json, every breeds/*.json
-// against schema/breed.schema.json and every names/*.json against
-// schema/names.schema.json. Needs Node 22 or newer, no packages.
+// against schema/breed.schema.json, every names/*.json against
+// schema/names.schema.json and every horses/*.json against schema/horse.schema.json.
+// Needs Node 22 or newer, no packages.
 //
 //   node tools/check-schema.mjs            the files of this repository
 //   node tools/check-schema.mjs <folder>   a folder holding genes/ and breeds/ (the
@@ -113,13 +114,13 @@ function check(schema, value, path, rootSchema) {
 
 const problems = [];
 const counts = {};
-for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "breed.schema.json"], ["names", "names.schema.json"]]) {
+for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "breed.schema.json"], ["names", "names.schema.json"], ["horses", "horse.schema.json"]]) {
   const schema = JSON.parse(readFileSync(join(repo, "schema", schemaFile), "utf8"));
   let files = [];
   try {
     files = readdirSync(join(dataRoot, folder)).filter((f) => f.endsWith(".json")).sort();
   } catch {
-    if (folder !== "names") throw new Error(`no ${folder}/ folder in ${dataRoot}`);
+    if (folder === "genes" || folder === "breeds") throw new Error(`no ${folder}/ folder in ${dataRoot}`);
   }
   counts[folder] = files.length;
   for (const file of files) {
@@ -137,7 +138,7 @@ for (const [folder, schemaFile] of [["genes", "gene.schema.json"], ["breeds", "b
 
 if (problems.length) {
   console.log(problems.join("\n"));
-  console.log(`\n${problems.length} problem(s) against the schemas in ${counts.genes} gene files, ${counts.breeds} breed files and ${counts.names} names file(s)`);
+  console.log(`\n${problems.length} problem(s) against the schemas in ${counts.genes} gene files, ${counts.breeds} breed files, ${counts.names} names file(s) and ${counts.horses} horse files`);
   process.exit(1);
 }
-console.log(`OK - ${counts.genes} gene files, ${counts.breeds} breed files and ${counts.names} names file(s) fit their schemas`);
+console.log(`OK - ${counts.genes} gene files, ${counts.breeds} breed files, ${counts.names} names file(s) and ${counts.horses} horse files fit their schemas`);

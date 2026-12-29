@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/9-7-8/open-equine-genetics/main/schema/horse.schema.json",
+  "title": "Open Equine Genetics famous-horse file, horse format 1",
+  "description": "The shape of one horses/<id>.json file, as described in knowledge/format.txt, FAMOUS HORSES. It checks shape only; tools/validate.mjs checks that every locus and pair is real, that the layer agrees with the basis, and that parents named here exist.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "id", "species", "name", "layer", "reviewed", "confidence", "sex", "colour", "known_for", "renown", "genotype", "basis", "citations"],
+  "properties": {
+    "format": { "const": 1 },
+    "id": { "$ref": "#/$defs/id" },
+    "species": { "const": "horse" },
+    "name": { "$ref": "#/$defs/text" },
+    "aliases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "layer": { "enum": ["tested", "appearance", "fictional"] },
+    "reviewed": { "type": "boolean" },
+    "confidence": { "enum": ["high", "medium", "low"] },
+    "sex": { "enum": ["mare", "stallion"] },
+    "gelding": { "const": true },
+    "breed": { "$ref": "#/$defs/id" },
+    "born": { "type": "integer" },
+    "died": { "type": "integer" },
+    "dates_approximate": { "const": true },
+    "colour": { "$ref": "#/$defs/text" },
+    "markings": { "$ref": "#/$defs/text" },
+    "known_for": { "$ref": "#/$defs/text" },
+    "renown": { "enum": ["famous", "colour_history"] },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "medium"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "creator": { "$ref": "#/$defs/text" },
+        "year": { "type": "integer" },
+        "medium": { "enum": ["book", "film", "tv", "game", "other"] }
+      }
+    },
+    "sire": { "$ref": "#/$defs/parent" },
+    "dam": { "$ref": "#/$defs/parent" },
+    "genotype": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": { "$ref": "#/$defs/pair3" }
+    },
+    "basis": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/id" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "enum": ["tested", "family", "shown", "breed", "assumed"] }
+      }
+    },
+    "tested_by": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citationId" } },
+    "note": { "$ref": "#/$defs/text" },
+    "citations": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/citation" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "layer": { "const": "fictional" } }, "required": ["layer"] },
+      "then": { "required": ["work"] },
+      "else": { "not": { "required": ["work"] } }
+    },
+    {
+      "if": { "properties": { "layer": { "const": "tested" } }, "required": ["layer"] },
+      "then": { "required": ["tested_by"] },
+      "else": { "not": { "required": ["tested_by"] } }
+    }
+  ],
+  "$defs": {
+    "text": { "type": "string", "minLength": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "alleleId": { "type": "string", "pattern": "^[A-Za-z0-9+_]+$" },
+    "citationId": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "pair3": {
+      "description": "Two allele ids; null is the missing copy of a stallion on an x-linked locus.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": { "anyOf": [{ "$ref": "#/$defs/alleleId" }, { "type": "null" }] }
+    },
+    "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": { "name": { "$ref": "#/$defs/text" }, "horse": { "$ref": "#/$defs/id" } }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source", "label", "url", "verified"],
+      "properties": {
+        "id": { "$ref": "#/$defs/citationId" },
+        "source": { "enum": ["ucdavis-vgl", "omia", "pubmed", "paper", "other"] },
+        "label": { "$ref": "#/$defs/text" },
+        "url": { "type": "string", "pattern": "^https?://" },
+        "verified": { "type": "boolean" }
+      }
+    }
+  }
+}

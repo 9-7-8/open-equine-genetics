@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks every genes/*.json, breeds/*.json and names/*.json against the rules in
+// Checks every genes/*.json, breeds/*.json, names/*.json and horses/*.json against the rules in
 // knowledge/format.txt. Gene formats 2 and 3 and breed formats 1 and 2 are both taken.
 // Needs Node 22 or newer, no packages.
 //
@@ -70,6 +70,7 @@ const readAll = (folder) => {
 const geneFiles = readAll("genes");
 const breedFiles = readAll("breeds");
 const nameFiles = readAll("names");
+const horseFiles = readAll("horses");
 const genes = new Map(geneFiles.map(({ data }) => [data.id, data]));
 const breedIds = new Set(breedFiles.map(({ data }) => data.id));
 const anyFormat3 = [...genes.values()].some((g) => g.format === 3);
@@ -568,6 +569,86 @@ for (const { file, text, data: b } of breedFiles) {
   }
 }
 
+// ---- Famous horses (knowledge/format.txt, FAMOUS HORSES; rule 19) ----
+const LAYERS = ["tested", "appearance", "fictional"];
+const BASIS = ["tested", "family", "shown", "breed", "assumed"];
+const horses = new Map(horseFiles.map(({ data }) => [data.id, data]));
+const sexLocus = [...genes.values()].find((g) => g.inheritance === "sex_determining");
+for (const { file, data: h } of horseFiles) {
+  const bad = (msg) => problems.push(`horses/${file}: ${msg}`);
+  if (h.format !== 1) { bad(`format is ${h.format}, expected 1`); continue; }
+  if (`${h.id}.json` !== file) bad(`id "${h.id}" does not match the file name`);
+  if (h.species !== "horse") bad(`species is "${h.species}"`);
+  if (!LAYERS.includes(h.layer)) bad(`layer is "${h.layer}"`);
+  if (typeof h.reviewed !== "boolean") bad(`"reviewed" is missing`);
+  if (!["high", "medium", "low"].includes(h.confidence)) bad(`confidence is "${h.confidence}"`);
+  if (h.sex !== "mare" && h.sex !== "stallion") { bad(`sex is "${h.sex}"`); continue; }
+  if (h.gelding && h.sex !== "stallion") bad("a gelding is written as sex stallion");
+  if (h.breed !== undefined && !breedIds.has(h.breed)) bad(`breed "${h.breed}" is not in breeds/`);
+  if (Number.isInteger(h.born) && Number.isInteger(h.died) && h.died < h.born) bad(`died ${h.died} before born ${h.born}`);
+  const citeIds = checkCitations(h.citations, bad, true);
+  if (!Array.isArray(h.citations) || !h.citations.length) bad("no citation");
+  const genotype = h.genotype ?? {};
+  const basis = h.basis ?? {};
+  // The genotype: real loci in use, real pairs a living horse of this sex can have.
+  for (const [locus, pair] of Object.entries(genotype)) {
+    const g = genes.get(locus);
+    const w = `genotype ${locus}`;
+    if (!g) { bad(`${w}: no such locus in genes/`); continue; }
+    if (g.retired) bad(`${w}: the locus is retired`);
+    if (sexLocus && locus === sexLocus.id) bad(`${w}: sex is given by "sex", not in the genotype`);
+    if (!isPair(pair)) { bad(`${w}: not a pair`); continue; }
+    const unusable = invalidOf.get(locus);
+    for (const a of pair) if (a !== null && unusable.has(a)) bad(`${w}: allele "${a}" is invalid or deprecated`);
+    const linked = g.inheritance === "x_linked" || g.inheritance === "y_linked";
+    const nulls = pair.filter((a) => a === null).length;
+    if (!linked && nulls) bad(`${w}: null is only for the missing copy on a sex-linked locus`);
+    if (g.inheritance === "x_linked" && nulls !== (h.sex === "stallion" ? 1 : 0)) bad(`${w}: a ${h.sex} has ${h.sex === "stallion" ? "one copy and null" : "two copies"} here`);
+    if (g.inheritance === "y_linked" && h.sex === "mare") bad(`${w}: a mare has no copy at a y-linked locus; leave it out`);
+    const row = (g.genotypes ?? []).find((r) => isPair(r.alleles) && key(r.alleles) === key(pair));
+    if (!row) { bad(`${w}: ${pair.join("/")} is not a living pair of this locus`); continue; }
+    const conditions = new Map((g.conditions ?? []).map((c) => [c.id, c]));
+    for (const c of row.conditions ?? []) if (String(conditions.get(c)?.severity).startsWith("lethal")) bad(`${w}: ${pair.join("/")} carries the lethal condition "${c}"`);
+  }
+  // The basis: two words for every locus of the genotype, and only those.
+  const gl = Object.keys(genotype).sort().join(" "), bl = Object.keys(basis).sort().join(" ");
+  if (gl !== bl) bad(`genotype and basis name different loci (${gl} / ${bl})`);
+  let tested = false;
+  for (const [locus, words] of Object.entries(basis)) {
+    if (!Array.isArray(words) || words.length !== 2 || words.some((x) => !BASIS.includes(x))) bad(`basis ${locus}: needs two of ${BASIS.join(", ")}`);
+    else if (words.includes("tested")) tested = true;
+  }
+  // The layer follows from the basis and the work.
+  if (h.layer === "tested" && !tested) bad(`layer is "tested" but no copy is`);
+  if (h.layer !== "tested" && tested) bad(`a copy is "tested", so the layer is "tested", not "${h.layer}"`);
+  if (h.layer === "tested" && !(h.tested_by ?? []).length) bad(`a tested horse names the source of the test in "tested_by"`);
+  if (h.layer !== "tested" && h.tested_by !== undefined) bad(`"tested_by" is only for the tested layer`);
+  for (const c of h.tested_by ?? []) if (!citeIds.has(c)) bad(`tested_by names citation "${c}", which is not in its citations`);
+  if ((h.layer === "fictional") !== (h.work !== undefined)) bad(h.layer === "fictional" ? "a fictional horse names its \"work\"" : `"work" is only for the fictional layer`);
+  // Parents that are records here: the right sex, older, and able to give the foal its pairs.
+  for (const [role, sex] of [["dam", "mare"], ["sire", "stallion"]]) {
+    const ref = h[role]?.horse;
+    if (ref === undefined) continue;
+    const p = horses.get(ref);
+    if (!p) { bad(`${role} "${ref}" is not in horses/`); continue; }
+    if (p.sex !== sex) bad(`${role} "${ref}" is a ${p.sex}`);
+    if (Number.isInteger(p.born) && Number.isInteger(h.born) && p.born >= h.born) bad(`${role} "${ref}" was born ${p.born}, not before ${h.born}`);
+  }
+  const dam = horses.get(h.dam?.horse), sire = horses.get(h.sire?.horse);
+  if (dam || sire) {
+    const loci = new Set([...Object.keys(genotype), ...Object.keys(dam?.genotype ?? {}), ...Object.keys(sire?.genotype ?? {})]);
+    for (const locus of loci) {
+      const g = genes.get(locus);
+      if (!g || g.inheritance !== "autosomal") continue;
+      const wild = (g.alleles ?? []).find((a) => a.wild_type)?.id;
+      const pairOf = (x) => x.genotype?.[locus] ?? [wild, wild];
+      const [x, y] = pairOf(h);
+      const from = (parent, a) => !parent || pairOf(parent).includes(a);
+      if (!((from(dam, x) && from(sire, y)) || (from(dam, y) && from(sire, x)))) bad(`genotype ${locus}: ${x}/${y} cannot come from the ${[dam && "dam", sire && "sire"].filter(Boolean).join(" and ")} here`);
+    }
+  }
+}
+
 // ---- Whole-horse colour names (rule 16) ----
 for (const { file, data: n } of nameFiles) {
   const bad = (msg) => problems.push(`names/${file}: ${msg}`);
@@ -608,7 +689,8 @@ for (const { file, data: n } of nameFiles) {
   for (const t of terms) if (!usedTerms.has(t)) bad(`term "${t}" is never used`);
 }
 
-const counted = `${genes.size} gene files and ${breedFiles.length} breed files` + (nameFiles.length ? ` and ${nameFiles.length} names file${nameFiles.length > 1 ? "s" : ""}` : "");
+const counted = `${genes.size} gene files and ${breedFiles.length} breed files` + (nameFiles.length ? ` and ${nameFiles.length} names file${nameFiles.length > 1 ? "s" : ""}` : "") +
+  (horseFiles.length ? ` and ${horseFiles.length} horse files` : "");
 if (problems.length) {
   for (const w of warnings) console.log(`warning: ${w}`);
   console.log(problems.join("\n"));
