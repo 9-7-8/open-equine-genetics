@@ -20,13 +20,16 @@ genes/              one JSON file per locus (74: 66 in use, of which 43 publishe
 names/              whole-horse colour names as rules (coat_colours.json)
 breeds/             one JSON file per natural breed (121), first written 2026-10-14.
                     Format: knowledge/format.txt, BREEDS (breed format 2)
+horses/             one JSON file per famous horse (270), first written 2026-12-29, in
+                    three layers: tested, appearance, fictional. Every one unreviewed.
+                    Format: knowledge/format.txt, FAMOUS HORSES (horse format 1)
 apis/               readers for the data in Python, Java, Rust, C++ and C, with the same
                     calls in each (apis/README.md). The Python one is the reference; after
                     a format change, update it and run apis/check.py, which compares every
                     port's conformance report with it
 knowledge/          what a maintainer needs to know
 knowledge/science/  the science notes for each gene, mostly the owner's research
-schema/             the shape of a gene, breed and names file as JSON Schema (draft 2020-12)
+schema/             the shape of a gene, breed, names and horse file as JSON Schema (draft 2020-12)
 tools/              the checks. Run all three after any change:
                     validate.mjs (the rules of the format), check-schema.mjs (every file
                     against its schema), check-ids.mjs (no id removed, renamed or

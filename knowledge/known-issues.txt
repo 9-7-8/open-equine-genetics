@@ -373,3 +373,34 @@ the table may be one sample of several. For the owner or a source to settle.
 - welsh_pony: kit (4 alleles), mitf
 Many of the mitf and kit lines come from a pool that spreads its share over alleles the
 published table did not find or did not test for. Run the validator for the figures.
+
+FAMOUS HORSES (2026-12-29)
+--------------------------
+270 records in horses/, none reviewed by the owner: 3 tested, 252 by appearance, 15
+fictional; first confidence by rule 187 high, 78 medium, 5 low. To audit first:
+- The three tested horses. Each source reports a test, but of fewer loci than the record
+  has: Electrum, cream only (Cr/Cr; his e/e is read from the word "cremello", agouti is
+  assumed); Foxton Smokey Dawn, extension and agouti only (E/E, a/a; silver is from her
+  colour); Magic's Golden Flash, extension, agouti and sabino 1 (E/e, A/a, SB1/N; the page
+  also writes N/TO for tobiano, which the record still calls shown and assumed; champagne
+  is from his foals). None of the 262 was moved out of the tested layer.
+- Copies marked "family" on an abstracted locus: sooty S1 on thirteen racehorses, eleven
+  of them recorded as plain bay, chestnut or black (Cesario, Dream Journey, Epiphaneia,
+  Nakayama Festa, Narita Top Road, Neo Universe, Orfevre, Red Desire, Rulership, Symboli
+  Rudolf, Tony Bin; also the greys Gold Ship and Hishi Miracle). A model allele cannot be
+  proved by family; these may want "assumed", or no sooty at all.
+- Dominant white horses with "family" on kit (Cigale W1, White Beauty W2, R Khasper W3,
+  Sultan W4, Shirayukihime and Sodashi W14): the variant was described from the family.
+  Sodashi, born 2018, may have a published test of her own; not looked for.
+- Confidence "high" means the colour-making copies are shown or better, not that the
+  hidden copies are known: a bay's second E and A are filled with the wild type.
+- Colours the record gives in another name than the source: Maximus (white, written as
+  grey born bay), Old Granny (cream, as gold champagne), Spirit (buckskin, though the
+  horse the film was modelled on is a dun Kiger), the brown and dark bay horses (bay
+  with sooty, an abstracted locus).
+- Citations: 296 of 297 are "other", nearly all encyclopaedia pages, which
+  knowledge/sources.txt counts as a lead, not a source; none is verified. The eight
+  horses added this session (American Pharoah, Frankel, Red Rum, Arkle, Northern
+  Dancer, Justify, Totilas, Epona) were written from well-known accounts; their pages
+  were not opened.
+- Totilas has no breed: the Dutch Warmblood is not in breeds/.

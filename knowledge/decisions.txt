@@ -23,6 +23,15 @@ WHICH GENES
 - As abstractions of body traits: abstracted height, speed, jump, hardiness, draft power.
 - Left out on purpose: diet; climate tolerance; temperament; yields; everything magical.
 
+FAMOUS HORSES (owner, 2026-12-29)
+- A list of famous horses that consumers can import ready-made (Seabiscuit, Black Beauty,
+  Spirit, American Pharoah), "separated by 3 different layers": horses whose genetics are
+  confirmed by a test, real horses known by how they look with no test, and fictional
+  horses. Following the database's conventions, with how confident each one is marked;
+  the owner audits them later, so none is reviewed.
+- Silence means no effect: a record uses only loci and alleles that exist in genes/, and
+  a locus it does not list is the wild type. A record never adds an effect or an allele.
+
 SPECIES
 - Equids only: horse now; donkey and zebra may follow. No sheep.
 
@@ -205,3 +214,25 @@ MADE BY A SESSION, NOT ASKED (change freely, tell the owner)
 - (2026-12-28) Colour words "sooty", "pangare", "lavender" and "manchado", and that the
   faint and trace outcomes add no word.
 - The gene symbols filled into "symbol" (see known-issues.txt).
+- (2026-12-29, famous horses) The whole design in knowledge/format.txt, FAMOUS HORSES:
+  one file per horse in horses/ (horse format 1), schema/horse.schema.json, validator
+  rule 19, horse ids held by tools/check-ids.mjs, and a "famous" section in all five
+  readers' report. Field names: layer, confidence, basis, tested_by, work, gelding.
+- (2026-12-29) The per-copy words are the five the owner's earlier checked set used
+  (tested, family, shown, breed, assumed), kept as they were rather than mapped onto
+  published/estimated/abstracted, which describe the data's science, not one horse.
+- (2026-12-29) The layer is not a free choice: "tested" exactly when a copy is tested,
+  and then "tested_by" names the source; "fictional" exactly when "work" is there. Each
+  of the three tested horses' sources was opened this session and reports a test of
+  that horse (Electrum's through a search, the article itself not loading in full).
+- (2026-12-29) The first confidence of every record was set by a rule, not by hand
+  (format.txt, FAMOUS HORSES, "confidence"): medium where swapping one assumed or breed
+  copy for another allele would change the colour name, or the look rests on an
+  abstracted locus; low for Comanche, Bucephalus and anything born before 1750; else
+  high.
+- (2026-12-29) 262 records converted from a set of named horses the owner had already
+  checked against this database at commit 1a1663c, genotypes and bases unchanged; game
+  character names that set carried were left out. Eight added: American Pharoah,
+  Frankel, Red Rum, Arkle, Northern Dancer, Justify, Totilas (real) and Epona
+  (fictional, a game). A gelding is a stallion with "gelding": true, so that a consumer
+  can breed from him.
