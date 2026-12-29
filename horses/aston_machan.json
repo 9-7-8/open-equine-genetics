@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "aston_machan",
+  "species": "horse",
+  "name": "Aston Machan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "died": 2008,
+  "colour": "bay",
+  "known_for": "Won the 2007 Sprinters Stakes at three.",
+  "renown": "famous",
+  "sire": { "name": "Admire Cozzene" },
+  "dam": { "name": "Rustling Copse" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-aston-machan",
+      "source": "other",
+      "label": "Wikipedia: Aston Machan",
+      "url": "https://en.wikipedia.org/wiki/Aston_Machan",
+      "verified": false
+    }
+  ]
+}

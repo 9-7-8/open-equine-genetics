@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "r_khasper",
+  "species": "horse",
+  "name": "R Khasper",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1996,
+  "colour": "nearly white",
+  "known_for": "The Arabian in whom the white gene W3 began.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "kit": ["W3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Dominant white hides the base colour, so the base is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-dominant-white",
+      "source": "other",
+      "label": "Wikipedia: Dominant white",
+      "url": "https://en.wikipedia.org/wiki/Dominant_white",
+      "verified": false
+    }
+  ]
+}

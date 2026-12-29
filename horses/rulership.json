@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "rulership",
+  "species": "horse",
+  "name": "Rulership",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2007,
+  "colour": "bay",
+  "known_for": "Won the 2012 Queen Elizabeth II Cup in Hong Kong.",
+  "renown": "famous",
+  "sire": { "name": "King Kamehameha" },
+  "dam": { "name": "Air Groove", "horse": "air_groove" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-rulership-horse",
+      "source": "other",
+      "label": "Wikipedia: Rulership (horse)",
+      "url": "https://en.wikipedia.org/wiki/Rulership_(horse)",
+      "verified": false
+    }
+  ]
+}

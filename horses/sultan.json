@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "sultan",
+  "species": "horse",
+  "name": "Sultan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "born": 1912,
+  "colour": "white",
+  "known_for": "Founder of the Camarillo White Horses of California, and of the white gene W4.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "kit": ["W4", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Dominant white hides the base colour, so the base is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-dominant-white",
+      "source": "other",
+      "label": "Wikipedia: Dominant white",
+      "url": "https://en.wikipedia.org/wiki/Dominant_white",
+      "verified": false
+    },
+    {
+      "id": "pubmed-17997609",
+      "source": "pubmed",
+      "label": "pubmed.ncbi.nlm.nih.gov: 17997609",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17997609/",
+      "verified": false
+    }
+  ]
+}

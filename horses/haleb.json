@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "haleb",
+  "species": "horse",
+  "name": "Haleb",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1901,
+  "died": 1909,
+  "dates_approximate": true,
+  "colour": "brown",
+  "known_for": "\"Pride of the Desert\", the Arabian who beat 19 Morgans for the Justin Morgan Cup in 1907.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S2"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay and brown have no accepted gene of their own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "si-famous-horses",
+      "source": "other",
+      "label": "si.edu: famous-horses",
+      "url": "https://si.edu/spotlight/famous-horses",
+      "verified": false
+    }
+  ]
+}

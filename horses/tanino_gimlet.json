@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "tanino_gimlet",
+  "species": "horse",
+  "name": "Tanino Gimlet",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1999,
+  "colour": "bay",
+  "known_for": "Won the 2002 Japanese Derby, and sired Vodka.",
+  "renown": "famous",
+  "sire": { "name": "Brian's Time" },
+  "dam": { "name": "Tanino Crystal" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-tanino-gimlet",
+      "source": "other",
+      "label": "Wikipedia: Tanino Gimlet",
+      "url": "https://en.wikipedia.org/wiki/Tanino_Gimlet",
+      "verified": false
+    }
+  ]
+}

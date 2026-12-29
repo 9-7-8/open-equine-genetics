@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "copano_rickey",
+  "species": "horse",
+  "name": "Copano Rickey",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2010,
+  "colour": "chestnut",
+  "known_for": "Won 11 top-level races on dirt.",
+  "renown": "famous",
+  "sire": { "name": "Gold Allure" },
+  "dam": { "name": "Copano Nikita" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-copano-rickey",
+      "source": "other",
+      "label": "Wikipedia: Copano Rickey",
+      "url": "https://en.wikipedia.org/wiki/Copano_Rickey",
+      "verified": false
+    }
+  ]
+}

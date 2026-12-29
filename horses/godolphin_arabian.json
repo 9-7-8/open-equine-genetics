@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "godolphin_arabian",
+  "species": "horse",
+  "name": "Godolphin Arabian",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "low",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1724,
+  "died": 1753,
+  "dates_approximate": true,
+  "colour": "bay",
+  "markings": "a little white on one hind heel",
+  "known_for": "One of the three founding sires of the Thoroughbred.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-godolphin-arabian",
+      "source": "other",
+      "label": "Wikipedia: Godolphin Arabian",
+      "url": "https://en.wikipedia.org/wiki/Godolphin_Arabian",
+      "verified": false
+    }
+  ]
+}

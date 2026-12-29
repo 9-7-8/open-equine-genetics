@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "epiphaneia",
+  "species": "horse",
+  "name": "Epiphaneia",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2010,
+  "colour": "bay",
+  "known_for": "Won the 2014 Japan Cup.",
+  "renown": "famous",
+  "sire": { "name": "Symboli Kris S", "horse": "symboli_kris_s" },
+  "dam": { "name": "Cesario", "horse": "cesario" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-epiphaneia-horse",
+      "source": "other",
+      "label": "Wikipedia: Epiphaneia (horse)",
+      "url": "https://en.wikipedia.org/wiki/Epiphaneia_(horse)",
+      "verified": false
+    }
+  ]
+}

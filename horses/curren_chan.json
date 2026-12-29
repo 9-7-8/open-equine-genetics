@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "curren_chan",
+  "species": "horse",
+  "name": "Curren Chan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2007,
+  "colour": "grey",
+  "known_for": "Champion sprinter who won the 2011 Sprinters Stakes.",
+  "renown": "famous",
+  "sire": { "name": "Kurofune" },
+  "dam": { "name": "Spring Ticket" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-curren-chan",
+      "source": "other",
+      "label": "Wikipedia: Curren Chan",
+      "url": "https://en.wikipedia.org/wiki/Curren_Chan",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "air_shakur",
+  "species": "horse",
+  "name": "Air Shakur",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1997,
+  "died": 2003,
+  "colour": "dark bay",
+  "known_for": "Won two legs of the 2000 Japanese Triple Crown.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "I Dreamed a Dream" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-air-shakur",
+      "source": "other",
+      "label": "Wikipedia: Air Shakur",
+      "url": "https://en.wikipedia.org/wiki/Air_Shakur",
+      "verified": false
+    }
+  ]
+}

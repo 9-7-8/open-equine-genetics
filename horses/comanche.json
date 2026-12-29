@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "comanche",
+  "species": "horse",
+  "name": "Comanche",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "low",
+  "sex": "stallion",
+  "gelding": true,
+  "born": 1862,
+  "died": 1891,
+  "dates_approximate": true,
+  "colour": "bay dun, also called bay and claybank",
+  "known_for": "Survived the Battle of the Little Bighorn in 1876.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["D", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["assumed", "assumed"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "Witnesses disagreed on his colour; bay dun is one of the recorded ones.",
+  "citations": [
+    {
+      "id": "wikipedia-comanche-horse",
+      "source": "other",
+      "label": "Wikipedia: Comanche (horse)",
+      "url": "https://en.wikipedia.org/wiki/Comanche_(horse)",
+      "verified": false
+    }
+  ]
+}

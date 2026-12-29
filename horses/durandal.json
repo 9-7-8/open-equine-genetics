@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "durandal",
+  "species": "horse",
+  "name": "Durandal",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1999,
+  "died": 2013,
+  "colour": "chestnut",
+  "known_for": "Won the Mile Championship two years running, in 2003 and 2004.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Sawayaka Princess" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-durandal-horse",
+      "source": "other",
+      "label": "Wikipedia: Durandal (horse)",
+      "url": "https://en.wikipedia.org/wiki/Durandal_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "justify",
+  "species": "horse",
+  "name": "Justify",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2015,
+  "colour": "chestnut",
+  "known_for": "Won the 2018 Triple Crown unbeaten, in his first year of racing.",
+  "renown": "famous",
+  "sire": { "name": "Scat Daddy" },
+  "dam": { "name": "Stage Magic" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-justify-horse",
+      "source": "other",
+      "label": "Wikipedia: Justify (horse)",
+      "url": "https://en.wikipedia.org/wiki/Justify_(horse)",
+      "verified": false
+    }
+  ]
+}

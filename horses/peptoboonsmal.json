@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "peptoboonsmal",
+  "species": "horse",
+  "name": "Peptoboonsmal",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1992,
+  "colour": "red roan",
+  "known_for": "Won the 1995 cutting futurity, and sired winners of more than $20 million.",
+  "renown": "famous",
+  "dam": { "horse": "royal_blue_boon", "name": "Royal Blue Boon" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "roan": ["Rn", "rn"]
+  },
+  "basis": {
+    "agouti": ["assumed", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "roan": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "nrcha-peptoboonsmal",
+      "source": "other",
+      "label": "nrcha.com: peptoboonsmal",
+      "url": "https://www.nrcha.com/athlete/peptoboonsmal/",
+      "verified": false
+    }
+  ]
+}

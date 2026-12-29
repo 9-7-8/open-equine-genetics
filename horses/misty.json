@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "misty",
+  "species": "horse",
+  "name": "Misty",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "chincoteague_pony",
+  "born": 1946,
+  "died": 1972,
+  "colour": "palomino pinto",
+  "markings": "blaze shaped like Virginia",
+  "known_for": "The pony of Misty of Chincoteague.",
+  "renown": "famous",
+  "sire": { "horse": "pied_piper", "name": "Pied Piper" },
+  "dam": { "horse": "phantom", "name": "Phantom" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "N"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["assumed", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "family"],
+    "tobiano": ["assumed", "family"]
+  },
+  "note": "One of her foals was solid chestnut, so she had one copy each of cream and of her white pattern. Tobiano is assumed from \"pinto\".",
+  "citations": [
+    {
+      "id": "wikipedia-misty-of-chincoteague-horse",
+      "source": "other",
+      "label": "Wikipedia: Misty of Chincoteague (horse)",
+      "url": "https://en.wikipedia.org/wiki/Misty_of_Chincoteague_(horse)",
+      "verified": false
+    }
+  ]
+}

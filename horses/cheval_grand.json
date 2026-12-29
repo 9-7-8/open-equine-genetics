@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "cheval_grand",
+  "species": "horse",
+  "name": "Cheval Grand",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2012,
+  "colour": "chestnut",
+  "known_for": "Won the 2017 Japan Cup.",
+  "renown": "famous",
+  "sire": { "name": "Heart's Cry" },
+  "dam": { "name": "Halwa Sweet" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-cheval-grand",
+      "source": "other",
+      "label": "Wikipedia: Cheval Grand",
+      "url": "https://en.wikipedia.org/wiki/Cheval_Grand",
+      "verified": false
+    }
+  ]
+}

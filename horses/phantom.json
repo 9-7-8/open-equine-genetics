@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "phantom",
+  "species": "horse",
+  "name": "Phantom",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "chincoteague_pony",
+  "colour": "smoky black pinto",
+  "known_for": "Misty's dam, in Marguerite Henry's book and in life.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "matp": ["Cr", "N"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"],
+    "matp": ["shown", "shown"],
+    "tobiano": ["assumed", "assumed"]
+  },
+  "note": "Misty was palomino out of a chestnut sire, so both her red and her cream copy tell on Phantom. Tobiano is assumed from \"pinto\".",
+  "citations": [
+    {
+      "id": "wikipedia-misty-of-chincoteague-horse",
+      "source": "other",
+      "label": "Wikipedia: Misty of Chincoteague (horse)",
+      "url": "https://en.wikipedia.org/wiki/Misty_of_Chincoteague_(horse)",
+      "verified": false
+    }
+  ]
+}

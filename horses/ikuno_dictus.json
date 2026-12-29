@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "ikuno_dictus",
+  "species": "horse",
+  "name": "Ikuno Dictus",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2019,
+  "colour": "chestnut",
+  "known_for": "Champion older mare of 1992.",
+  "renown": "famous",
+  "sire": { "name": "Dictus" },
+  "dam": { "name": "Dyna Landing" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-ikuno-dictus",
+      "source": "other",
+      "label": "Wikipedia: Ikuno Dictus",
+      "url": "https://en.wikipedia.org/wiki/Ikuno_Dictus",
+      "verified": false
+    }
+  ]
+}

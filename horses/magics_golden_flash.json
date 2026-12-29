@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "magics_golden_flash",
+  "species": "horse",
+  "name": "Magic's Golden Flash",
+  "layer": "tested",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "tennessee_walking",
+  "colour": "amber champagne sabino tobiano",
+  "known_for": "Bought as a \"spotted palomino\" before the champagne gene was described.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "champagne": ["Ch", "c"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "kit": ["SB1", "N"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["tested", "tested"],
+    "champagne": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["tested", "tested"],
+    "kit": ["tested", "tested"],
+    "tobiano": ["shown", "assumed"]
+  },
+  "tested_by": ["westwoodfarms-magicsgoldenflash"],
+  "citations": [
+    {
+      "id": "westwoodfarms-magicsgoldenflash",
+      "source": "other",
+      "label": "Westwood Farms: Magic's Golden Flash",
+      "url": "https://westwoodfarms.net/reference/magicsgoldenflash.html",
+      "verified": false
+    }
+  ]
+}

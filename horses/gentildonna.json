@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "gentildonna",
+  "species": "horse",
+  "name": "Gentildonna",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2009,
+  "died": 2025,
+  "colour": "bay",
+  "known_for": "The first horse to win the Japan Cup twice.",
+  "renown": "famous",
+  "sire": { "name": "Deep Impact" },
+  "dam": { "name": "Donna Blini" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-gentildonna",
+      "source": "other",
+      "label": "Wikipedia: Gentildonna",
+      "url": "https://en.wikipedia.org/wiki/Gentildonna",
+      "verified": false
+    }
+  ]
+}

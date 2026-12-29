@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "rice_shower",
+  "species": "horse",
+  "name": "Rice Shower",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1989,
+  "died": 1995,
+  "colour": "dark bay",
+  "known_for": "Won the 1992 Kikuka Sho and two spring Tenno Sho races.",
+  "renown": "famous",
+  "sire": { "name": "Real Shadai" },
+  "dam": { "name": "Lilac Point" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-rice-shower",
+      "source": "other",
+      "label": "Wikipedia: Rice Shower",
+      "url": "https://en.wikipedia.org/wiki/Rice_Shower",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "tap_dance_city",
+  "species": "horse",
+  "name": "Tap Dance City",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1997,
+  "colour": "bay",
+  "known_for": "Won the 2003 Japan Cup by nine lengths, a record.",
+  "renown": "famous",
+  "sire": { "name": "Pleasant Tap" },
+  "dam": { "name": "All Dance" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-tap-dance-city",
+      "source": "other",
+      "label": "Wikipedia: Tap Dance City",
+      "url": "https://en.wikipedia.org/wiki/Tap_Dance_City",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "king_plaudit",
+  "species": "horse",
+  "name": "King Plaudit",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "appaloosa",
+  "born": 1964,
+  "colour": "chestnut with a large white blanket",
+  "markings": "blaze, four white stockings",
+  "known_for": "Leading Appaloosa sire of the Plaudit line.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "leopard": ["LP", "lp"],
+    "patn1": ["n", "n"],
+    "patn2": ["PATN2", "n"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "leopard": ["shown", "assumed"],
+    "patn1": ["shown", "shown"],
+    "patn2": ["shown", "assumed"]
+  },
+  "note": "The second pattern gene, PATN2, is an abstracted locus.",
+  "citations": [
+    {
+      "id": "hangingkranch-reference-sires",
+      "source": "other",
+      "label": "hangingkranch.simdif.com: reference-sires",
+      "url": "https://hangingkranch.simdif.com/reference-sires.html",
+      "verified": false
+    }
+  ]
+}

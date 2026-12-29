@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "silence_suzuka",
+  "species": "horse",
+  "name": "Silence Suzuka",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1994,
+  "died": 1998,
+  "colour": "chestnut",
+  "known_for": "Daring front-runner who won six races in a row in 1998.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Wakia" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-silence-suzuka",
+      "source": "other",
+      "label": "Wikipedia: Silence Suzuka",
+      "url": "https://en.wikipedia.org/wiki/Silence_Suzuka",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "agnes_tachyon",
+  "species": "horse",
+  "name": "Agnes Tachyon",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1998,
+  "died": 2009,
+  "colour": "chestnut",
+  "known_for": "Unbeaten in four races, the last of them the 2001 Satsuki Sho.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Agnes Flora" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-agnes-tachyon",
+      "source": "other",
+      "label": "Wikipedia: Agnes Tachyon",
+      "url": "https://en.wikipedia.org/wiki/Agnes_Tachyon",
+      "verified": false
+    }
+  ]
+}

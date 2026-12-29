@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "mihono_bourbon",
+  "species": "horse",
+  "name": "Mihono Bourbon",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1989,
+  "died": 2017,
+  "colour": "chestnut",
+  "known_for": "Won the first two legs of the 1992 Triple Crown, then lost the third to Rice Shower.",
+  "renown": "famous",
+  "sire": { "name": "Magnitude" },
+  "dam": { "name": "Katsumi Echo" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-mihono-bourbon",
+      "source": "other",
+      "label": "Wikipedia: Mihono Bourbon",
+      "url": "https://en.wikipedia.org/wiki/Mihono_Bourbon",
+      "verified": false
+    }
+  ]
+}

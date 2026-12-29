@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "folie",
+  "species": "horse",
+  "name": "Folie",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "haflinger",
+  "born": 1874,
+  "colour": "chestnut with a pale mane, as all Haflingers are",
+  "known_for": "Foundation stallion of the Haflinger: every purebred goes back to him.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "flaxen": ["Fl2", "Fl2"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["breed", "breed"],
+    "flaxen": ["breed", "breed"]
+  },
+  "note": "The source gives the breed's colour, not his own. Flaxen is an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-haflinger",
+      "source": "other",
+      "label": "Wikipedia: Haflinger",
+      "url": "https://en.wikipedia.org/wiki/Haflinger",
+      "verified": false
+    }
+  ]
+}

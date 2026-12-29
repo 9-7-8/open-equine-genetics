@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "blue_valentine",
+  "species": "horse",
+  "name": "Blue Valentine",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1956,
+  "colour": "blue roan",
+  "known_for": "Grandson of Joe Hancock, and the sire behind many blue roan ranch horses.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "roan": ["Rn", "rn"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "roan": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "grullablue-yahooty-pedigree",
+      "source": "other",
+      "label": "grullablue.com: yahooty pedigree",
+      "url": "https://grullablue.com/images/Yahooty/yahooty_pedigree.htm",
+      "verified": false
+    },
+    {
+      "id": "issuu-17602363",
+      "source": "other",
+      "label": "issuu.com: 17602363",
+      "url": "https://issuu.com/mikegerbaz/docs/whm_winter_2022_online/s/17602363",
+      "verified": false
+    }
+  ]
+}

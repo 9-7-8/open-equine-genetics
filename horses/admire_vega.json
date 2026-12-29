@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "admire_vega",
+  "species": "horse",
+  "name": "Admire Vega",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1996,
+  "died": 2004,
+  "colour": "bay",
+  "known_for": "Won the 1999 Japanese Derby by a neck.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Vega" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-admire-vega",
+      "source": "other",
+      "label": "Wikipedia: Admire Vega",
+      "url": "https://en.wikipedia.org/wiki/Admire_Vega",
+      "verified": false
+    }
+  ]
+}

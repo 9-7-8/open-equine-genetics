@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "impressive",
+  "species": "horse",
+  "name": "Impressive",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1969,
+  "died": 1995,
+  "colour": "sorrel",
+  "known_for": "Halter champion with 2,251 foals, and the horse that the muscle disease HYPP was traced to.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "scn4a": ["H", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "scn4a": ["family", "assumed"]
+  },
+  "note": "Carries HYPP, so half his foals get it. Leave out scn4a for a herd without disease.",
+  "citations": [
+    {
+      "id": "wikipedia-impressive-horse",
+      "source": "other",
+      "label": "Wikipedia: Impressive (horse)",
+      "url": "https://en.wikipedia.org/wiki/Impressive_(horse)",
+      "verified": false
+    }
+  ]
+}

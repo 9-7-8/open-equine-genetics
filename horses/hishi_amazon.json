@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "hishi_amazon",
+  "species": "horse",
+  "name": "Hishi Amazon",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1991,
+  "died": 2019,
+  "colour": "dark bay",
+  "known_for": "Won the 1994 Queen Elizabeth II Cup.",
+  "renown": "famous",
+  "sire": { "name": "Theatrical" },
+  "dam": { "name": "Katies" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-hishi-amazon",
+      "source": "other",
+      "label": "Wikipedia: Hishi Amazon",
+      "url": "https://en.wikipedia.org/wiki/Hishi_Amazon",
+      "verified": false
+    }
+  ]
+}

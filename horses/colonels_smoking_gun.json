@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "colonels_smoking_gun",
+  "species": "horse",
+  "name": "Colonels Smoking Gun",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "american_paint",
+  "born": 1993,
+  "died": 2013,
+  "colour": "sorrel overo with a bald face",
+  "known_for": "\"Gunner\", the all-time leading sire of reining horses.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "mitf": ["SW1", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "mitf": ["assumed", "assumed"]
+  },
+  "note": "Which white gene he had is not in the sources; splash is assumed from his bald face.",
+  "citations": [
+    {
+      "id": "horseandrider-p-12866",
+      "source": "other",
+      "label": "horseandrider.com",
+      "url": "https://horseandrider.com/?p=12866",
+      "verified": false
+    },
+    {
+      "id": "apha-p-14391",
+      "source": "other",
+      "label": "apha.com",
+      "url": "https://apha.com/?p=14391",
+      "verified": false
+    }
+  ]
+}

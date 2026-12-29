@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "sodashi",
+  "species": "horse",
+  "name": "Sodashi",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2018,
+  "colour": "white",
+  "known_for": "The first white horse in Japan to win a graded race on turf, and winner of the Oka Sho.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "kit": ["W14", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Dominant white hides the base colour, so the base is assumed. Shirayukihime was her granddam.",
+  "citations": [
+    {
+      "id": "wikipedia-sodashi-horse",
+      "source": "other",
+      "label": "Wikipedia: Sodashi (horse)",
+      "url": "https://en.wikipedia.org/wiki/Sodashi_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "buttermilk",
+  "species": "horse",
+  "name": "Buttermilk",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "gelding": true,
+  "breed": "quarter_horse",
+  "born": 1941,
+  "died": 1972,
+  "colour": "buckskin",
+  "known_for": "Dale Evans' horse on The Roy Rogers Show.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-buttermilk-horse",
+      "source": "other",
+      "label": "Wikipedia: Buttermilk (horse)",
+      "url": "https://en.wikipedia.org/wiki/Buttermilk_(horse)",
+      "verified": false
+    }
+  ]
+}

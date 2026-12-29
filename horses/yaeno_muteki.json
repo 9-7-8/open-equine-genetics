@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "yaeno_muteki",
+  "species": "horse",
+  "name": "Yaeno Muteki",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2014,
+  "colour": "chestnut",
+  "known_for": "Won the 1988 Satsuki Sho and the 1990 autumn Tenno Sho.",
+  "renown": "famous",
+  "sire": { "name": "Yamaninsky" },
+  "dam": { "name": "Tsurumi Star" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-yaeno-muteki",
+      "source": "other",
+      "label": "Wikipedia: Yaeno Muteki",
+      "url": "https://en.wikipedia.org/wiki/Yaeno_Muteki",
+      "verified": false
+    }
+  ]
+}

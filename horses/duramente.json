@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "duramente",
+  "species": "horse",
+  "name": "Duramente",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2012,
+  "died": 2021,
+  "colour": "bay",
+  "known_for": "Won the first two legs of the 2015 Japanese Triple Crown.",
+  "renown": "famous",
+  "sire": { "name": "King Kamehameha" },
+  "dam": { "name": "Admire Groove", "horse": "admire_groove" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-duramente",
+      "source": "other",
+      "label": "Wikipedia: Duramente",
+      "url": "https://en.wikipedia.org/wiki/Duramente",
+      "verified": false
+    }
+  ]
+}

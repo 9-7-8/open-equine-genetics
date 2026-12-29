@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "espoir_city",
+  "species": "horse",
+  "name": "Espoir City",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2005,
+  "colour": "chestnut",
+  "known_for": "Twice Japan's champion dirt horse.",
+  "renown": "famous",
+  "sire": { "name": "Gold Allure" },
+  "dam": { "name": "Eminent City" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-espoir-city",
+      "source": "other",
+      "label": "Wikipedia: Espoir City",
+      "url": "https://en.wikipedia.org/wiki/Espoir_City",
+      "verified": false
+    }
+  ]
+}

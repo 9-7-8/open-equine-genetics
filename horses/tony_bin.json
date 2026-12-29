@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "tony_bin",
+  "species": "horse",
+  "name": "Tony Bin",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1983,
+  "died": 2000,
+  "colour": "bay",
+  "known_for": "Won the 1988 Prix de l'Arc de Triomphe.",
+  "renown": "famous",
+  "sire": { "name": "Kampala" },
+  "dam": { "name": "Severn Bridge" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-tony-bin",
+      "source": "other",
+      "label": "Wikipedia: Tony Bin",
+      "url": "https://en.wikipedia.org/wiki/Tony_Bin",
+      "verified": false
+    }
+  ]
+}

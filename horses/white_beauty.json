@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "white_beauty",
+  "species": "horse",
+  "name": "White Beauty",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1963,
+  "colour": "white",
+  "known_for": "White Thoroughbred, daughter of KY Colonel, whose family carries W2.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "kit": ["W2", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "family"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Her sire was chestnut, so she had one red copy. The other is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-dominant-white",
+      "source": "other",
+      "label": "Wikipedia: Dominant white",
+      "url": "https://en.wikipedia.org/wiki/Dominant_white",
+      "verified": false
+    }
+  ]
+}

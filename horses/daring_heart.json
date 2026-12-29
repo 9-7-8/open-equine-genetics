@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "daring_heart",
+  "species": "horse",
+  "name": "Daring Heart",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2002,
+  "colour": "chestnut",
+  "known_for": "Granddam of Daring Tact.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Daring Danzig" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-daring-heart",
+      "source": "other",
+      "label": "Wikipedia: Daring Heart",
+      "url": "https://en.wikipedia.org/wiki/Daring_Heart",
+      "verified": false
+    }
+  ]
+}

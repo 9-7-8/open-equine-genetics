@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "special_week",
+  "species": "horse",
+  "name": "Special Week",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2018,
+  "colour": "dark bay",
+  "known_for": "Won the 1998 Japanese Derby, then both Tenno Sho races and the Japan Cup in 1999.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Campaign Girl" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-special-week",
+      "source": "other",
+      "label": "Wikipedia: Special Week",
+      "url": "https://en.wikipedia.org/wiki/Special_Week",
+      "verified": false
+    },
+    {
+      "id": "netkeiba-1995103211",
+      "source": "other",
+      "label": "db.netkeiba.com: 1995103211",
+      "url": "https://db.netkeiba.com/horse/1995103211/",
+      "verified": false
+    }
+  ]
+}

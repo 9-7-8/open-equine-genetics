@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "melekush",
+  "species": "horse",
+  "name": "Melekush",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "akhal_teke",
+  "born": 1953,
+  "colour": "metallic buckskin",
+  "known_for": "Given to Queen Elizabeth II by the Soviet leaders in 1956. Her grooms tried to wash off his shine.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "arcanasite-melekush-the-royal-gift-of-the-first-recorded-at",
+      "source": "other",
+      "label": "arcanasite.pages.dev: melekush-the-royal-gift-of-the-first-recorded-at-in-england",
+      "url": "https://arcanasite.pages.dev/newsfeed/melekush-the-royal-gift-of-the-first-recorded-at-in-england",
+      "verified": false
+    }
+  ]
+}

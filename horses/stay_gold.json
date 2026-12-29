@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "stay_gold",
+  "species": "horse",
+  "name": "Stay Gold",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1994,
+  "died": 2015,
+  "colour": "dark bay",
+  "known_for": "Won the 2001 Hong Kong Vase, and sired Gold Ship and Orfevre.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Golden Sash" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-stay-gold-horse",
+      "source": "other",
+      "label": "Wikipedia: Stay Gold (horse)",
+      "url": "https://en.wikipedia.org/wiki/Stay_Gold_(horse)",
+      "verified": false
+    },
+    {
+      "id": "umamusu-wiki-irl-stay-gold",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Stay Gold",
+      "url": "https://umamusu.wiki/IRL:Stay_Gold",
+      "verified": false
+    }
+  ]
+}

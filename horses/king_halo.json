@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "king_halo",
+  "species": "horse",
+  "name": "King Halo",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2019,
+  "colour": "bay",
+  "known_for": "Won the 2000 Takamatsunomiya Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Dancing Brave" },
+  "dam": { "name": "Goodbye Halo" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-king-halo",
+      "source": "other",
+      "label": "Wikipedia: King Halo",
+      "url": "https://en.wikipedia.org/wiki/King_Halo",
+      "verified": false
+    }
+  ]
+}

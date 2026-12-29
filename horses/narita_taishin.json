@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "narita_taishin",
+  "species": "horse",
+  "name": "Narita Taishin",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1990,
+  "died": 2020,
+  "colour": "bay",
+  "known_for": "Won the 1993 Satsuki Sho.",
+  "renown": "famous",
+  "sire": { "name": "Rivlia" },
+  "dam": { "name": "Taishin Lily" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-narita-taishin",
+      "source": "other",
+      "label": "Wikipedia: Narita Taishin",
+      "url": "https://en.wikipedia.org/wiki/Narita_Taishin",
+      "verified": false
+    }
+  ]
+}

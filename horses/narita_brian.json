@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "narita_brian",
+  "species": "horse",
+  "name": "Narita Brian",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1991,
+  "died": 1998,
+  "colour": "dark bay",
+  "known_for": "Won the Japanese Triple Crown in 1994.",
+  "renown": "famous",
+  "sire": { "name": "Brian's Time" },
+  "dam": { "name": "Pacificus" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-narita-brian",
+      "source": "other",
+      "label": "Wikipedia: Narita Brian",
+      "url": "https://en.wikipedia.org/wiki/Narita_Brian",
+      "verified": false
+    }
+  ]
+}

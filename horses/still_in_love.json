@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "still_in_love",
+  "species": "horse",
+  "name": "Still in Love",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2000,
+  "died": 2007,
+  "colour": "chestnut",
+  "known_for": "Won the Japanese Triple Tiara in 2003.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Bradamante" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-still-in-love-horse",
+      "source": "other",
+      "label": "Wikipedia: Still in Love (horse)",
+      "url": "https://en.wikipedia.org/wiki/Still_in_Love_(horse)",
+      "verified": false
+    }
+  ]
+}

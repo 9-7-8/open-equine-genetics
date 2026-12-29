@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "tosen_jordan",
+  "species": "horse",
+  "name": "Tosen Jordan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "colour": "bay",
+  "known_for": "Won the 2011 autumn Tenno Sho in course-record time.",
+  "renown": "famous",
+  "sire": { "name": "Jungle Pocket", "horse": "jungle_pocket" },
+  "dam": { "name": "Every Whisper" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-tosen-jordan",
+      "source": "other",
+      "label": "Wikipedia: Tosen Jordan",
+      "url": "https://en.wikipedia.org/wiki/Tosen_Jordan",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "orfevre",
+  "species": "horse",
+  "name": "Orfevre",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2008,
+  "colour": "chestnut",
+  "known_for": "Won the Japanese Triple Crown in 2011.",
+  "renown": "famous",
+  "sire": { "name": "Stay Gold", "horse": "stay_gold" },
+  "dam": { "name": "Oriental Art" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-orfevre",
+      "source": "other",
+      "label": "Wikipedia: Orfevre",
+      "url": "https://en.wikipedia.org/wiki/Orfevre",
+      "verified": false
+    }
+  ]
+}

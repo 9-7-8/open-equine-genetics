@@ -1,0 +1,42 @@
+{
+  "format": 1,
+  "id": "epona",
+  "species": "horse",
+  "name": "Epona",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "colour": "chestnut with a white mane and tail",
+  "markings": "blaze, four white stockings",
+  "known_for": "Link's mare in The Legend of Zelda games, first in Ocarina of Time.",
+  "renown": "famous",
+  "work": {
+    "title": "The Legend of Zelda: Ocarina of Time",
+    "creator": "Nintendo",
+    "year": 1998,
+    "medium": "game"
+  },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "flaxen": ["Fl2", "Fl2"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "flaxen": ["shown", "assumed"]
+  },
+  "note": "The pale mane and tail are flaxen, an abstracted locus. Her markings are not in the genotype.",
+  "citations": [
+    {
+      "id": "wikipedia-epona-the-legend-of-zelda",
+      "source": "other",
+      "label": "Wikipedia: Epona (The Legend of Zelda)",
+      "url": "https://en.wikipedia.org/wiki/Epona_(The_Legend_of_Zelda)",
+      "verified": false
+    }
+  ]
+}

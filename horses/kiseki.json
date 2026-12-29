@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "kiseki",
+  "species": "horse",
+  "name": "Kiseki",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2014,
+  "colour": "dark bay",
+  "known_for": "Won the 2017 Kikuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Rulership", "horse": "rulership" },
+  "dam": { "name": "Blitz Finale" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-kiseki-horse",
+      "source": "other",
+      "label": "Wikipedia: Kiseki (horse)",
+      "url": "https://en.wikipedia.org/wiki/Kiseki_(horse)",
+      "verified": false
+    }
+  ]
+}

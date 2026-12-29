@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "tokai_teio",
+  "species": "horse",
+  "name": "Tokai Teio",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1988,
+  "died": 2013,
+  "colour": "bay",
+  "known_for": "Won the 1993 Arima Kinen after 364 days away from racing.",
+  "renown": "famous",
+  "sire": { "name": "Symboli Rudolf", "horse": "symboli_rudolf" },
+  "dam": { "name": "Tokai Natural" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-tokai-teio",
+      "source": "other",
+      "label": "Wikipedia: Tokai Teio",
+      "url": "https://en.wikipedia.org/wiki/Tokai_Teio",
+      "verified": false
+    }
+  ]
+}

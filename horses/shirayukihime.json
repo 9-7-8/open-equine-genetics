@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "shirayukihime",
+  "species": "horse",
+  "name": "Shirayukihime",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1996,
+  "colour": "white",
+  "known_for": "\"Snow White Princess\", the first of Japan's white racing family and of the white gene W14.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "kit": ["W14", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Both her parents were dark bay or brown, so a bay base is likely.",
+  "citations": [
+    {
+      "id": "americanclassicpedigrees-mares-on-monday-the-white-ladies-of",
+      "source": "other",
+      "label": "americanclassicpedigrees.com: mares-on-monday-the-white-ladies-of-japan",
+      "url": "https://www.americanclassicpedigrees.com/mares-on-monday/mares-on-monday-the-white-ladies-of-japan",
+      "verified": false
+    },
+    {
+      "id": "wikipedia-sodashi-horse",
+      "source": "other",
+      "label": "Wikipedia: Sodashi (horse)",
+      "url": "https://en.wikipedia.org/wiki/Sodashi_(horse)",
+      "verified": false
+    }
+  ]
+}

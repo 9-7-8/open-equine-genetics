@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "marengo",
+  "species": "horse",
+  "name": "Marengo",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1793,
+  "died": 1831,
+  "dates_approximate": true,
+  "colour": "greyish white",
+  "known_for": "Napoleon's war horse, ridden at Austerlitz and Waterloo.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour he was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-marengo-horse",
+      "source": "other",
+      "label": "Wikipedia: Marengo (horse)",
+      "url": "https://en.wikipedia.org/wiki/Marengo_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "bucephalus",
+  "species": "horse",
+  "name": "Bucephalus",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "low",
+  "sex": "stallion",
+  "born": -355,
+  "died": -326,
+  "dates_approximate": true,
+  "colour": "black",
+  "markings": "said to have had a white star and a blue eye",
+  "known_for": "Alexander the Great's war horse. Alexander named a city after him.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "Said to be of Thessalian stock. Years below zero are BC.",
+  "citations": [
+    {
+      "id": "wikipedia-bucephalus",
+      "source": "other",
+      "label": "Wikipedia: Bucephalus",
+      "url": "https://en.wikipedia.org/wiki/Bucephalus",
+      "verified": false
+    }
+  ]
+}

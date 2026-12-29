@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "hishi_akebono",
+  "species": "horse",
+  "name": "Hishi Akebono",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1992,
+  "died": 2008,
+  "colour": "dark bay",
+  "known_for": "Won the 1995 Sprinters Stakes at 560 kg, the heaviest horse to win a top grass race in Japan.",
+  "renown": "famous",
+  "sire": { "name": "Woodman" },
+  "dam": { "name": "Mysteries" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-hishi-akebono",
+      "source": "other",
+      "label": "Wikipedia: Hishi Akebono",
+      "url": "https://en.wikipedia.org/wiki/Hishi_Akebono",
+      "verified": false
+    },
+    {
+      "id": "netkeiba-1992110167",
+      "source": "other",
+      "label": "db.netkeiba.com: 1992110167",
+      "url": "https://db.netkeiba.com/horse/ped/1992110167/",
+      "verified": false
+    }
+  ]
+}

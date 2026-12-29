@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "yanardag",
+  "species": "horse",
+  "name": "Yanardag",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "akhal_teke",
+  "born": 1991,
+  "colour": "golden, described as buckskin with a cream gene",
+  "known_for": "World champion of his breed in 1999, and the horse on Turkmenistan's coat of arms.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "Spelled Ýanardag in Turkmen.",
+  "citations": [
+    {
+      "id": "wikipedia-anardag",
+      "source": "other",
+      "label": "Wikipedia: Ýanardag",
+      "url": "https://en.wikipedia.org/wiki/%C3%9Danardag",
+      "verified": false
+    }
+  ]
+}

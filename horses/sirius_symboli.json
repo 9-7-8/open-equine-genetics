@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sirius_symboli",
+  "species": "horse",
+  "name": "Sirius Symboli",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1982,
+  "died": 2012,
+  "colour": "bay",
+  "known_for": "Won the 1985 Japanese Derby.",
+  "renown": "famous",
+  "sire": { "name": "Mogami" },
+  "dam": { "name": "Sweet Epsom" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-sirius-symboli",
+      "source": "other",
+      "label": "Wikipedia: Sirius Symboli",
+      "url": "https://en.wikipedia.org/wiki/Sirius_Symboli",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "cesario",
+  "species": "horse",
+  "name": "Cesario",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2002,
+  "died": 2021,
+  "colour": "black",
+  "known_for": "Won both the Japanese and the American Oaks in 2005.",
+  "renown": "famous",
+  "sire": { "name": "Special Week", "horse": "special_week" },
+  "dam": { "name": "Kirov Premiere" },
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-cesario-horse",
+      "source": "other",
+      "label": "Wikipedia: Cesario (horse)",
+      "url": "https://en.wikipedia.org/wiki/Cesario_(horse)",
+      "verified": false
+    }
+  ]
+}

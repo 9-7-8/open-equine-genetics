@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "haiseiko",
+  "species": "horse",
+  "name": "Haiseiko",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1970,
+  "died": 2000,
+  "colour": "bay",
+  "known_for": "The idol horse who set off Japan's first racing boom.",
+  "renown": "famous",
+  "sire": { "name": "China Rock" },
+  "dam": { "name": "Haiyu" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-haiseiko",
+      "source": "other",
+      "label": "Wikipedia: Haiseiko",
+      "url": "https://en.wikipedia.org/wiki/Haiseiko",
+      "verified": false
+    }
+  ]
+}

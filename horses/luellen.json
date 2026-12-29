@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "luellen",
+  "species": "horse",
+  "name": "Luellen",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1939,
+  "colour": "smoky black",
+  "known_for": "An early source of cream in Morgans, hidden on a black coat.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "She had palomino foals, so she carried red.",
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    },
+    {
+      "id": "morgancolors-doubledilute",
+      "source": "other",
+      "label": "morgancolors.com: doubledilute",
+      "url": "https://www.morgancolors.com/doubledilute.htm",
+      "verified": false
+    }
+  ]
+}

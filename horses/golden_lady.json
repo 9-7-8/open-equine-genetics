@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "golden_lady",
+  "species": "horse",
+  "name": "Golden Lady",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "tennessee_walking",
+  "born": 1913,
+  "colour": "registered as yellow; gold champagne sabino",
+  "markings": "bald face, two hind stockings, white mane and tail",
+  "known_for": "Called the oldest registered \"yellow\" Walking Horse, and an ancestor of many champagnes.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "champagne": ["Ch", "c"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "kit": ["SB1", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "champagne": ["family", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "kit": ["assumed", "assumed"]
+  },
+  "note": "She had plain chestnut foals, so she had one champagne copy. The sabino gene is assumed.",
+  "citations": [
+    {
+      "id": "westwoodfarms-goldenlady",
+      "source": "other",
+      "label": "ftp.westwoodfarms.net: goldenlady",
+      "url": "https://ftp.westwoodfarms.net/reference/goldenlady.html",
+      "verified": false
+    }
+  ]
+}

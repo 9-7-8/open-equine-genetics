@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "hishi_miracle",
+  "species": "horse",
+  "name": "Hishi Miracle",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1999,
+  "colour": "grey",
+  "known_for": "Won the 2002 Kikuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Soccer Boy", "horse": "soccer_boy" },
+  "dam": { "name": "Shunsaku Yoshiko" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "grey": ["G3", "N"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "family"],
+    "grey": ["shown", "family"],
+    "sooty": ["family", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-hishi-miracle",
+      "source": "other",
+      "label": "Wikipedia: Hishi Miracle",
+      "url": "https://en.wikipedia.org/wiki/Hishi_Miracle",
+      "verified": false
+    }
+  ]
+}

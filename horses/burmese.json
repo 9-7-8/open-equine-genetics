@@ -1,0 +1,29 @@
+{
+  "format": 1,
+  "id": "burmese",
+  "species": "horse",
+  "name": "Burmese",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "died": 1990,
+  "colour": "black",
+  "known_for": "Queen Elizabeth II rode her at Trooping the Colour 18 years running.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-burmese-horse",
+      "source": "other",
+      "label": "Wikipedia: Burmese (horse)",
+      "url": "https://en.wikipedia.org/wiki/Burmese_(horse)",
+      "verified": false
+    }
+  ]
+}

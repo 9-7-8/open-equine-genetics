@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "figure",
+  "species": "horse",
+  "name": "Figure",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 1789,
+  "died": 1821,
+  "colour": "bay",
+  "known_for": "Justin Morgan's horse, the founder of the Morgan breed.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-figure-horse",
+      "source": "other",
+      "label": "Wikipedia: Figure (horse)",
+      "url": "https://en.wikipedia.org/wiki/Figure_(horse)",
+      "verified": false
+    }
+  ]
+}

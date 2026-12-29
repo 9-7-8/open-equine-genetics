@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "win_variation",
+  "species": "horse",
+  "name": "Win Variation",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2008,
+  "died": 2026,
+  "colour": "bay",
+  "known_for": "Came second in the 2011 Japanese Derby.",
+  "renown": "famous",
+  "sire": { "name": "Heart's Cry" },
+  "dam": { "name": "Super Ballerina" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-win-variation",
+      "source": "other",
+      "label": "Wikipedia: Win Variation",
+      "url": "https://en.wikipedia.org/wiki/Win_Variation",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format": 1,
+  "id": "flaebehoppen",
+  "species": "horse",
+  "name": "Flæbehoppen",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "knabstrupper",
+  "colour": "deep red with a pale mane and tail, and a spotted blanket",
+  "known_for": "Foundation mare of the Knabstrupper, bought from a butcher named Flæbe in the early 1800s.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "flaxen": ["Fl2", "Fl2"],
+    "leopard": ["LP", "lp"],
+    "patn1": ["n", "n"],
+    "patn2": ["PATN2", "n"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "flaxen": ["shown", "shown"],
+    "leopard": ["shown", "assumed"],
+    "patn1": ["shown", "shown"],
+    "patn2": ["shown", "assumed"]
+  },
+  "note": "The second pattern gene, PATN2, is an abstracted locus. Flaxen is one too.",
+  "citations": [
+    {
+      "id": "wikipedia-knabstrupper",
+      "source": "other",
+      "label": "Wikipedia: Knabstrupper",
+      "url": "https://en.wikipedia.org/wiki/Knabstrupper",
+      "verified": false
+    },
+    {
+      "id": "yourdressage-breed-history-the-knabstrupper",
+      "source": "other",
+      "label": "yourdressage.org: breed-history-the-knabstrupper",
+      "url": "https://yourdressage.org/2022/04/18/breed-history-the-knabstrupper/",
+      "verified": false
+    }
+  ]
+}

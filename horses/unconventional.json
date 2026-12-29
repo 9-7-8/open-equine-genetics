@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "unconventional",
+  "species": "horse",
+  "name": "Unconventional",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 2006,
+  "colour": "bay silver dapple",
+  "known_for": "Pictured in the 2006 study that found the silver gene.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "silver": ["Z", "z"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "silver": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "morgancolors-silverdapple",
+      "source": "other",
+      "label": "morgancolors.com: silverdapple",
+      "url": "https://morgancolors.com/silverdapple.htm",
+      "verified": false
+    }
+  ]
+}

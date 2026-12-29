@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "maximus",
+  "species": "horse",
+  "name": "Maximus",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "white",
+  "known_for": "The palace guard horse of Disney's Tangled.",
+  "renown": "famous",
+  "work": { "title": "Tangled", "year": 2010, "medium": "film" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-tangled",
+      "source": "other",
+      "label": "Wikipedia: Tangled",
+      "url": "https://en.wikipedia.org/wiki/Tangled",
+      "verified": false
+    }
+  ]
+}

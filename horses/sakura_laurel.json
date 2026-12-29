@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "sakura_laurel",
+  "species": "horse",
+  "name": "Sakura Laurel",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1991,
+  "died": 2020,
+  "colour": "dark chestnut",
+  "known_for": "Won the spring Tenno Sho and the Arima Kinen in 1996.",
+  "renown": "famous",
+  "sire": { "name": "Rainbow Quest" },
+  "dam": { "name": "Lola Lola" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "The dark shade is sooty here, an abstracted locus.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-sakura-laurel",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Sakura Laurel",
+      "url": "https://umamusu.wiki/IRL:Sakura_Laurel",
+      "verified": false
+    }
+  ]
+}

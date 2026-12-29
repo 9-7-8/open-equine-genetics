@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "dream_journey",
+  "species": "horse",
+  "name": "Dream Journey",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "colour": "bay",
+  "known_for": "Won both the Takarazuka Kinen and the Arima Kinen in 2009.",
+  "renown": "famous",
+  "sire": { "name": "Stay Gold", "horse": "stay_gold" },
+  "dam": { "name": "Oriental Art" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-dream-journey",
+      "source": "other",
+      "label": "Wikipedia: Dream Journey",
+      "url": "https://en.wikipedia.org/wiki/Dream_Journey",
+      "verified": false
+    }
+  ]
+}

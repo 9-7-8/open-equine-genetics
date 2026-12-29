@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "mesteno",
+  "species": "horse",
+  "name": "Mesteño",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "kiger_mustang",
+  "colour": "dark dun with a stripe down the back",
+  "known_for": "Lead stallion of the first Kiger mustangs, gathered in 1977, and a well-known Breyer model.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["D", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "assumed"],
+    "extension": ["assumed", "assumed"]
+  },
+  "note": "The colour is the one on the Breyer model made of him. The bay base is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-kiger-mustang",
+      "source": "other",
+      "label": "Wikipedia: Kiger mustang",
+      "url": "https://en.wikipedia.org/wiki/Kiger_mustang",
+      "verified": false
+    },
+    {
+      "id": "identifyyourbreyer-mesteno",
+      "source": "other",
+      "label": "identifyyourbreyer.com: Mesteno",
+      "url": "https://identifyyourbreyer.com/identify/Classic/Mesteno.htm",
+      "verified": false
+    }
+  ]
+}

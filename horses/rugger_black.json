@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "rugger_black",
+  "species": "horse",
+  "name": "Rugger Black",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "colour": "bay",
+  "known_for": "Won the 1988 Shinzan Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Steel Heart" },
+  "dam": { "name": "Sun Moutiers" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-rugger-black",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Rugger Black",
+      "url": "https://umamusu.wiki/IRL:Rugger_Black",
+      "verified": false
+    }
+  ]
+}

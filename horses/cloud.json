@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "cloud",
+  "species": "horse",
+  "name": "Cloud",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "mustang",
+  "born": 1995,
+  "died": 2016,
+  "dates_approximate": true,
+  "colour": "pale palomino",
+  "known_for": "Wild stallion of the Pryor Mountains, filmed from the day he was born.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "Last seen in late 2016. His sire was black and his dam palomino.",
+  "citations": [
+    {
+      "id": "kayah-swanson-cloud-clouds-encore",
+      "source": "other",
+      "label": "kayah-swanson.squarespace.com: cloud-clouds-encore",
+      "url": "https://kayah-swanson.squarespace.com/cloud-clouds-encore",
+      "verified": false
+    }
+  ]
+}

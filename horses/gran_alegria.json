@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "gran_alegria",
+  "species": "horse",
+  "name": "Gran Alegria",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2016,
+  "colour": "bay",
+  "known_for": "Champion miler who won every top mile race open to older horses in Japan.",
+  "renown": "famous",
+  "sire": { "name": "Deep Impact" },
+  "dam": { "name": "Tapitsfly" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-gran-alegria",
+      "source": "other",
+      "label": "Wikipedia: Gran Alegria",
+      "url": "https://en.wikipedia.org/wiki/Gran_Alegria",
+      "verified": false
+    }
+  ]
+}

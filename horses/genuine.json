@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "genuine",
+  "species": "horse",
+  "name": "Genuine",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1992,
+  "died": 2015,
+  "colour": "brown, close to black",
+  "known_for": "Won the 1995 Satsuki Sho and the 1996 Mile Championship.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Croupier Lady" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S2"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-genuine-horse",
+      "source": "other",
+      "label": "Wikipedia: Genuine (horse)",
+      "url": "https://en.wikipedia.org/wiki/Genuine_(horse)",
+      "verified": false
+    }
+  ]
+}

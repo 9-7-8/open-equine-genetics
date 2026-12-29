@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "biko_pegasus",
+  "species": "horse",
+  "name": "Biko Pegasus",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1991,
+  "died": 2019,
+  "colour": "bay",
+  "known_for": "Won the 1994 Keisei Hai and the 1995 Centaur Stakes.",
+  "renown": "famous",
+  "sire": { "name": "Danzig" },
+  "dam": { "name": "Condessa" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-biko-pegasus",
+      "source": "other",
+      "label": "Wikipedia: Biko Pegasus",
+      "url": "https://en.wikipedia.org/wiki/Biko_Pegasus",
+      "verified": false
+    }
+  ]
+}

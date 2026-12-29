@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "fuji_kiseki",
+  "species": "horse",
+  "name": "Fuji Kiseki",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1992,
+  "died": 2015,
+  "colour": "brown, close to black",
+  "known_for": "Never beaten in four races, and Sunday Silence's first foal to win at the top level.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Millracer" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S2"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus. The Japanese records use a word for the shade between brown and black.",
+  "citations": [
+    {
+      "id": "wikipedia-fuji-kiseki",
+      "source": "other",
+      "label": "Wikipedia: Fuji Kiseki",
+      "url": "https://en.wikipedia.org/wiki/Fuji_Kiseki",
+      "verified": false
+    }
+  ]
+}

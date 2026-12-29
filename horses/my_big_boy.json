@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "my_big_boy",
+  "species": "horse",
+  "name": "My Big Boy",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1983,
+  "died": 2012,
+  "colour": "dark bay",
+  "known_for": "American grass horse who ran in the 1988 Japan Cup.",
+  "renown": "famous",
+  "sire": { "name": "Our Hero" },
+  "dam": { "name": "Pretty Special" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-my-big-boy",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:My Big Boy",
+      "url": "https://umamusu.wiki/IRL:My_Big_Boy",
+      "verified": false
+    }
+  ]
+}

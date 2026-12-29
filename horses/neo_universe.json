@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "neo_universe",
+  "species": "horse",
+  "name": "Neo Universe",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2000,
+  "died": 2021,
+  "colour": "bay",
+  "known_for": "Won the first two legs of the 2003 Japanese Triple Crown.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Pointed Path" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-neo-universe",
+      "source": "other",
+      "label": "Wikipedia: Neo Universe",
+      "url": "https://en.wikipedia.org/wiki/Neo_Universe",
+      "verified": false
+    }
+  ]
+}

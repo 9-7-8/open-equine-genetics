@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "symboli_kris_s",
+  "species": "horse",
+  "name": "Symboli Kris S",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1999,
+  "died": 2020,
+  "colour": "dark bay",
+  "known_for": "Twice Japanese Horse of the Year.",
+  "renown": "famous",
+  "sire": { "name": "Kris S." },
+  "dam": { "name": "Tee Kay" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-symboli-kris-s",
+      "source": "other",
+      "label": "Wikipedia: Symboli Kris S",
+      "url": "https://en.wikipedia.org/wiki/Symboli_Kris_S",
+      "verified": false
+    }
+  ]
+}

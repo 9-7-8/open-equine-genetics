@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "rhein_kraft",
+  "species": "horse",
+  "name": "Rhein Kraft",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2002,
+  "died": 2006,
+  "colour": "bay",
+  "known_for": "Won the 2005 Oka Sho, then beat the colts in the NHK Mile Cup.",
+  "renown": "famous",
+  "sire": { "name": "End Sweep" },
+  "dam": { "name": "Must Be Loved" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-rhein-kraft",
+      "source": "other",
+      "label": "Wikipedia: Rhein Kraft",
+      "url": "https://en.wikipedia.org/wiki/Rhein_Kraft",
+      "verified": false
+    }
+  ]
+}

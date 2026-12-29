@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "id": "barlink_macho_man",
+  "species": "horse",
+  "name": "Barlink Macho Man",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "american_paint",
+  "colour": "chestnut splashed white",
+  "known_for": "The pearl gene was first named the \"Barlink factor\" after him.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["prl", "N"],
+    "mitf": ["SW1", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["family", "shown"],
+    "mitf": ["assumed", "assumed"]
+  },
+  "note": "He passed pearl on but didn't show it, since one copy hides on chestnut. Which splash gene he had is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-pearl-gene",
+      "source": "other",
+      "label": "Wikipedia: Pearl gene",
+      "url": "https://en.wikipedia.org/wiki/Pearl_gene",
+      "verified": false
+    },
+    {
+      "id": "horse-genetics-pearl-or-barlink",
+      "source": "other",
+      "label": "horse-genetics.com: pearl-or-Barlink",
+      "url": "https://www.horse-genetics.com/pearl-or-Barlink.html",
+      "verified": false
+    }
+  ]
+}

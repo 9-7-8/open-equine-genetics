@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "angus",
+  "species": "horse",
+  "name": "Angus",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "shire",
+  "colour": "black",
+  "known_for": "Merida's black Shire horse in Pixar's Brave.",
+  "renown": "famous",
+  "work": { "title": "Brave", "year": 2012, "medium": "film" },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-brave-2012-film",
+      "source": "other",
+      "label": "Wikipedia: Brave (2012 film)",
+      "url": "https://en.wikipedia.org/wiki/Brave_(2012_film)",
+      "verified": false
+    }
+  ]
+}

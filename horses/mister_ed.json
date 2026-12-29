@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "mister_ed",
+  "species": "horse",
+  "name": "Mister Ed",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "gelding": true,
+  "breed": "american_saddlebred",
+  "born": 1949,
+  "died": 1970,
+  "colour": "palomino",
+  "known_for": "The talking horse of the 1960s television comedy, played by Bamboo Harvester.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "Saddlebred crossed with Arabian and others.",
+  "citations": [
+    {
+      "id": "wikipedia-bamboo-harvester",
+      "source": "other",
+      "label": "Wikipedia: Bamboo Harvester",
+      "url": "https://en.wikipedia.org/wiki/Bamboo_Harvester",
+      "verified": false
+    },
+    {
+      "id": "wikipedia-mister-ed",
+      "source": "other",
+      "label": "Wikipedia: Mister Ed",
+      "url": "https://en.wikipedia.org/wiki/Mister_Ed",
+      "verified": false
+    }
+  ]
+}

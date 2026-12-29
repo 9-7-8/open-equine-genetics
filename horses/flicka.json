@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "flicka",
+  "species": "horse",
+  "name": "Flicka",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "colour": "chestnut",
+  "known_for": "The sorrel filly of My Friend Flicka.",
+  "renown": "famous",
+  "work": {
+    "title": "My Friend Flicka",
+    "creator": "Mary O'Hara",
+    "year": 1941,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-my-friend-flicka",
+      "source": "other",
+      "label": "Wikipedia: My Friend Flicka",
+      "url": "https://en.wikipedia.org/wiki/My_Friend_Flicka",
+      "verified": false
+    }
+  ]
+}

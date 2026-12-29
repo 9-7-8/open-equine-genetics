@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "lady_suffolk",
+  "species": "horse",
+  "name": "Lady Suffolk",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "standardbred",
+  "born": 1833,
+  "died": 1855,
+  "colour": "grey",
+  "known_for": "The first trotter to break 2:30 for the mile.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour she was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-lady-suffolk",
+      "source": "other",
+      "label": "Wikipedia: Lady Suffolk",
+      "url": "https://en.wikipedia.org/wiki/Lady_Suffolk",
+      "verified": false
+    }
+  ]
+}

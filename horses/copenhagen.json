@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "copenhagen",
+  "species": "horse",
+  "name": "Copenhagen",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "born": 1808,
+  "died": 1836,
+  "colour": "dark chestnut",
+  "markings": "two white heels",
+  "known_for": "Carried the Duke of Wellington all through the Battle of Waterloo.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "Thoroughbred and Arabian breeding.",
+  "citations": [
+    {
+      "id": "wikipedia-copenhagen-horse",
+      "source": "other",
+      "label": "Wikipedia: Copenhagen (horse)",
+      "url": "https://en.wikipedia.org/wiki/Copenhagen_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "fenomeno",
+  "species": "horse",
+  "name": "Fenomeno",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2009,
+  "colour": "brown, close to black",
+  "known_for": "Won the spring Tenno Sho two years running, in 2013 and 2014.",
+  "renown": "famous",
+  "sire": { "name": "Stay Gold", "horse": "stay_gold" },
+  "dam": { "name": "De Laroche" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-fenomeno-horse",
+      "source": "other",
+      "label": "Wikipedia: Fenomeno (horse)",
+      "url": "https://en.wikipedia.org/wiki/Fenomeno_(horse)",
+      "verified": false
+    }
+  ]
+}

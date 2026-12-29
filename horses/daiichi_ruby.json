@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "daiichi_ruby",
+  "species": "horse",
+  "name": "Daiichi Ruby",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2007,
+  "colour": "dark bay",
+  "known_for": "Beat the males in two top-level races in 1991.",
+  "renown": "famous",
+  "sire": { "name": "Tosho Boy" },
+  "dam": { "name": "Hagino Top Lady" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-daiichi-ruby",
+      "source": "other",
+      "label": "Wikipedia: Daiichi Ruby",
+      "url": "https://en.wikipedia.org/wiki/Daiichi_Ruby",
+      "verified": false
+    }
+  ]
+}

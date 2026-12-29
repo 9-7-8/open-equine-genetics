@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "eishin_flash",
+  "species": "horse",
+  "name": "Eishin Flash",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2007,
+  "colour": "dark bay",
+  "known_for": "Won the 2010 Japanese Derby.",
+  "renown": "famous",
+  "sire": { "name": "King's Best" },
+  "dam": { "name": "Moonlady" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-eishin-flash",
+      "source": "other",
+      "label": "Wikipedia: Eishin Flash",
+      "url": "https://en.wikipedia.org/wiki/Eishin_Flash",
+      "verified": false
+    }
+  ]
+}

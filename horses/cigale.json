@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "cigale",
+  "species": "horse",
+  "name": "Cigale",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "born": 1957,
+  "colour": "white",
+  "known_for": "The Franches-Montagnes mare in whom the white gene W1 began.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "kit": ["W1", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "kit": ["family", "shown"]
+  },
+  "note": "Dominant white hides the base colour, so the base is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-dominant-white",
+      "source": "other",
+      "label": "Wikipedia: Dominant white",
+      "url": "https://en.wikipedia.org/wiki/Dominant_white",
+      "verified": false
+    }
+  ]
+}

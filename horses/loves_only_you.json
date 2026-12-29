@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "loves_only_you",
+  "species": "horse",
+  "name": "Loves Only You",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2016,
+  "colour": "bay",
+  "known_for": "Japan's first Breeders' Cup winner, in 2021.",
+  "renown": "famous",
+  "sire": { "name": "Deep Impact" },
+  "dam": { "name": "Loves Only Me" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-loves-only-you",
+      "source": "other",
+      "label": "Wikipedia: Loves Only You",
+      "url": "https://en.wikipedia.org/wiki/Loves_Only_You",
+      "verified": false
+    }
+  ]
+}

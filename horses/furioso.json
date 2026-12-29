@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "furioso",
+  "species": "horse",
+  "name": "Furioso",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "colour": "chestnut",
+  "known_for": "Dirt champion, and four times Horse of the Year on Japan's local tracks.",
+  "renown": "famous",
+  "sire": { "name": "Brian's Time" },
+  "dam": { "name": "Fursa" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-furioso-horse",
+      "source": "other",
+      "label": "Wikipedia: Furioso (horse)",
+      "url": "https://en.wikipedia.org/wiki/Furioso_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "trigger",
+  "species": "horse",
+  "name": "Trigger",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "born": 1934,
+  "died": 1965,
+  "colour": "palomino",
+  "known_for": "Roy Rogers' horse, who starred in his films and knew about 150 trick cues.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-trigger-horse",
+      "source": "other",
+      "label": "Wikipedia: Trigger (horse)",
+      "url": "https://en.wikipedia.org/wiki/Trigger_(horse)",
+      "verified": false
+    },
+    {
+      "id": "si-famous-horses",
+      "source": "other",
+      "label": "si.edu: famous-horses",
+      "url": "https://si.edu/spotlight/famous-horses",
+      "verified": false
+    }
+  ]
+}

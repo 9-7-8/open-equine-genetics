@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "fusaichi_pandora",
+  "species": "horse",
+  "name": "Fusaichi Pandora",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2003,
+  "died": 2017,
+  "colour": "chestnut",
+  "known_for": "Won the 2006 Queen Elizabeth II Cup, and was the dam of Almond Eye.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Lotta Lace" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-fusaichi-pandora",
+      "source": "other",
+      "label": "Wikipedia: Fusaichi Pandora",
+      "url": "https://en.wikipedia.org/wiki/Fusaichi_Pandora",
+      "verified": false
+    }
+  ]
+}

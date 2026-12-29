@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "hollywood_dun_it",
+  "species": "horse",
+  "name": "Hollywood Dun It",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1983,
+  "died": 2005,
+  "colour": "dun",
+  "known_for": "Champion reining horse and sire, in the NRHA and AQHA halls of fame.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["D", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "assumed"],
+    "extension": ["assumed", "assumed"]
+  },
+  "note": "The source says dun, not on which base; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-hollywood-dun-it",
+      "source": "other",
+      "label": "Wikipedia: Hollywood Dun It",
+      "url": "https://en.wikipedia.org/wiki/Hollywood_Dun_It",
+      "verified": false
+    }
+  ]
+}

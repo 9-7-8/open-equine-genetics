@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "sounds_of_earth",
+  "species": "horse",
+  "name": "Sounds of Earth",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2011,
+  "died": 2023,
+  "colour": "dark bay",
+  "known_for": "Came second in seven graded races, the 2016 Japan Cup among them.",
+  "renown": "famous",
+  "sire": { "name": "Neo Universe", "horse": "neo_universe" },
+  "dam": { "name": "First Violin" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-sounds-of-earth",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Sounds of Earth",
+      "url": "https://umamusu.wiki/IRL:Sounds_of_Earth",
+      "verified": false
+    }
+  ]
+}

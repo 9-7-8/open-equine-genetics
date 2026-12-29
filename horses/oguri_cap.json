@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "oguri_cap",
+  "species": "horse",
+  "name": "Oguri Cap",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2010,
+  "colour": "grey",
+  "known_for": "Two-time Arima Kinen winner, and Japanese Horse of the Year in 1990.",
+  "renown": "famous",
+  "sire": { "name": "Dancing Cap" },
+  "dam": { "name": "White Narubi" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-oguri-cap",
+      "source": "other",
+      "label": "Wikipedia: Oguri Cap",
+      "url": "https://en.wikipedia.org/wiki/Oguri_Cap",
+      "verified": false
+    }
+  ]
+}

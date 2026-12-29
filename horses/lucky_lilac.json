@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "lucky_lilac",
+  "species": "horse",
+  "name": "Lucky Lilac",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2015,
+  "colour": "chestnut",
+  "known_for": "Won the Queen Elizabeth II Cup twice, in 2019 and 2020.",
+  "renown": "famous",
+  "sire": { "name": "Orfevre", "horse": "orfevre" },
+  "dam": { "name": "Lilacs and Lace" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-lucky-lilac",
+      "source": "other",
+      "label": "Wikipedia: Lucky Lilac",
+      "url": "https://en.wikipedia.org/wiki/Lucky_Lilac",
+      "verified": false
+    }
+  ]
+}

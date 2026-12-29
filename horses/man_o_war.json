@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "man_o_war",
+  "species": "horse",
+  "name": "Man o' War",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1917,
+  "died": 1947,
+  "colour": "chestnut",
+  "markings": "star and stripe",
+  "known_for": "Won 20 of his 21 races; often called the best American racehorse of the 20th century.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-man-o-war",
+      "source": "other",
+      "label": "Wikipedia: Man o' War",
+      "url": "https://en.wikipedia.org/wiki/Man_o%27_War",
+      "verified": false
+    }
+  ]
+}

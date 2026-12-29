@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "gold_ship",
+  "species": "horse",
+  "name": "Gold Ship",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2009,
+  "colour": "grey",
+  "known_for": "Won two legs of the 2012 Japanese Triple Crown, and six top-level races in all.",
+  "renown": "famous",
+  "sire": { "name": "Stay Gold", "horse": "stay_gold" },
+  "dam": { "name": "Point Flag" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "family"],
+    "sooty": ["family", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-gold-ship",
+      "source": "other",
+      "label": "Wikipedia: Gold Ship",
+      "url": "https://en.wikipedia.org/wiki/Gold_Ship",
+      "verified": false
+    }
+  ]
+}

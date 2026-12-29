@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "admire_groove",
+  "species": "horse",
+  "name": "Admire Groove",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2000,
+  "died": 2012,
+  "colour": "bay",
+  "known_for": "Won the Queen Elizabeth II Cup twice.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Air Groove", "horse": "air_groove" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-admire-groove",
+      "source": "other",
+      "label": "Wikipedia: Admire Groove",
+      "url": "https://en.wikipedia.org/wiki/Admire_Groove",
+      "verified": false
+    }
+  ]
+}

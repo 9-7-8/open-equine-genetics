@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "mejiro_ardan",
+  "species": "horse",
+  "name": "Mejiro Ardan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2002,
+  "colour": "dark bay",
+  "known_for": "Won the 1989 Takamatsunomiya Hai.",
+  "renown": "famous",
+  "sire": { "name": "Aswan" },
+  "dam": { "name": "Mejiro Hiryu" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-ardan",
+      "source": "other",
+      "label": "Wikipedia: Mejiro Ardan",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_Ardan",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format": 1,
+  "id": "roan_allen",
+  "species": "horse",
+  "name": "Roan Allen",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "tennessee_walking",
+  "born": 1904,
+  "died": 1930,
+  "colour": "registered as roan; listed as chestnut sabino",
+  "markings": "blaze, front socks, high hind stockings",
+  "known_for": "A founding sire of the Tennessee Walking Horse.",
+  "renown": "famous",
+  "sire": { "horse": "black_allan", "name": "Black Allan" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "kit": ["SB1", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "kit": ["assumed", "assumed"]
+  },
+  "note": "Old records call him red roan. Sabino follows the breed history site; the gene is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-roan-allen",
+      "source": "other",
+      "label": "Wikipedia: Roan Allen",
+      "url": "https://en.wikipedia.org/wiki/Roan_Allen",
+      "verified": false
+    },
+    {
+      "id": "westwoodfarms-roanallen",
+      "source": "other",
+      "label": "westwoodfarms.net: roanallen",
+      "url": "https://westwoodfarms.net/reference/roanallen.html",
+      "verified": false
+    }
+  ]
+}

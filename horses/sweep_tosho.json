@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sweep_tosho",
+  "species": "horse",
+  "name": "Sweep Tosho",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2001,
+  "died": 2020,
+  "colour": "bay",
+  "known_for": "Beat the males in the 2005 Takarazuka Kinen.",
+  "renown": "famous",
+  "sire": { "name": "End Sweep" },
+  "dam": { "name": "Tabatha Tosho" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-sweep-tosho",
+      "source": "other",
+      "label": "Wikipedia: Sweep Tosho",
+      "url": "https://en.wikipedia.org/wiki/Sweep_Tosho",
+      "verified": false
+    }
+  ]
+}

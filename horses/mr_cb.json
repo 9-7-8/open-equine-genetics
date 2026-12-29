@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "mr_cb",
+  "species": "horse",
+  "name": "Mr. C.B.",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1980,
+  "died": 2000,
+  "colour": "dark bay",
+  "known_for": "Won the Japanese Triple Crown in 1983.",
+  "renown": "famous",
+  "sire": { "name": "Tosho Boy" },
+  "dam": { "name": "C.B. Queen" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-mr-c-b",
+      "source": "other",
+      "label": "Wikipedia: Mr. C.B.",
+      "url": "https://en.wikipedia.org/wiki/Mr._C.B.",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "samson_big",
+  "species": "horse",
+  "name": "Samson Big",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1991,
+  "colour": "bay",
+  "known_for": "Won the 1994 Kisaragi Sho, and ran in all three Triple Crown races.",
+  "renown": "famous",
+  "sire": { "name": "Sakura Shori" },
+  "dam": { "name": "Shunichi Okan" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-samson-big",
+      "source": "other",
+      "label": "Wikipedia: Samson Big",
+      "url": "https://en.wikipedia.org/wiki/Samson_Big",
+      "verified": false
+    }
+  ]
+}

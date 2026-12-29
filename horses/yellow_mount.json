@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "yellow_mount",
+  "species": "horse",
+  "name": "Yellow Mount",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "american_paint",
+  "colour": "red dun overo",
+  "known_for": "His head is on the American Paint Horse Association's logo, and he has more than 100,000 descendants.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["D", "d2"],
+    "ednrb": ["O", "N"],
+    "extension": ["e", "e"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "assumed"],
+    "ednrb": ["assumed", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "Overo covers several patterns; frame is assumed.",
+  "citations": [
+    {
+      "id": "horseillustrated-horse-breeds-apha-yellow-mount",
+      "source": "other",
+      "label": "horseillustrated.com: horse-breeds-apha-yellow-mount",
+      "url": "https://www.horseillustrated.com/horse-breeds-apha-yellow-mount",
+      "verified": false
+    }
+  ]
+}

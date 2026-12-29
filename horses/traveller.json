@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "traveller",
+  "species": "horse",
+  "name": "Traveller",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "american_saddlebred",
+  "born": 1857,
+  "died": 1871,
+  "colour": "iron grey with black points",
+  "known_for": "General Robert E. Lee's horse in the American Civil War.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "His black points show a dark base; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-traveller-horse",
+      "source": "other",
+      "label": "Wikipedia: Traveller (horse)",
+      "url": "https://en.wikipedia.org/wiki/Traveller_(horse)",
+      "verified": false
+    }
+  ]
+}

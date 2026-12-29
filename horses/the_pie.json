@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "the_pie",
+  "species": "horse",
+  "name": "The Pie",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "piebald",
+  "known_for": "The piebald Velvet rides in the Grand National.",
+  "renown": "famous",
+  "work": {
+    "title": "National Velvet",
+    "creator": "Enid Bagnold",
+    "year": 1935,
+    "medium": "book"
+  },
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "tobiano": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-national-velvet",
+      "source": "other",
+      "label": "Wikipedia: National Velvet",
+      "url": "https://en.wikipedia.org/wiki/National_Velvet",
+      "verified": false
+    }
+  ]
+}

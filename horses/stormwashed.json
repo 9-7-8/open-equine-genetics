@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "stormwashed",
+  "species": "horse",
+  "name": "Stormwashed",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 1996,
+  "colour": "grulla",
+  "known_for": "The oldest grulla stallion on the list of dun Morgans.",
+  "renown": "colour_history",
+  "genotype": { "agouti": ["a", "a"], "dun": ["D", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "assumed"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "No truly famous grullo with a source turned up, so he stands in.",
+  "citations": [
+    {
+      "id": "morgancolors-dun",
+      "source": "other",
+      "label": "morgancolors.com: dun",
+      "url": "https://morgancolors.com/dun.htm",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "yukino_bijin",
+  "species": "horse",
+  "name": "Yukino Bijin",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1990,
+  "died": 2016,
+  "colour": "chestnut",
+  "known_for": "Won the 1993 Queen Stakes and came second in two classics.",
+  "renown": "famous",
+  "sire": { "name": "Sakura Yutaka O" },
+  "dam": { "name": "Fatima" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-yukino-bijin",
+      "source": "other",
+      "label": "Wikipedia: Yukino Bijin",
+      "url": "https://en.wikipedia.org/wiki/Yukino_Bijin",
+      "verified": false
+    }
+  ]
+}

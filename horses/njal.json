@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "njal",
+  "species": "horse",
+  "name": "Njål",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "fjord",
+  "colour": "brown dun, as about 90% of Fjords are",
+  "known_for": "Founder of the modern Fjord horse. Brown cheek spots are still called Njål marks.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["D", "D"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["breed", "assumed"],
+    "dun": ["breed", "breed"],
+    "extension": ["breed", "assumed"]
+  },
+  "note": "The sources give the breed's usual colour, not his own.",
+  "citations": [
+    {
+      "id": "wikipedia-fjord-horse",
+      "source": "other",
+      "label": "Wikipedia: Fjord horse",
+      "url": "https://en.wikipedia.org/wiki/Fjord_horse",
+      "verified": false
+    },
+    {
+      "id": "bluebirdlane-the-colours-of-the-norwegian-fjordhorse",
+      "source": "other",
+      "label": "bluebirdlane.com: the-colours-of-the-norwegian-fjordhorse",
+      "url": "https://www.bluebirdlane.com/the-colours-of-the-norwegian-fjordhorse.html",
+      "verified": false
+    }
+  ]
+}

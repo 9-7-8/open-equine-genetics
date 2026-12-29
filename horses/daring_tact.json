@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "daring_tact",
+  "species": "horse",
+  "name": "Daring Tact",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2017,
+  "colour": "brown, close to black",
+  "known_for": "The first filly to win the Japanese Triple Tiara unbeaten, in 2020.",
+  "renown": "famous",
+  "sire": { "name": "Epiphaneia", "horse": "epiphaneia" },
+  "dam": { "name": "Daring Bird" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-daring-tact",
+      "source": "other",
+      "label": "Wikipedia: Daring Tact",
+      "url": "https://en.wikipedia.org/wiki/Daring_Tact",
+      "verified": false
+    }
+  ]
+}

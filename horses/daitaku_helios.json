@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "daitaku_helios",
+  "species": "horse",
+  "name": "Daitaku Helios",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2008,
+  "colour": "dark bay",
+  "known_for": "Won the Mile Championship two years running, in 1991 and 1992.",
+  "renown": "famous",
+  "sire": { "name": "Bizen Nishiki" },
+  "dam": { "name": "Never Ichiban" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-daitaku-helios",
+      "source": "other",
+      "label": "Wikipedia: Daitaku Helios",
+      "url": "https://en.wikipedia.org/wiki/Daitaku_Helios",
+      "verified": false
+    }
+  ]
+}

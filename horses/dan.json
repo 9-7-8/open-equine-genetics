@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "dan",
+  "species": "horse",
+  "name": "Dan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 1916,
+  "colour": "registered as chestnut",
+  "known_for": "The only known source of silver in Morgans. He hid it, because silver doesn't show on a chestnut.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "silver": ["Z", "z"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "silver": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "morgancolors-silverdapple",
+      "source": "other",
+      "label": "morgancolors.com: silverdapple",
+      "url": "https://morgancolors.com/silverdapple.htm",
+      "verified": false
+    },
+    {
+      "id": "silverdapplemorgansproject-aboutsilver",
+      "source": "other",
+      "label": "silverdapplemorgansproject.com: aboutsilver",
+      "url": "https://silverdapplemorgansproject.com/aboutsilver.htm",
+      "verified": false
+    }
+  ]
+}

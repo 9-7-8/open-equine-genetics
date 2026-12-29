@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "chrono_genesis",
+  "species": "horse",
+  "name": "Chrono Genesis",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2016,
+  "colour": "grey",
+  "known_for": "Won the Takarazuka Kinen twice, and the 2020 Arima Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Bago" },
+  "dam": { "name": "Chronologist" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-chrono-genesis",
+      "source": "other",
+      "label": "Wikipedia: Chrono Genesis",
+      "url": "https://en.wikipedia.org/wiki/Chrono_Genesis",
+      "verified": false
+    }
+  ]
+}

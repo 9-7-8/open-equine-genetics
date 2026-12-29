@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "jungle_pocket",
+  "species": "horse",
+  "name": "Jungle Pocket",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1998,
+  "died": 2021,
+  "colour": "bay",
+  "known_for": "Won the Japanese Derby and the Japan Cup in 2001.",
+  "renown": "famous",
+  "sire": { "name": "Tony Bin", "horse": "tony_bin" },
+  "dam": { "name": "Dance Charmer" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-jungle-pocket",
+      "source": "other",
+      "label": "Wikipedia: Jungle Pocket",
+      "url": "https://en.wikipedia.org/wiki/Jungle_Pocket",
+      "verified": false
+    }
+  ]
+}

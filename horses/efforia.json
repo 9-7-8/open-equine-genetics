@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "efforia",
+  "species": "horse",
+  "name": "Efforia",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2018,
+  "colour": "bay",
+  "known_for": "Japanese Horse of the Year in 2021.",
+  "renown": "famous",
+  "sire": { "name": "Epiphaneia", "horse": "epiphaneia" },
+  "dam": { "name": "Katies Heart" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-efforia",
+      "source": "other",
+      "label": "Wikipedia: Efforia",
+      "url": "https://en.wikipedia.org/wiki/Efforia",
+      "verified": false
+    }
+  ]
+}

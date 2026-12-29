@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "champagne_lady_diane",
+  "species": "horse",
+  "name": "Champagne Lady Diane",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "tennessee_walking",
+  "colour": "classic champagne, registered as chestnut",
+  "known_for": "The mare behind a well-known line of classic champagnes.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "champagne": ["Ch", "c"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "champagne": ["shown", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "Her sire was black, so she had one champagne copy.",
+  "citations": [
+    {
+      "id": "westwoodfarms-prideschampagne",
+      "source": "other",
+      "label": "westwoodfarms.net: prideschampagne",
+      "url": "https://westwoodfarms.net/reference/prideschampagne.html",
+      "verified": false
+    },
+    {
+      "id": "westwoodfarms-champagneshades",
+      "source": "other",
+      "label": "westwoodfarms.net: champagneshades",
+      "url": "https://westwoodfarms.net/reference/champagneshades.html",
+      "verified": false
+    }
+  ]
+}

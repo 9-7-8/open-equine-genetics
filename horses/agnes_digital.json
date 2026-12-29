@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "agnes_digital",
+  "species": "horse",
+  "name": "Agnes Digital",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1997,
+  "died": 2021,
+  "colour": "chestnut",
+  "known_for": "Won top-level races on both grass and dirt.",
+  "renown": "famous",
+  "sire": { "name": "Crafty Prospector" },
+  "dam": { "name": "Chancey Squaw" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-agnes-digital",
+      "source": "other",
+      "label": "Wikipedia: Agnes Digital",
+      "url": "https://en.wikipedia.org/wiki/Agnes_Digital",
+      "verified": false
+    }
+  ]
+}

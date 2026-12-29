@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "moon_madness",
+  "species": "horse",
+  "name": "Moon Madness",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1983,
+  "colour": "bay",
+  "known_for": "Won the 1986 St Leger.",
+  "renown": "famous",
+  "sire": { "name": "Vitiges" },
+  "dam": { "name": "Castle Moon" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-moon-madness-horse",
+      "source": "other",
+      "label": "Wikipedia: Moon Madness (horse)",
+      "url": "https://en.wikipedia.org/wiki/Moon_Madness_(horse)",
+      "verified": false
+    }
+  ]
+}

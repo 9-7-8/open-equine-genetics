@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "electrum",
+  "species": "horse",
+  "name": "Electrum",
+  "layer": "tested",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "colour": "cremello",
+  "known_for": "The first cremello in the international Thoroughbred stud book.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "Cr"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["tested", "tested"]
+  },
+  "tested_by": ["horseandhound-cremello-is-a-thoroughbred-first-271772"],
+  "note": "First registered as palomino; a DNA test showed two cream copies. His parents were palomino and buckskin.",
+  "citations": [
+    {
+      "id": "horseandhound-cremello-is-a-thoroughbred-first-271772",
+      "source": "other",
+      "label": "Horse & Hound, 2008: Cremello is a thoroughbred first",
+      "url": "https://www.horseandhound.co.uk/news/cremello-is-a-thoroughbred-first-271772",
+      "verified": false
+    }
+  ]
+}

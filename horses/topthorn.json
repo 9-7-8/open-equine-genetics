@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "topthorn",
+  "species": "horse",
+  "name": "Topthorn",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "black",
+  "known_for": "Joey's friend at the front in War Horse.",
+  "renown": "famous",
+  "work": {
+    "title": "War Horse",
+    "creator": "Michael Morpurgo",
+    "year": 1982,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-war-horse-novel",
+      "source": "other",
+      "label": "Wikipedia: War Horse (novel)",
+      "url": "https://en.wikipedia.org/wiki/War_Horse_(novel)",
+      "verified": false
+    }
+  ]
+}

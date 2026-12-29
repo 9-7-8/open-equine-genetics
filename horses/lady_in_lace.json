@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "lady_in_lace",
+  "species": "horse",
+  "name": "Lady in Lace",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1959,
+  "colour": "bay splash",
+  "known_for": "An early splash white Morgan with one copy of the gene.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "mitf": ["SW1", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "mitf": ["assumed", "shown"]
+  },
+  "note": "No truly famous splash mare turned up. Which splash gene she had is assumed.",
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    }
+  ]
+}

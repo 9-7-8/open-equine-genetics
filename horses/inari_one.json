@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "inari_one",
+  "species": "horse",
+  "name": "Inari One",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1984,
+  "died": 2016,
+  "colour": "bay",
+  "known_for": "Japanese Horse of the Year in 1989, when he won the Arima Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Mill George" },
+  "dam": { "name": "Teito Yashima" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-inari-one",
+      "source": "other",
+      "label": "Wikipedia: Inari One",
+      "url": "https://en.wikipedia.org/wiki/Inari_One",
+      "verified": false
+    }
+  ]
+}

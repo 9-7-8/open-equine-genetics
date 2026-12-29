@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "biwa_hayahide",
+  "species": "horse",
+  "name": "Biwa Hayahide",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1990,
+  "died": 2020,
+  "colour": "grey",
+  "known_for": "Won the 1993 Kikuka Sho in record time.",
+  "renown": "famous",
+  "sire": { "name": "Sharrood" },
+  "dam": { "name": "Pacificus" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-biwa-hayahide",
+      "source": "other",
+      "label": "Wikipedia: Biwa Hayahide",
+      "url": "https://en.wikipedia.org/wiki/Biwa_Hayahide",
+      "verified": false
+    }
+  ]
+}

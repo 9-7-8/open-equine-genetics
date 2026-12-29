@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "dawnglo",
+  "species": "horse",
+  "name": "Dawnglo",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1939,
+  "colour": "palomino",
+  "known_for": "One of the mares that today's cream-coloured Morgans come from.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    },
+    {
+      "id": "morgancolors-doubledilute",
+      "source": "other",
+      "label": "morgancolors.com: doubledilute",
+      "url": "https://www.morgancolors.com/doubledilute.htm",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "id": "royal_blue_boon",
+  "species": "horse",
+  "name": "Royal Blue Boon",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "quarter_horse",
+  "born": 1980,
+  "died": 2011,
+  "colour": "blue roan",
+  "known_for": "Cutting's all-time leading dam. Her clone was the first commercially cloned filly.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "roan": ["Rn", "rn"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"],
+    "roan": ["shown", "assumed"]
+  },
+  "note": "She had red roan foals, so she carried red.",
+  "citations": [
+    {
+      "id": "westernhorseman-granddams",
+      "source": "other",
+      "label": "westernhorseman.com: granddams",
+      "url": "https://westernhorseman.com/ranching/granddams/",
+      "verified": false
+    },
+    {
+      "id": "sallyharrison-p-8219",
+      "source": "other",
+      "label": "sallyharrison.com",
+      "url": "https://www.sallyharrison.com/?p=8219",
+      "verified": false
+    },
+    {
+      "id": "breyerhorses-bet-yer-blue-boons",
+      "source": "other",
+      "label": "breyerhorses.com: bet-yer-blue-boons",
+      "url": "https://www.breyerhorses.com/blogs/famous-horses/bet-yer-blue-boons",
+      "verified": false
+    }
+  ]
+}

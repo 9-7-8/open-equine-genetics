@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "yamanin_zephyr",
+  "species": "horse",
+  "name": "Yamanin Zephyr",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1988,
+  "died": 2017,
+  "colour": "bay",
+  "known_for": "Won the Yasuda Kinen twice, and the 1993 autumn Tenno Sho.",
+  "renown": "famous",
+  "sire": { "name": "Nihon Pillow Winner" },
+  "dam": { "name": "Yamanin Policy" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-yamanin-zephyr",
+      "source": "other",
+      "label": "Wikipedia: Yamanin Zephyr",
+      "url": "https://en.wikipedia.org/wiki/Yamanin_Zephyr",
+      "verified": false
+    }
+  ]
+}

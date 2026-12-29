@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "super_creek",
+  "species": "horse",
+  "name": "Super Creek",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2010,
+  "colour": "bay",
+  "known_for": "Won the 1988 Kikuka Sho and two Tenno Sho races.",
+  "renown": "famous",
+  "sire": { "name": "No Attention" },
+  "dam": { "name": "Nice Day" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-super-creek",
+      "source": "other",
+      "label": "Wikipedia: Super Creek",
+      "url": "https://en.wikipedia.org/wiki/Super_Creek",
+      "verified": false
+    }
+  ]
+}

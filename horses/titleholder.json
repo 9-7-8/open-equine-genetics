@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "titleholder",
+  "species": "horse",
+  "name": "Titleholder",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2018,
+  "colour": "bay",
+  "known_for": "Won the 2021 Kikuka Sho and the 2022 spring Tenno Sho.",
+  "renown": "famous",
+  "sire": { "name": "Duramente", "horse": "duramente" },
+  "dam": { "name": "Mowen" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "One source says bay and the other brown; bay is used here.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-titleholder",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Titleholder",
+      "url": "https://umamusu.wiki/IRL:Titleholder",
+      "verified": false
+    },
+    {
+      "id": "wikipedia-titleholder-horse",
+      "source": "other",
+      "label": "Wikipedia: Titleholder (horse)",
+      "url": "https://en.wikipedia.org/wiki/Titleholder_(horse)",
+      "verified": false
+    }
+  ]
+}

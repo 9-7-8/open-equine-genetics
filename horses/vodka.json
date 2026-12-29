@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "vodka",
+  "species": "horse",
+  "name": "Vodka",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "died": 2019,
+  "colour": "bay",
+  "known_for": "The first filly in 64 years to win the Japanese Derby, in 2007.",
+  "renown": "famous",
+  "sire": { "name": "Tanino Gimlet", "horse": "tanino_gimlet" },
+  "dam": { "name": "Tanino Sister" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-vodka-horse",
+      "source": "other",
+      "label": "Wikipedia: Vodka (horse)",
+      "url": "https://en.wikipedia.org/wiki/Vodka_(horse)",
+      "verified": false
+    }
+  ]
+}

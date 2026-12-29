@@ -1,0 +1,30 @@
+{
+  "format": 1,
+  "id": "khan",
+  "species": "horse",
+  "name": "Khan",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "black",
+  "known_for": "Mulan's black stallion in Disney's Mulan.",
+  "renown": "famous",
+  "work": { "title": "Mulan", "year": 1998, "medium": "film" },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-mulan-1998-film",
+      "source": "other",
+      "label": "Wikipedia: Mulan (1998 film)",
+      "url": "https://en.wikipedia.org/wiki/Mulan_(1998_film)",
+      "verified": false
+    }
+  ]
+}

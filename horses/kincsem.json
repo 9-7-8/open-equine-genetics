@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "kincsem",
+  "species": "horse",
+  "name": "Kincsem",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1874,
+  "died": 1887,
+  "colour": "liver chestnut",
+  "known_for": "Hungarian mare who won all 54 of her races.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S2", "S2"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "The dark shade is sooty here, an abstracted locus, not a known gene.",
+  "citations": [
+    {
+      "id": "wikipedia-kincsem",
+      "source": "other",
+      "label": "Wikipedia: Kincsem",
+      "url": "https://en.wikipedia.org/wiki/Kincsem",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "tamamo_cross",
+  "species": "horse",
+  "name": "Tamamo Cross",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1984,
+  "died": 2003,
+  "colour": "grey",
+  "known_for": "Won both Tenno Sho races in 1988 and was named Horse of the Year.",
+  "renown": "famous",
+  "sire": { "name": "C.B. Cross" },
+  "dam": { "name": "Green Chateau" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-tamamo-cross",
+      "source": "other",
+      "label": "Wikipedia: Tamamo Cross",
+      "url": "https://en.wikipedia.org/wiki/Tamamo_Cross",
+      "verified": false
+    }
+  ]
+}

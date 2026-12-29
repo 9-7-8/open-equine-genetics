@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "mejiro_mcqueen",
+  "species": "horse",
+  "name": "Mejiro McQueen",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2006,
+  "colour": "grey",
+  "known_for": "Won the spring Tenno Sho twice.",
+  "renown": "famous",
+  "sire": { "name": "Mejiro Titan" },
+  "dam": { "name": "Mejiro Aurora" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-mcqueen",
+      "source": "other",
+      "label": "Wikipedia: Mejiro McQueen",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_McQueen",
+      "verified": false
+    }
+  ]
+}

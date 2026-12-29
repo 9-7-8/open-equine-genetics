@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "shinko_windy",
+  "species": "horse",
+  "name": "Shinko Windy",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1993,
+  "died": 2023,
+  "colour": "chestnut",
+  "known_for": "Won the February Stakes in 1997.",
+  "renown": "famous",
+  "sire": { "name": "Doulab" },
+  "dam": { "name": "Rose Commander" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-shinko-windy",
+      "source": "other",
+      "label": "Wikipedia: Shinko Windy",
+      "url": "https://en.wikipedia.org/wiki/Shinko_Windy",
+      "verified": false
+    }
+  ]
+}

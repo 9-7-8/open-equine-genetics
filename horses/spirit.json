@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "spirit",
+  "species": "horse",
+  "name": "Spirit",
+  "aliases": ["Spirit Stallion of the Cimarron"],
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "kiger_mustang",
+  "colour": "buckskin",
+  "known_for": "The Kiger Mustang stallion of DreamWorks' Spirit.",
+  "renown": "famous",
+  "work": { "title": "Spirit: Stallion of the Cimarron", "year": 2002, "medium": "film" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-spirit-stallion-of-the-cimarron",
+      "source": "other",
+      "label": "Wikipedia: Spirit: Stallion of the Cimarron",
+      "url": "https://en.wikipedia.org/wiki/Spirit:_Stallion_of_the_Cimarron",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "marche_lorraine",
+  "species": "horse",
+  "name": "Marche Lorraine",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2016,
+  "colour": "bay",
+  "known_for": "Won the 2021 Breeders' Cup Distaff.",
+  "renown": "famous",
+  "sire": { "name": "Orfevre", "horse": "orfevre" },
+  "dam": { "name": "Vite Marcher" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-marche-lorraine-horse",
+      "source": "other",
+      "label": "Wikipedia: Marche Lorraine (horse)",
+      "url": "https://en.wikipedia.org/wiki/Marche_Lorraine_(horse)",
+      "verified": false
+    }
+  ]
+}

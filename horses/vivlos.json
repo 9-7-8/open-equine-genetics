@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "vivlos",
+  "species": "horse",
+  "name": "Vivlos",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2013,
+  "colour": "black",
+  "known_for": "Won the 2016 Shuka Sho and the 2017 Dubai Turf.",
+  "renown": "famous",
+  "sire": { "name": "Deep Impact" },
+  "dam": { "name": "Halwa Sweet" },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-vivlos",
+      "source": "other",
+      "label": "Wikipedia: Vivlos",
+      "url": "https://en.wikipedia.org/wiki/Vivlos",
+      "verified": false
+    },
+    {
+      "id": "umamusu-wiki-irl-vivlos",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Vivlos",
+      "url": "https://umamusu.wiki/IRL:Vivlos",
+      "verified": false
+    }
+  ]
+}

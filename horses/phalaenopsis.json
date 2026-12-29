@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "phalaenopsis",
+  "species": "horse",
+  "name": "Phalaenopsis",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2016,
+  "colour": "dark bay",
+  "known_for": "Won the 1998 Oka Sho and Shuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Brian's Time" },
+  "dam": { "name": "Catequil" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-phalaenopsis-horse",
+      "source": "other",
+      "label": "Wikipedia: Phalaenopsis (horse)",
+      "url": "https://en.wikipedia.org/wiki/Phalaenopsis_(horse)",
+      "verified": false
+    }
+  ]
+}

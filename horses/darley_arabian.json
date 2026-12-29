@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "darley_arabian",
+  "species": "horse",
+  "name": "Darley Arabian",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "low",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1700,
+  "died": 1730,
+  "dates_approximate": true,
+  "colour": "bay",
+  "known_for": "One of the three founding sires of the Thoroughbred; about 95% of them trace to him in the male line.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-darley-arabian",
+      "source": "other",
+      "label": "Wikipedia: Darley Arabian",
+      "url": "https://en.wikipedia.org/wiki/Darley_Arabian",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "old_granny",
+  "species": "horse",
+  "name": "Old Granny",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "american_cream_draft",
+  "born": 1902,
+  "dates_approximate": true,
+  "colour": "cream, with pink skin and amber eyes",
+  "known_for": "Foundation mare of the American Cream Draft, first noticed at an Iowa sale in 1911.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "champagne": ["Ch", "c"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "champagne": ["breed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["breed", "breed"]
+  },
+  "note": "The breed's \"cream\" is really champagne on chestnut.",
+  "citations": [
+    {
+      "id": "wikipedia-american-cream-draft",
+      "source": "other",
+      "label": "Wikipedia: American Cream Draft",
+      "url": "https://en.wikipedia.org/wiki/American_Cream_Draft",
+      "verified": false
+    }
+  ]
+}

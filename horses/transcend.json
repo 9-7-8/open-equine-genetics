@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "transcend",
+  "species": "horse",
+  "name": "Transcend",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "colour": "bay",
+  "known_for": "The first horse to win the Japan Cup Dirt two years running.",
+  "renown": "famous",
+  "sire": { "name": "Wild Rush" },
+  "dam": { "name": "Cinema Scope" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-transcend-horse",
+      "source": "other",
+      "label": "Wikipedia: Transcend (horse)",
+      "url": "https://en.wikipedia.org/wiki/Transcend_(horse)",
+      "verified": false
+    }
+  ]
+}

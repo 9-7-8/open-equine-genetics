@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "tm_opera_o",
+  "species": "horse",
+  "name": "T.M. Opera O",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1996,
+  "died": 2018,
+  "colour": "chestnut",
+  "known_for": "Won both Tenno Sho races, the Japan Cup and the Arima Kinen in one year, 2000.",
+  "renown": "famous",
+  "sire": { "name": "Opera House" },
+  "dam": { "name": "Once Wed" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-t-m-opera-o",
+      "source": "other",
+      "label": "Wikipedia: T. M. Opera O",
+      "url": "https://en.wikipedia.org/wiki/T._M._Opera_O",
+      "verified": false
+    }
+  ]
+}

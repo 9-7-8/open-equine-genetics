@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "seiun_sky",
+  "species": "horse",
+  "name": "Seiun Sky",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2011,
+  "colour": "grey",
+  "known_for": "Won two legs of the 1998 Japanese Triple Crown.",
+  "renown": "famous",
+  "sire": { "name": "Sheriff's Star" },
+  "dam": { "name": "Sister Mill" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-seiun-sky",
+      "source": "other",
+      "label": "Wikipedia: Seiun Sky",
+      "url": "https://en.wikipedia.org/wiki/Seiun_Sky",
+      "verified": false
+    }
+  ]
+}

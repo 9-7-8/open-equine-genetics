@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "twin_turbo",
+  "species": "horse",
+  "name": "Twin Turbo",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1988,
+  "died": 1998,
+  "colour": "bay",
+  "known_for": "Front-runner who led the 1993 All Comers from start to finish and won by five lengths.",
+  "renown": "famous",
+  "sire": { "name": "Lyra Ridge" },
+  "dam": { "name": "Racing Jean" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-twin-turbo-horse",
+      "source": "other",
+      "label": "Wikipedia: Twin Turbo (horse)",
+      "url": "https://en.wikipedia.org/wiki/Twin_Turbo_(horse)",
+      "verified": false
+    }
+  ]
+}

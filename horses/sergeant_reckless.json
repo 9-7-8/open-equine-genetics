@@ -1,0 +1,34 @@
+{
+  "format": 1,
+  "id": "sergeant_reckless",
+  "species": "horse",
+  "name": "Sergeant Reckless",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "mongolian",
+  "born": 1948,
+  "died": 1968,
+  "dates_approximate": true,
+  "colour": "chestnut",
+  "markings": "blaze, three white stockings",
+  "known_for": "US Marine Corps pack horse in the Korean War who made 51 supply trips alone in one day.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "Described as of Mongolian breeding.",
+  "citations": [
+    {
+      "id": "wikipedia-sergeant-reckless",
+      "source": "other",
+      "label": "Wikipedia: Sergeant Reckless",
+      "url": "https://en.wikipedia.org/wiki/Sergeant_Reckless",
+      "verified": false
+    }
+  ]
+}

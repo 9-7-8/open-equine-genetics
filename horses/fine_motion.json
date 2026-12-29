@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "fine_motion",
+  "species": "horse",
+  "name": "Fine Motion",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1999,
+  "colour": "bay",
+  "known_for": "Won the Shuka Sho and the Queen Elizabeth II Cup in 2002, still unbeaten.",
+  "renown": "famous",
+  "sire": { "name": "Danehill" },
+  "dam": { "name": "Cocotte" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-fine-motion",
+      "source": "other",
+      "label": "Wikipedia: Fine Motion",
+      "url": "https://en.wikipedia.org/wiki/Fine_Motion",
+      "verified": false
+    }
+  ]
+}

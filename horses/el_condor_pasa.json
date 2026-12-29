@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "el_condor_pasa",
+  "species": "horse",
+  "name": "El Condor Pasa",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2002,
+  "colour": "dark bay",
+  "known_for": "Won the 1998 Japan Cup.",
+  "renown": "famous",
+  "sire": { "name": "Kingmambo" },
+  "dam": { "name": "Saddlers Gal" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-el-condor-pasa-horse",
+      "source": "other",
+      "label": "Wikipedia: El Condor Pasa (horse)",
+      "url": "https://en.wikipedia.org/wiki/El_Condor_Pasa_(horse)",
+      "verified": false
+    }
+  ]
+}

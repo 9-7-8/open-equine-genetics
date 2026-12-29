@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "mejiro_ramonu",
+  "species": "horse",
+  "name": "Mejiro Ramonu",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1983,
+  "died": 2005,
+  "colour": "brown, close to black",
+  "known_for": "The first filly to win the Japanese Triple Tiara, in 1986.",
+  "renown": "famous",
+  "sire": { "name": "Mogami" },
+  "dam": { "name": "Mejiro Hiryu" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S2"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-ramonu",
+      "source": "other",
+      "label": "Wikipedia: Mejiro Ramonu",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_Ramonu",
+      "verified": false
+    }
+  ]
+}

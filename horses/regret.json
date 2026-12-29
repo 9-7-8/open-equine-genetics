@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "regret",
+  "species": "horse",
+  "name": "Regret",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1912,
+  "died": 1934,
+  "colour": "chestnut",
+  "known_for": "The first filly to win the Kentucky Derby, in 1915.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-regret-horse",
+      "source": "other",
+      "label": "Wikipedia: Regret (horse)",
+      "url": "https://en.wikipedia.org/wiki/Regret_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "haager",
+  "species": "horse",
+  "name": "Haager",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1950,
+  "colour": "buckskin, registered as dun",
+  "known_for": "Dam of Chingadero, a smoky cream Morgan stallion.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "Her smoky cream son proves that she carried black.",
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    }
+  ]
+}

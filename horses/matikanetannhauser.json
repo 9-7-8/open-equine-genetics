@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "matikanetannhauser",
+  "species": "horse",
+  "name": "Matikanetannhauser",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1989,
+  "died": 2013,
+  "colour": "chestnut",
+  "known_for": "Won the 1993 Diamond Stakes in record time.",
+  "renown": "famous",
+  "sire": { "name": "Northern Taste" },
+  "dam": { "name": "Crippsii" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-matikanetannhauser",
+      "source": "other",
+      "label": "Wikipedia: Matikanetannhauser",
+      "url": "https://en.wikipedia.org/wiki/Matikanetannhauser",
+      "verified": false
+    }
+  ]
+}

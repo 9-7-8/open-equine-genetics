@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "grass_wonder",
+  "species": "horse",
+  "name": "Grass Wonder",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2025,
+  "colour": "chestnut",
+  "known_for": "Won the Arima Kinen in 1998 and again in 1999.",
+  "renown": "famous",
+  "sire": { "name": "Silver Hawk" },
+  "dam": { "name": "Ameriflora" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-grass-wonder",
+      "source": "other",
+      "label": "Wikipedia: Grass Wonder",
+      "url": "https://en.wikipedia.org/wiki/Grass_Wonder",
+      "verified": false
+    }
+  ]
+}

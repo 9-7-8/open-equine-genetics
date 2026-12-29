@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "seeking_the_pearl",
+  "species": "horse",
+  "name": "Seeking the Pearl",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1994,
+  "died": 2005,
+  "colour": "bay",
+  "known_for": "The first Japanese-trained horse to win a top-level race overseas, in 1998.",
+  "renown": "famous",
+  "sire": { "name": "Seeking the Gold" },
+  "dam": { "name": "Page Proof" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-seeking-the-pearl",
+      "source": "other",
+      "label": "Wikipedia: Seeking the Pearl",
+      "url": "https://en.wikipedia.org/wiki/Seeking_the_Pearl",
+      "verified": false
+    }
+  ]
+}

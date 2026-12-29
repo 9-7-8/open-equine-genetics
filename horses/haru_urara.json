@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "haru_urara",
+  "species": "horse",
+  "name": "Haru Urara",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1996,
+  "died": 2025,
+  "colour": "bay",
+  "known_for": "Lost all 113 of her races, and became a national symbol of not giving up.",
+  "renown": "famous",
+  "sire": { "name": "Nippo Teio", "horse": "nippo_teio" },
+  "dam": { "name": "Heroine" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-haru-urara",
+      "source": "other",
+      "label": "Wikipedia: Haru Urara",
+      "url": "https://en.wikipedia.org/wiki/Haru_Urara",
+      "verified": false
+    }
+  ]
+}

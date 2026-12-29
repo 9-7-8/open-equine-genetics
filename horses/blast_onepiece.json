@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "blast_onepiece",
+  "species": "horse",
+  "name": "Blast Onepiece",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2015,
+  "colour": "bay",
+  "known_for": "Won the 2018 Arima Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Harbinger" },
+  "dam": { "name": "Tsurumaru Onepiece" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-blast-onepiece",
+      "source": "other",
+      "label": "Wikipedia: Blast Onepiece",
+      "url": "https://en.wikipedia.org/wiki/Blast_Onepiece",
+      "verified": false
+    }
+  ]
+}

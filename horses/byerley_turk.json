@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "byerley_turk",
+  "species": "horse",
+  "name": "Byerley Turk",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "low",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1680,
+  "died": 1703,
+  "dates_approximate": true,
+  "colour": "dark brown or black",
+  "known_for": "One of the three founding sires of the Thoroughbred.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "The records allow brown or black; black is the choice made here.",
+  "citations": [
+    {
+      "id": "wikipedia-byerley-turk",
+      "source": "other",
+      "label": "Wikipedia: Byerley Turk",
+      "url": "https://en.wikipedia.org/wiki/Byerley_Turk",
+      "verified": false
+    }
+  ]
+}

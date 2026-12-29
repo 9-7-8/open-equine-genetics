@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "skowronek",
+  "species": "horse",
+  "name": "Skowronek",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1909,
+  "died": 1930,
+  "dates_approximate": true,
+  "colour": "grey",
+  "known_for": "Foundation stallion of the Crabbet Arabian Stud.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour he was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-skowronek-horse",
+      "source": "other",
+      "label": "Wikipedia: Skowronek (horse)",
+      "url": "https://en.wikipedia.org/wiki/Skowronek_(horse)",
+      "verified": false
+    }
+  ]
+}

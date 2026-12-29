@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "poco_bueno",
+  "species": "horse",
+  "name": "Poco Bueno",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1944,
+  "died": 1969,
+  "colour": "solid brown",
+  "known_for": "Quarter Horse sire whose line is linked to the skin disease HERDA.",
+  "renown": "famous",
+  "sire": { "horse": "king_p_234", "name": "King P-234" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "ppib": ["herda", "N"],
+    "sooty": ["S2", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "ppib": ["family", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay and brown have no accepted gene of their own, so the darkness here is sooty, an abstracted locus. HERDA needs two copies to do harm. Leave out ppib for a herd without it.",
+  "citations": [
+    {
+      "id": "wikipedia-poco-bueno",
+      "source": "other",
+      "label": "Wikipedia: Poco Bueno",
+      "url": "https://en.wikipedia.org/wiki/Poco_Bueno",
+      "verified": false
+    }
+  ]
+}

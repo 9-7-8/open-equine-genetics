@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "tsurumaru_tsuyoshi",
+  "species": "horse",
+  "name": "Tsurumaru Tsuyoshi",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1995,
+  "died": 2026,
+  "colour": "dark bay",
+  "known_for": "Beat Special Week in the 1999 Kyoto Daishoten.",
+  "renown": "famous",
+  "sire": { "name": "Symboli Rudolf", "horse": "symboli_rudolf" },
+  "dam": { "name": "Sweet Cielo" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-tsurumaru-tsuyoshi",
+      "source": "other",
+      "label": "Wikipedia: Tsurumaru Tsuyoshi",
+      "url": "https://en.wikipedia.org/wiki/Tsurumaru_Tsuyoshi",
+      "verified": false
+    }
+  ]
+}

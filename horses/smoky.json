@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "smoky",
+  "species": "horse",
+  "name": "Smoky",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "mouse-coloured",
+  "known_for": "The mouse-coloured cow pony of Will James's Newbery winner.",
+  "renown": "famous",
+  "work": {
+    "title": "Smoky the Cowhorse",
+    "creator": "Will James",
+    "year": 1926,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["a", "a"], "dun": ["D", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "assumed"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-smoky-the-cowhorse",
+      "source": "other",
+      "label": "Wikipedia: Smoky the Cowhorse",
+      "url": "https://en.wikipedia.org/wiki/Smoky_the_Cowhorse",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "royce_and_royce",
+  "species": "horse",
+  "name": "Royce and Royce",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1990,
+  "died": 1996,
+  "colour": "bay",
+  "known_for": "Often placed in the biggest races without ever winning one.",
+  "renown": "famous",
+  "sire": { "name": "Tony Bin", "horse": "tony_bin" },
+  "dam": { "name": "That's My Pal" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-royce-and-royce",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Royce and Royce",
+      "url": "https://umamusu.wiki/IRL:Royce_and_Royce",
+      "verified": false
+    }
+  ]
+}

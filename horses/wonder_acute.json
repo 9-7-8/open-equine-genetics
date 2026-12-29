@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "wonder_acute",
+  "species": "horse",
+  "name": "Wonder Acute",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "colour": "bay",
+  "known_for": "Still won at the top level at nine, in the 2015 Kashiwa Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Charismatic" },
+  "dam": { "name": "Wonder Heritage" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-wonder-acute",
+      "source": "other",
+      "label": "Wikipedia: Wonder Acute",
+      "url": "https://en.wikipedia.org/wiki/Wonder_Acute",
+      "verified": false
+    }
+  ]
+}

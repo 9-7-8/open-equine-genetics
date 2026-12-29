@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "pendleton_buck_missy",
+  "species": "horse",
+  "name": "Pendleton Buck Missy",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1964,
+  "colour": "smoky grulla",
+  "known_for": "The only proven source of dun in Morgans: every dun Morgan comes from her.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["D", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "assumed"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "Dun and one cream copy on black.",
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    },
+    {
+      "id": "morgancolors-dun",
+      "source": "other",
+      "label": "morgancolors.com: dun",
+      "url": "https://morgancolors.com/dun.htm",
+      "verified": false
+    }
+  ]
+}

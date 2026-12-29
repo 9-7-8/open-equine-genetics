@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "twin_bee",
+  "species": "horse",
+  "name": "Twin Bee",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "colour": "chestnut",
+  "known_for": "Ran 45 times between 1987 and 1990, with 10 wins and 11 seconds.",
+  "renown": "famous",
+  "sire": { "name": "Nice Dancer" },
+  "dam": { "name": "Hiraku Ryu" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-twin-bee",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Twin Bee",
+      "url": "https://umamusu.wiki/IRL:Twin_Bee",
+      "verified": false
+    }
+  ]
+}

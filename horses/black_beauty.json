@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "black_beauty",
+  "species": "horse",
+  "name": "Black Beauty",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "black",
+  "markings": "white star, one white foot",
+  "known_for": "The horse who tells his own story in Anna Sewell's novel.",
+  "renown": "famous",
+  "work": {
+    "title": "Black Beauty",
+    "creator": "Anna Sewell",
+    "year": 1877,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-black-beauty",
+      "source": "other",
+      "label": "Wikipedia: Black Beauty",
+      "url": "https://en.wikipedia.org/wiki/Black_Beauty",
+      "verified": false
+    }
+  ]
+}

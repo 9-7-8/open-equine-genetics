@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "king_p_234",
+  "species": "horse",
+  "name": "King P-234",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "quarter_horse",
+  "born": 1932,
+  "died": 1958,
+  "colour": "bay",
+  "known_for": "One of the sires who shaped the Quarter Horse in its first years.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["assumed", "assumed"]
+  },
+  "note": "His brown son Poco Bueno got some of his darkness here, in a sooty copy too faint to name. Sooty is an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-king-horse",
+      "source": "other",
+      "label": "Wikipedia: King (horse)",
+      "url": "https://en.wikipedia.org/wiki/King_(horse)",
+      "verified": false
+    }
+  ]
+}

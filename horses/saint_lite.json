@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "saint_lite",
+  "species": "horse",
+  "name": "Saint Lite",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1938,
+  "died": 1965,
+  "colour": "dark bay",
+  "known_for": "The first winner of the Japanese Triple Crown, in 1941.",
+  "renown": "famous",
+  "sire": { "name": "Diolite" },
+  "dam": { "name": "Flippancy" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-st-lite",
+      "source": "other",
+      "label": "Wikipedia: St Lite",
+      "url": "https://en.wikipedia.org/wiki/St_Lite",
+      "verified": false
+    }
+  ]
+}

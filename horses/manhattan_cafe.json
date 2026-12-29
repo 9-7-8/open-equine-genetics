@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "manhattan_cafe",
+  "species": "horse",
+  "name": "Manhattan Cafe",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1998,
+  "died": 2015,
+  "colour": "brown, close to black",
+  "known_for": "Won the Kikuka Sho and the Arima Kinen in 2001.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Subtle Change" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Brown has no accepted gene in the database, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-manhattan-cafe",
+      "source": "other",
+      "label": "Wikipedia: Manhattan Cafe",
+      "url": "https://en.wikipedia.org/wiki/Manhattan_Cafe",
+      "verified": false
+    }
+  ]
+}

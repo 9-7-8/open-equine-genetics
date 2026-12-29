@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "nakayama_festa",
+  "species": "horse",
+  "name": "Nakayama Festa",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "died": 2026,
+  "colour": "bay",
+  "known_for": "Came second in the 2010 Prix de l'Arc de Triomphe.",
+  "renown": "famous",
+  "sire": { "name": "Stay Gold", "horse": "stay_gold" },
+  "dam": { "name": "Dear Wink" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-nakayama-festa",
+      "source": "other",
+      "label": "Wikipedia: Nakayama Festa",
+      "url": "https://en.wikipedia.org/wiki/Nakayama_Festa",
+      "verified": false
+    }
+  ]
+}

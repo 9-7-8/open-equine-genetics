@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "air_groove",
+  "species": "horse",
+  "name": "Air Groove",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1993,
+  "died": 2013,
+  "colour": "bay",
+  "known_for": "Won the autumn Tenno Sho in 1997 and was named Horse of the Year.",
+  "renown": "famous",
+  "sire": { "name": "Tony Bin", "horse": "tony_bin" },
+  "dam": { "name": "Dyna Carle" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-air-groove",
+      "source": "other",
+      "label": "Wikipedia: Air Groove",
+      "url": "https://en.wikipedia.org/wiki/Air_Groove",
+      "verified": false
+    }
+  ]
+}

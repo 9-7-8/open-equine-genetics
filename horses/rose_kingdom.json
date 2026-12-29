@@ -1,0 +1,46 @@
+{
+  "format": 1,
+  "id": "rose_kingdom",
+  "species": "horse",
+  "name": "Rose Kingdom",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2007,
+  "colour": "dark bay",
+  "known_for": "Was given the 2010 Japan Cup after Buena Vista was disqualified.",
+  "renown": "famous",
+  "sire": { "name": "King Kamehameha" },
+  "dam": { "name": "Rosebud" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus. One source says dark bay and the other bay; dark bay is used here.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-rose-kingdom",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Rose Kingdom",
+      "url": "https://umamusu.wiki/IRL:Rose_Kingdom",
+      "verified": false
+    },
+    {
+      "id": "wikipedia-rose-kingdom",
+      "source": "other",
+      "label": "Wikipedia: Rose Kingdom",
+      "url": "https://en.wikipedia.org/wiki/Rose_Kingdom",
+      "verified": false
+    }
+  ]
+}

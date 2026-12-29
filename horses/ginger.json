@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "ginger",
+  "species": "horse",
+  "name": "Ginger",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "colour": "chestnut",
+  "known_for": "Black Beauty's friend, a tall chestnut mare.",
+  "renown": "famous",
+  "work": {
+    "title": "Black Beauty",
+    "creator": "Anna Sewell",
+    "year": 1877,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-black-beauty",
+      "source": "other",
+      "label": "Wikipedia: Black Beauty",
+      "url": "https://en.wikipedia.org/wiki/Black_Beauty",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "zenyatta",
+  "species": "horse",
+  "name": "Zenyatta",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "colour": "dark bay or brown",
+  "known_for": "Won 19 of 20 races, and was the first mare to win the Breeders' Cup Classic.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay and brown have no accepted gene of their own, so the darkness here is sooty, an abstracted locus. No death date is given in the source.",
+  "citations": [
+    {
+      "id": "wikipedia-zenyatta",
+      "source": "other",
+      "label": "Wikipedia: Zenyatta",
+      "url": "https://en.wikipedia.org/wiki/Zenyatta",
+      "verified": false
+    }
+  ]
+}

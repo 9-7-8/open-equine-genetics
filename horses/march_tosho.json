@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "march_tosho",
+  "species": "horse",
+  "name": "March Tosho",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "colour": "grey",
+  "known_for": "The only horse who beat Oguri Cap at Kasamatsu.",
+  "renown": "famous",
+  "sire": { "name": "Press Toko" },
+  "dam": { "name": "March Fast" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "The colour the foal was born is not in the source; bay is assumed.",
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-march-tosho",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:March Tosho",
+      "url": "https://umamusu.wiki/IRL:March_Tosho",
+      "verified": false
+    }
+  ]
+}

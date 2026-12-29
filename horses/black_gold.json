@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "black_gold",
+  "species": "horse",
+  "name": "Black Gold",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1921,
+  "died": 1928,
+  "colour": "black",
+  "known_for": "Won the 1924 Kentucky Derby, and was the first to win the Derbies of four states.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-black-gold-horse",
+      "source": "other",
+      "label": "Wikipedia: Black Gold (horse)",
+      "url": "https://en.wikipedia.org/wiki/Black_Gold_(horse)",
+      "verified": false
+    }
+  ]
+}

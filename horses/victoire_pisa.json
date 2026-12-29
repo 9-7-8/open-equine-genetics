@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "victoire_pisa",
+  "species": "horse",
+  "name": "Victoire Pisa",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2007,
+  "colour": "dark bay",
+  "known_for": "The first Japanese-trained winner of the Dubai World Cup, in 2011.",
+  "renown": "famous",
+  "sire": { "name": "Neo Universe", "horse": "neo_universe" },
+  "dam": { "name": "Whitewater Affair" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-victoire-pisa",
+      "source": "other",
+      "label": "Wikipedia: Victoire Pisa",
+      "url": "https://en.wikipedia.org/wiki/Victoire_Pisa",
+      "verified": false
+    }
+  ]
+}

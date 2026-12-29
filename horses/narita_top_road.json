@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "narita_top_road",
+  "species": "horse",
+  "name": "Narita Top Road",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1996,
+  "died": 2005,
+  "colour": "chestnut",
+  "known_for": "Won the 1999 Kikuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Soccer Boy", "horse": "soccer_boy" },
+  "dam": { "name": "Floral Magic" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-narita-top-road",
+      "source": "other",
+      "label": "Wikipedia: Narita Top Road",
+      "url": "https://en.wikipedia.org/wiki/Narita_Top_Road",
+      "verified": false
+    }
+  ]
+}

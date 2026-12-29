@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "ks_miracle",
+  "species": "horse",
+  "name": "K.S. Miracle",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1988,
+  "died": 1991,
+  "colour": "bay",
+  "known_for": "Set a track record in the 1991 Swan Stakes, months before a fatal injury.",
+  "renown": "famous",
+  "sire": { "name": "Stutz Blackhawk" },
+  "dam": { "name": "Lady Bend Fager" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "sports-1988107943",
+      "source": "other",
+      "label": "sports.yahoo.co.jp: 1988107943",
+      "url": "https://sports.yahoo.co.jp/keiba/directory/horse/1988107943/",
+      "verified": false
+    },
+    {
+      "id": "ja",
+      "source": "other",
+      "label": "Wikipedia: ケイエスミラクル",
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%B1%E3%82%A4%E3%82%A8%E3%82%B9%E3%83%9F%E3%83%A9%E3%82%AF%E3%83%AB",
+      "verified": false
+    }
+  ]
+}

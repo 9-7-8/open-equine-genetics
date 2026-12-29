@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "chingadero",
+  "species": "horse",
+  "name": "Chingadero",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 1953,
+  "colour": "smoky cream",
+  "known_for": "Early Morgan with two cream copies, who sired many smoky blacks.",
+  "renown": "colour_history",
+  "dam": { "horse": "haager", "name": "Haager" },
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "Cr"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    }
+  ]
+}

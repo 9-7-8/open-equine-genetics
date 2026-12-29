@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "nippo_teio",
+  "species": "horse",
+  "name": "Nippo Teio",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1983,
+  "died": 2016,
+  "colour": "bay",
+  "known_for": "Won the autumn Tenno Sho and the Mile Championship in 1987.",
+  "renown": "famous",
+  "sire": { "name": "Lypheor" },
+  "dam": { "name": "Chiyoda Masako" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "netkeiba-1983102584",
+      "source": "other",
+      "label": "db.netkeiba.com: 1983102584",
+      "url": "https://db.netkeiba.com/horse/ped/1983102584/",
+      "verified": false
+    },
+    {
+      "id": "umamusu-wiki-irl-nippo-teio",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Nippo Teio",
+      "url": "https://umamusu.wiki/IRL:Nippo_Teio",
+      "verified": false
+    }
+  ]
+}

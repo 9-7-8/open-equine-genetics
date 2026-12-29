@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "mayano_top_gun",
+  "species": "horse",
+  "name": "Mayano Top Gun",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1992,
+  "died": 2019,
+  "colour": "chestnut",
+  "known_for": "Won four top-level races, and was Japanese Horse of the Year in 1995.",
+  "renown": "famous",
+  "sire": { "name": "Brian's Time" },
+  "dam": { "name": "Alp Me Please" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-mayano-top-gun",
+      "source": "other",
+      "label": "Wikipedia: Mayano Top Gun",
+      "url": "https://en.wikipedia.org/wiki/Mayano_Top_Gun",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "gold_city",
+  "species": "horse",
+  "name": "Gold City",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1984,
+  "died": 1990,
+  "colour": "chestnut",
+  "known_for": "Won the 1986 Hanshin Sansai Stakes, and was champion two-year-old colt.",
+  "renown": "famous",
+  "sire": { "name": "Viceregal" },
+  "dam": { "name": "Italian City" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-gold-city-horse",
+      "source": "other",
+      "label": "Wikipedia: Gold City (horse)",
+      "url": "https://en.wikipedia.org/wiki/Gold_City_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "frankel",
+  "species": "horse",
+  "name": "Frankel",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2008,
+  "colour": "bay",
+  "known_for": "Unbeaten in 14 races, 2010 to 2012; rated the best racehorse of his time.",
+  "renown": "famous",
+  "sire": { "name": "Galileo" },
+  "dam": { "name": "Kind" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-frankel-horse",
+      "source": "other",
+      "label": "Wikipedia: Frankel (horse)",
+      "url": "https://en.wikipedia.org/wiki/Frankel_(horse)",
+      "verified": false
+    }
+  ]
+}

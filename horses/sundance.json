@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "sundance",
+  "species": "horse",
+  "name": "Sundance",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "appaloosa",
+  "born": 1933,
+  "colour": "leopard",
+  "known_for": "Founder of a well-known leopard family in the Appaloosa.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "leopard": ["LP", "lp"],
+    "patn1": ["PATN1", "n"],
+    "patn2": ["n", "n"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "assumed"],
+    "leopard": ["shown", "assumed"],
+    "patn1": ["shown", "assumed"],
+    "patn2": ["shown", "shown"]
+  },
+  "note": "The base colour is not in the source; chestnut is assumed.",
+  "citations": [
+    {
+      "id": "sub-sundance",
+      "source": "other",
+      "label": "sub.appaloosa.com: sundance",
+      "url": "https://sub.appaloosa.com/association/hof/sundance.htm",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "smart_falcon",
+  "species": "horse",
+  "name": "Smart Falcon",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2005,
+  "colour": "chestnut",
+  "known_for": "Dirt champion who won the Tokyo Daishoten in 2010 and 2011.",
+  "renown": "famous",
+  "sire": { "name": "Gold Allure" },
+  "dam": { "name": "Keishu Herb" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-smart-falcon",
+      "source": "other",
+      "label": "Wikipedia: Smart Falcon",
+      "url": "https://en.wikipedia.org/wiki/Smart_Falcon",
+      "verified": false
+    }
+  ]
+}

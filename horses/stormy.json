@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "stormy",
+  "species": "horse",
+  "name": "Stormy",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "chincoteague_pony",
+  "born": 1962,
+  "died": 1993,
+  "colour": "chestnut pinto",
+  "known_for": "Misty's foal, born around the great storm of 1962.",
+  "renown": "famous",
+  "dam": { "horse": "misty", "name": "Misty" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "matp": ["N", "N"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "matp": ["shown", "shown"],
+    "tobiano": ["assumed", "assumed"]
+  },
+  "note": "Tobiano is assumed from \"pinto\".",
+  "citations": [
+    {
+      "id": "wikipedia-misty-of-chincoteague-horse",
+      "source": "other",
+      "label": "Wikipedia: Misty of Chincoteague (horse)",
+      "url": "https://en.wikipedia.org/wiki/Misty_of_Chincoteague_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sakura_chitose_o",
+  "species": "horse",
+  "name": "Sakura Chitose O",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1990,
+  "died": 2014,
+  "colour": "bay",
+  "known_for": "Won the 1995 autumn Tenno Sho by a nose.",
+  "renown": "famous",
+  "sire": { "name": "Tony Bin", "horse": "tony_bin" },
+  "dam": { "name": "Sakura Clear" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-sakura-chitose-o",
+      "source": "other",
+      "label": "Wikipedia: Sakura Chitose O",
+      "url": "https://en.wikipedia.org/wiki/Sakura_Chitose_O",
+      "verified": false
+    }
+  ]
+}

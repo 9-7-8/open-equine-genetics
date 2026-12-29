@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "phar_lap",
+  "species": "horse",
+  "name": "Phar Lap",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "gelding": true,
+  "breed": "thoroughbred",
+  "born": 1926,
+  "died": 1932,
+  "colour": "chestnut",
+  "known_for": "The New Zealand-born champion who won the Melbourne Cup and died young and mysteriously in California.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-phar-lap",
+      "source": "other",
+      "label": "Wikipedia: Phar Lap",
+      "url": "https://en.wikipedia.org/wiki/Phar_Lap",
+      "verified": false
+    }
+  ]
+}

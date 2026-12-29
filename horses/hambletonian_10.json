@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "hambletonian_10",
+  "species": "horse",
+  "name": "Hambletonian 10",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "standardbred",
+  "born": 1849,
+  "died": 1876,
+  "colour": "bay",
+  "known_for": "Founding sire of the Standardbred: nearly all of them in North America trace to him.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-hambletonian-10",
+      "source": "other",
+      "label": "Wikipedia: Hambletonian 10",
+      "url": "https://en.wikipedia.org/wiki/Hambletonian_10",
+      "verified": false
+    }
+  ]
+}

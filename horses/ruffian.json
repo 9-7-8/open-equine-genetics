@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "ruffian",
+  "species": "horse",
+  "name": "Ruffian",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1972,
+  "died": 1975,
+  "colour": "dark bay",
+  "known_for": "Won her first ten races and was champion filly at two and three.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S2", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay and brown have no accepted gene of their own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-ruffian-horse",
+      "source": "other",
+      "label": "Wikipedia: Ruffian (horse)",
+      "url": "https://en.wikipedia.org/wiki/Ruffian_(horse)",
+      "verified": false
+    }
+  ]
+}

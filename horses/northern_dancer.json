@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "northern_dancer",
+  "species": "horse",
+  "name": "Northern Dancer",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1961,
+  "died": 1990,
+  "colour": "bay",
+  "known_for": "Won the 1964 Kentucky Derby and became the most influential sire of the century.",
+  "renown": "famous",
+  "sire": { "name": "Nearctic" },
+  "dam": { "name": "Natalma" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-northern-dancer",
+      "source": "other",
+      "label": "Wikipedia: Northern Dancer",
+      "url": "https://en.wikipedia.org/wiki/Northern_Dancer",
+      "verified": false
+    }
+  ]
+}

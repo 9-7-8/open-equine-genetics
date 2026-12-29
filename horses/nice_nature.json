@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "nice_nature",
+  "species": "horse",
+  "name": "Nice Nature",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1988,
+  "died": 2023,
+  "colour": "bay",
+  "known_for": "Loved for coming third in the Arima Kinen year after year.",
+  "renown": "famous",
+  "sire": { "name": "Nice Dancer" },
+  "dam": { "name": "Urakawa Miyuki" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-nice-nature",
+      "source": "other",
+      "label": "Wikipedia: Nice Nature",
+      "url": "https://en.wikipedia.org/wiki/Nice_Nature",
+      "verified": false
+    }
+  ]
+}

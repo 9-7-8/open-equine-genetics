@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "black_jack",
+  "species": "horse",
+  "name": "Black Jack",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "gelding": true,
+  "born": 1947,
+  "died": 1976,
+  "colour": "black",
+  "known_for": "The riderless horse at more than 1,000 US military funerals.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "Morgan and Quarter Horse cross.",
+  "citations": [
+    {
+      "id": "wikipedia-black-jack-horse",
+      "source": "other",
+      "label": "Wikipedia: Black Jack (horse)",
+      "url": "https://en.wikipedia.org/wiki/Black_Jack_(horse)",
+      "verified": false
+    }
+  ]
+}

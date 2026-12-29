@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "mejiro_dober",
+  "species": "horse",
+  "name": "Mejiro Dober",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1994,
+  "colour": "bay",
+  "known_for": "Won five top-level races, the Japanese Oaks among them.",
+  "renown": "famous",
+  "sire": { "name": "Mejiro Ryan", "horse": "mejiro_ryan" },
+  "dam": { "name": "Mejiro Beauty" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-dober",
+      "source": "other",
+      "label": "Wikipedia: Mejiro Dober",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_Dober",
+      "verified": false
+    }
+  ]
+}

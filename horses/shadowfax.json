@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "shadowfax",
+  "species": "horse",
+  "name": "Shadowfax",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "grey",
+  "known_for": "Lord of the Mearas, Gandalf's silver-grey horse.",
+  "renown": "famous",
+  "work": {
+    "title": "The Lord of the Rings",
+    "creator": "J. R. R. Tolkien",
+    "year": 1954,
+    "medium": "book"
+  },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-shadowfax",
+      "source": "other",
+      "label": "Wikipedia: Shadowfax",
+      "url": "https://en.wikipedia.org/wiki/Shadowfax",
+      "verified": false
+    }
+  ]
+}

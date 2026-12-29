@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "soccer_boy",
+  "species": "horse",
+  "name": "Soccer Boy",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2011,
+  "colour": "dark chestnut",
+  "known_for": "Won the 1988 Mile Championship.",
+  "renown": "famous",
+  "sire": { "name": "Dictus" },
+  "dam": { "name": "Dyna Sash" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "The dark shade is sooty here, an abstracted locus.",
+  "citations": [
+    {
+      "id": "ja",
+      "source": "other",
+      "label": "Wikipedia: サッカーボーイ",
+      "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%83%E3%82%AB%E3%83%BC%E3%83%9C%E3%83%BC%E3%82%A4",
+      "verified": false
+    }
+  ]
+}

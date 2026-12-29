@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "casino_drive",
+  "species": "horse",
+  "name": "Casino Drive",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2005,
+  "died": 2019,
+  "colour": "chestnut",
+  "known_for": "Won the 2008 Peter Pan Stakes in New York by almost six lengths.",
+  "renown": "famous",
+  "sire": { "name": "Mineshaft" },
+  "dam": { "name": "Better Than Honour" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-casino-drive",
+      "source": "other",
+      "label": "Wikipedia: Casino Drive",
+      "url": "https://en.wikipedia.org/wiki/Casino_Drive",
+      "verified": false
+    }
+  ]
+}

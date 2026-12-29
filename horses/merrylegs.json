@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "id": "merrylegs",
+  "species": "horse",
+  "name": "Merrylegs",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "grey",
+  "known_for": "The little grey pony the children ride in Black Beauty.",
+  "renown": "famous",
+  "work": {
+    "title": "Black Beauty",
+    "creator": "Anna Sewell",
+    "year": 1877,
+    "medium": "book"
+  },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "e"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "grey": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-black-beauty",
+      "source": "other",
+      "label": "Wikipedia: Black Beauty",
+      "url": "https://en.wikipedia.org/wiki/Black_Beauty",
+      "verified": false
+    }
+  ]
+}

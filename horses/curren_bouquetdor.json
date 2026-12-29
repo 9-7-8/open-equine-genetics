@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "curren_bouquetdor",
+  "species": "horse",
+  "name": "Curren Bouquetd'or",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2016,
+  "colour": "bay",
+  "known_for": "Came second in three top-level races in 2019, the Japan Cup among them.",
+  "renown": "famous",
+  "sire": { "name": "Deep Impact" },
+  "dam": { "name": "Solaria" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "umamusu-wiki-irl-curren-bouquetd-or",
+      "source": "other",
+      "label": "umamusu.wiki: IRL:Curren Bouquetd'or",
+      "url": "https://umamusu.wiki/IRL:Curren_Bouquetd%27or",
+      "verified": false
+    }
+  ]
+}

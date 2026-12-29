@@ -1,0 +1,43 @@
+{
+  "format": 1,
+  "id": "red_eagles_peacock",
+  "species": "horse",
+  "name": "Red Eagle's Peacock",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "appaloosa",
+  "born": 1953,
+  "colour": "dark bay with a blanket",
+  "known_for": "1956 national champion, whose picture was long used as the model Appaloosa.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "leopard": ["LP", "lp"],
+    "patn1": ["n", "n"],
+    "patn2": ["PATN2", "n"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "leopard": ["shown", "assumed"],
+    "patn1": ["shown", "shown"],
+    "patn2": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "The second pattern gene, PATN2, is an abstracted locus. So is sooty, used here for his dark bay.",
+  "citations": [
+    {
+      "id": "sub-redeagles",
+      "source": "other",
+      "label": "sub.appaloosa.com: redeagles",
+      "url": "https://sub.appaloosa.com/association/hof/redeagles.htm",
+      "verified": false
+    }
+  ]
+}

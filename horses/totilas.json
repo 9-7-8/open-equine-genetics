@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "totilas",
+  "species": "horse",
+  "name": "Totilas",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "born": 2000,
+  "died": 2020,
+  "colour": "black",
+  "known_for": "Dutch dressage stallion who set world-record scores and won three titles at the 2010 World Equestrian Games.",
+  "renown": "famous",
+  "sire": { "name": "Gribaldi" },
+  "dam": { "name": "Lominka" },
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A Dutch Warmblood (KWPN), a breed not in breeds/.",
+  "citations": [
+    {
+      "id": "wikipedia-totilas",
+      "source": "other",
+      "label": "Wikipedia: Totilas",
+      "url": "https://en.wikipedia.org/wiki/Totilas",
+      "verified": false
+    }
+  ]
+}

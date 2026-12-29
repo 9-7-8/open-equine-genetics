@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "daiwa_scarlet",
+  "species": "horse",
+  "name": "Daiwa Scarlet",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2004,
+  "colour": "chestnut",
+  "known_for": "The first mare in 37 years to win the Arima Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Agnes Tachyon", "horse": "agnes_tachyon" },
+  "dam": { "name": "Scarlet Bouquet" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-daiwa-scarlet",
+      "source": "other",
+      "label": "Wikipedia: Daiwa Scarlet",
+      "url": "https://en.wikipedia.org/wiki/Daiwa_Scarlet",
+      "verified": false
+    }
+  ]
+}

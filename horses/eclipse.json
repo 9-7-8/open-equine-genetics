@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "eclipse",
+  "species": "horse",
+  "name": "Eclipse",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1764,
+  "died": 1789,
+  "colour": "bright chestnut",
+  "markings": "narrow blaze, white stocking on the right hind leg",
+  "known_for": "Never beaten in 18 races, and an ancestor of most Thoroughbreds alive today.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-eclipse-horse",
+      "source": "other",
+      "label": "Wikipedia: Eclipse (horse)",
+      "url": "https://en.wikipedia.org/wiki/Eclipse_(horse)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "id": "painted_joe",
+  "species": "horse",
+  "name": "Painted Joe",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "american_paint",
+  "colour": "black tobiano",
+  "known_for": "One of the top sprinters of his day, who won all three match races against Grey Badger II.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "tobiano": ["To", "to"]
+  },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "tobiano": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "horseillustrated-amp",
+      "source": "other",
+      "label": "horseillustrated.com: amp",
+      "url": "https://horseillustrated.com/horse-breeds-apha-painted-joe/amp",
+      "verified": false
+    }
+  ]
+}

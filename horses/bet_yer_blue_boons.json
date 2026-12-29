@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "bet_yer_blue_boons",
+  "species": "horse",
+  "name": "Bet Yer Blue Boons",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "quarter_horse",
+  "born": 1990,
+  "died": 2019,
+  "colour": "red roan",
+  "known_for": "Scored a record 233 at the 1999 cutting finals.",
+  "renown": "famous",
+  "dam": { "horse": "royal_blue_boon", "name": "Royal Blue Boon" },
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "roan": ["Rn", "rn"]
+  },
+  "basis": {
+    "agouti": ["assumed", "family"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "roan": ["shown", "family"]
+  },
+  "note": "Her sire was chestnut, so she had one roan copy.",
+  "citations": [
+    {
+      "id": "breyerhorses-bet-yer-blue-boons",
+      "source": "other",
+      "label": "breyerhorses.com: bet-yer-blue-boons",
+      "url": "https://www.breyerhorses.com/blogs/famous-horses/bet-yer-blue-boons",
+      "verified": false
+    }
+  ]
+}

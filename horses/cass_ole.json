@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "cass_ole",
+  "species": "horse",
+  "name": "Cass Ole",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "arabian",
+  "born": 1969,
+  "died": 1993,
+  "colour": "black",
+  "markings": "star and white pasterns, dyed black for the film",
+  "known_for": "Played the Black in the film The Black Stallion.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-cass-ole",
+      "source": "other",
+      "label": "Wikipedia: Cass Ole",
+      "url": "https://en.wikipedia.org/wiki/Cass_Ole",
+      "verified": false
+    }
+  ]
+}

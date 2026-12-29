@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "bamboo_memory",
+  "species": "horse",
+  "name": "Bamboo Memory",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2014,
+  "colour": "chestnut",
+  "known_for": "Won the 1990 Sprinters Stakes in record time.",
+  "renown": "famous",
+  "sire": { "name": "Morning Frolic" },
+  "dam": { "name": "Madonna Bamboo" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-bamboo-memory",
+      "source": "other",
+      "label": "Wikipedia: Bamboo Memory",
+      "url": "https://en.wikipedia.org/wiki/Bamboo_Memory",
+      "verified": false
+    }
+  ]
+}

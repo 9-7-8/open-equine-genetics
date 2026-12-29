@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "win_marilyn",
+  "species": "horse",
+  "name": "Win Marilyn",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2017,
+  "colour": "chestnut",
+  "known_for": "Won the 2022 Hong Kong Vase.",
+  "renown": "famous",
+  "sire": { "name": "Screen Hero" },
+  "dam": { "name": "Cosmo Cielo" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-win-marilyn",
+      "source": "other",
+      "label": "Wikipedia: Win Marilyn",
+      "url": "https://en.wikipedia.org/wiki/Win_Marilyn",
+      "verified": false
+    }
+  ]
+}

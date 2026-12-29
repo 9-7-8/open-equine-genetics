@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "marvelous_sunday",
+  "species": "horse",
+  "name": "Marvelous Sunday",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1992,
+  "died": 2016,
+  "colour": "dark chestnut",
+  "known_for": "Won the 1997 Takarazuka Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Momiji Dancer" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "The dark shade is sooty here, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-marvelous-sunday",
+      "source": "other",
+      "label": "Wikipedia: Marvelous Sunday",
+      "url": "https://en.wikipedia.org/wiki/Marvelous_Sunday",
+      "verified": false
+    }
+  ]
+}

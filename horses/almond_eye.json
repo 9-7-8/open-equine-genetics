@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "almond_eye",
+  "species": "horse",
+  "name": "Almond Eye",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2015,
+  "colour": "bay",
+  "known_for": "Won the 2018 Triple Tiara, and nine top-level races in all.",
+  "renown": "famous",
+  "sire": { "name": "Lord Kanaloa" },
+  "dam": { "name": "Fusaichi Pandora", "horse": "fusaichi_pandora" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-almond-eye",
+      "source": "other",
+      "label": "Wikipedia: Almond Eye",
+      "url": "https://en.wikipedia.org/wiki/Almond_Eye",
+      "verified": false
+    }
+  ]
+}

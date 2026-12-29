@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "foxton_smokey_dawn",
+  "species": "horse",
+  "name": "Foxton Smokey Dawn",
+  "layer": "tested",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "morgan",
+  "born": 1990,
+  "died": 2016,
+  "colour": "black silver",
+  "known_for": "Silver mare whose black base was confirmed by DNA test.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["a", "a"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "silver": ["Z", "z"]
+  },
+  "basis": {
+    "agouti": ["tested", "tested"],
+    "dun": ["shown", "shown"],
+    "extension": ["tested", "tested"],
+    "silver": ["shown", "assumed"]
+  },
+  "tested_by": ["morgancolors-silverdapple"],
+  "citations": [
+    {
+      "id": "morgancolors-silverdapple",
+      "source": "other",
+      "label": "Morgan Colors: silver dapple Morgans",
+      "url": "https://morgancolors.com/silverdapple.htm",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "buena_vista",
+  "species": "horse",
+  "name": "Buena Vista",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "colour": "dark bay",
+  "known_for": "Won six top-level races, and was Japanese Horse of the Year in 2010.",
+  "renown": "famous",
+  "sire": { "name": "Special Week", "horse": "special_week" },
+  "dam": { "name": "Biwa Heidi" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-buena-vista-horse",
+      "source": "other",
+      "label": "Wikipedia: Buena Vista (horse)",
+      "url": "https://en.wikipedia.org/wiki/Buena_Vista_(horse)",
+      "verified": false
+    }
+  ]
+}

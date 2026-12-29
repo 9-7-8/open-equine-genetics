@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "black_allan",
+  "species": "horse",
+  "name": "Black Allan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "tennessee_walking",
+  "born": 1886,
+  "died": 1910,
+  "colour": "black",
+  "markings": "blaze, white on both hind feet",
+  "known_for": "Foundation sire of the Tennessee Walking Horse, registered as F-1.",
+  "renown": "famous",
+  "genotype": { "agouti": ["a", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "shown"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "family"]
+  },
+  "note": "He had a chestnut son, Roan Allen, so he carried red.",
+  "citations": [
+    {
+      "id": "wikipedia-black-allan-horse",
+      "source": "other",
+      "label": "Wikipedia: Black Allan (horse)",
+      "url": "https://en.wikipedia.org/wiki/Black_Allan_(horse)",
+      "verified": false
+    }
+  ]
+}

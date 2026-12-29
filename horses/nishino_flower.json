@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "id": "nishino_flower",
+  "species": "horse",
+  "name": "Nishino Flower",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 1989,
+  "died": 2020,
+  "colour": "dark bay",
+  "known_for": "Won the 1992 Oka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Majestic Light" },
+  "dam": { "name": "Duplicit" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "S1"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["shown", "shown"]
+  },
+  "note": "Dark bay has no accepted gene of its own, so the darkness here is sooty, an abstracted locus.",
+  "citations": [
+    {
+      "id": "wikipedia-nishino-flower",
+      "source": "other",
+      "label": "Wikipedia: Nishino Flower",
+      "url": "https://en.wikipedia.org/wiki/Nishino_Flower",
+      "verified": false
+    }
+  ]
+}

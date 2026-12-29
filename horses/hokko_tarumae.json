@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "id": "hokko_tarumae",
+  "species": "horse",
+  "name": "Hokko Tarumae",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 2009,
+  "colour": "bay",
+  "known_for": "The first horse in Japan to win ten top-level races.",
+  "renown": "famous",
+  "sire": { "name": "King Kamehameha" },
+  "dam": { "name": "Madam Cherokee" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-hokko-tarumae",
+      "source": "other",
+      "label": "Wikipedia: Hokko Tarumae",
+      "url": "https://en.wikipedia.org/wiki/Hokko_Tarumae",
+      "verified": false
+    }
+  ]
+}

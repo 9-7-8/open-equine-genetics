@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "mejiro_palmer",
+  "species": "horse",
+  "name": "Mejiro Palmer",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2012,
+  "colour": "bay",
+  "known_for": "Won both the Takarazuka Kinen and the Arima Kinen in 1992.",
+  "renown": "famous",
+  "sire": { "name": "Mejiro Eagle" },
+  "dam": { "name": "Mejiro Fantasy" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-palmer",
+      "source": "other",
+      "label": "Wikipedia: Mejiro Palmer",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_Palmer",
+      "verified": false
+    }
+  ]
+}

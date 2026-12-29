@@ -1,0 +1,44 @@
+{
+  "format": 1,
+  "id": "war_paint",
+  "species": "horse",
+  "name": "War Paint",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 1959,
+  "colour": "chestnut with frame overo and sabino",
+  "known_for": "The best-known frame Morgan.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "a"],
+    "dun": ["d2", "d2"],
+    "ednrb": ["O", "N"],
+    "extension": ["e", "e"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "ednrb": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "note": "Only frame is in his genes here. He is not the bucking horse of the same name.",
+  "citations": [
+    {
+      "id": "morgancolors-historical",
+      "source": "other",
+      "label": "morgancolors.com: historical",
+      "url": "https://morgancolors.com/historical.htm",
+      "verified": false
+    },
+    {
+      "id": "morgancolors-frame",
+      "source": "other",
+      "label": "morgancolors.com: frame",
+      "url": "https://morgancolors.com/frame.htm",
+      "verified": false
+    }
+  ]
+}

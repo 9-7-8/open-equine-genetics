@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "air_messiah",
+  "species": "horse",
+  "name": "Air Messiah",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2002,
+  "died": 2014,
+  "colour": "bay",
+  "known_for": "Won the 2005 Shuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Sunday Silence" },
+  "dam": { "name": "Air Deja Vu" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-air-messiah",
+      "source": "other",
+      "label": "Wikipedia: Air Messiah",
+      "url": "https://en.wikipedia.org/wiki/Air_Messiah",
+      "verified": false
+    }
+  ]
+}

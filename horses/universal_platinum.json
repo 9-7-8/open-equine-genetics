@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "universal_platinum",
+  "species": "horse",
+  "name": "Universal Platinum",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "morgan",
+  "born": 2000,
+  "colour": "perlino",
+  "known_for": "One of the first perlino Morgan stallions listed.",
+  "renown": "colour_history",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "matp": ["Cr", "Cr"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "matp": ["shown", "shown"]
+  },
+  "note": "No truly famous perlino turned up, so he stands in.",
+  "citations": [
+    {
+      "id": "morgancolors-doubledilute",
+      "source": "other",
+      "label": "morgancolors.com: doubledilute",
+      "url": "https://www.morgancolors.com/doubledilute.htm",
+      "verified": false
+    }
+  ]
+}

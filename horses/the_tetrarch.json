@@ -1,0 +1,38 @@
+{
+  "format": 1,
+  "id": "the_tetrarch",
+  "species": "horse",
+  "name": "The Tetrarch",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1911,
+  "died": 1935,
+  "colour": "grey with white blotches",
+  "known_for": "Unbeaten in seven races, and voted the best British two-year-old of the century.",
+  "renown": "famous",
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["e", "e"],
+    "grey": ["G3", "N"]
+  },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["assumed", "family"],
+    "grey": ["shown", "family"]
+  },
+  "note": "His dam was chestnut, so he had one red copy and one grey copy. The second red copy is assumed. His white blotches have no gene in the database.",
+  "citations": [
+    {
+      "id": "wikipedia-the-tetrarch",
+      "source": "other",
+      "label": "Wikipedia: The Tetrarch",
+      "url": "https://en.wikipedia.org/wiki/The_Tetrarch",
+      "verified": false
+    }
+  ]
+}

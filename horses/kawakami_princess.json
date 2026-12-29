@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "kawakami_princess",
+  "species": "horse",
+  "name": "Kawakami Princess",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2003,
+  "died": 2023,
+  "colour": "bay",
+  "known_for": "Won the 2006 Japanese Oaks and Shuka Sho unbeaten.",
+  "renown": "famous",
+  "sire": { "name": "King Halo", "horse": "king_halo" },
+  "dam": { "name": "Takano Secretary" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-kawakami-princess",
+      "source": "other",
+      "label": "Wikipedia: Kawakami Princess",
+      "url": "https://en.wikipedia.org/wiki/Kawakami_Princess",
+      "verified": false
+    }
+  ]
+}

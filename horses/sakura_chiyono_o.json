@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sakura_chiyono_o",
+  "species": "horse",
+  "name": "Sakura Chiyono O",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1985,
+  "died": 2012,
+  "colour": "bay",
+  "known_for": "Won the 1988 Japanese Derby in record time.",
+  "renown": "famous",
+  "sire": { "name": "Maruzensky", "horse": "maruzensky" },
+  "dam": { "name": "Sakura Sedan" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-sakura-chiyono-o",
+      "source": "other",
+      "label": "Wikipedia: Sakura Chiyono O",
+      "url": "https://en.wikipedia.org/wiki/Sakura_Chiyono_O",
+      "verified": false
+    }
+  ]
+}

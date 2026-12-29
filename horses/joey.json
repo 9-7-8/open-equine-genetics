@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "id": "joey",
+  "species": "horse",
+  "name": "Joey",
+  "layer": "fictional",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "colour": "bay",
+  "markings": "white cross on his forehead, four white socks",
+  "known_for": "The farm horse sent to war in War Horse.",
+  "renown": "famous",
+  "work": {
+    "title": "War Horse",
+    "creator": "Michael Morpurgo",
+    "year": 1982,
+    "medium": "book"
+  },
+  "genotype": { "agouti": ["A", "a"], "dun": ["d2", "d2"], "extension": ["E", "e"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "note": "A horse from a story: the genes give the colour the story describes; anything it doesn't say is assumed.",
+  "citations": [
+    {
+      "id": "wikipedia-war-horse-novel",
+      "source": "other",
+      "label": "Wikipedia: War Horse (novel)",
+      "url": "https://en.wikipedia.org/wiki/War_Horse_(novel)",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "mejiro_ryan",
+  "species": "horse",
+  "name": "Mejiro Ryan",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1987,
+  "died": 2016,
+  "colour": "bay",
+  "known_for": "Won the 1991 Takarazuka Kinen.",
+  "renown": "famous",
+  "sire": { "name": "Amber Shadai" },
+  "dam": { "name": "Mejiro Chaser" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-mejiro-ryan",
+      "source": "other",
+      "label": "Wikipedia: Mejiro Ryan",
+      "url": "https://en.wikipedia.org/wiki/Mejiro_Ryan",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "sakura_bakushin_o",
+  "species": "horse",
+  "name": "Sakura Bakushin O",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1989,
+  "died": 2011,
+  "colour": "bay",
+  "known_for": "Won the Sprinters Stakes two years running, in 1993 and 1994.",
+  "renown": "famous",
+  "sire": { "name": "Sakura Yutaka O" },
+  "dam": { "name": "Sakura Hagoromo" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-sakura-bakushin-o",
+      "source": "other",
+      "label": "Wikipedia: Sakura Bakushin O",
+      "url": "https://en.wikipedia.org/wiki/Sakura_Bakushin_O",
+      "verified": false
+    }
+  ]
+}

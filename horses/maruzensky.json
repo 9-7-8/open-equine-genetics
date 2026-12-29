@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "maruzensky",
+  "species": "horse",
+  "name": "Maruzensky",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1974,
+  "died": 1997,
+  "colour": "bay",
+  "known_for": "Never beaten in eight races, one of them won by 13 lengths.",
+  "renown": "famous",
+  "sire": { "name": "Nijinsky" },
+  "dam": { "name": "Shill" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-maruzensky",
+      "source": "other",
+      "label": "Wikipedia: Maruzensky",
+      "url": "https://en.wikipedia.org/wiki/Maruzensky",
+      "verified": false
+    }
+  ]
+}

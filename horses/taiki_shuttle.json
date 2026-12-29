@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "id": "taiki_shuttle",
+  "species": "horse",
+  "name": "Taiki Shuttle",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1994,
+  "died": 2022,
+  "colour": "chestnut",
+  "known_for": "Champion miler, and Japanese Horse of the Year in 1998.",
+  "renown": "famous",
+  "sire": { "name": "Devil's Bag" },
+  "dam": { "name": "Welsh Muffin" },
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["e", "e"] },
+  "basis": {
+    "agouti": ["assumed", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "shown"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-taiki-shuttle",
+      "source": "other",
+      "label": "Wikipedia: Taiki Shuttle",
+      "url": "https://en.wikipedia.org/wiki/Taiki_Shuttle",
+      "verified": false
+    }
+  ]
+}

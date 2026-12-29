@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "red_desire",
+  "species": "horse",
+  "name": "Red Desire",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "mare",
+  "breed": "thoroughbred",
+  "born": 2006,
+  "died": 2016,
+  "colour": "bay",
+  "known_for": "Won the 2009 Shuka Sho.",
+  "renown": "famous",
+  "sire": { "name": "Manhattan Cafe", "horse": "manhattan_cafe" },
+  "dam": { "name": "Great Sunrise" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-red-desire",
+      "source": "other",
+      "label": "Wikipedia: Red Desire",
+      "url": "https://en.wikipedia.org/wiki/Red_Desire",
+      "verified": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "id": "goldsmith_maid",
+  "species": "horse",
+  "name": "Goldsmith Maid",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "high",
+  "sex": "mare",
+  "breed": "standardbred",
+  "born": 1857,
+  "died": 1885,
+  "colour": "bay",
+  "known_for": "\"Queen of the Trotters\" in the 1870s, with several mile records.",
+  "renown": "famous",
+  "genotype": { "agouti": ["A", "A"], "dun": ["d2", "d2"], "extension": ["E", "E"] },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-goldsmith-maid",
+      "source": "other",
+      "label": "Wikipedia: Goldsmith Maid",
+      "url": "https://en.wikipedia.org/wiki/Goldsmith_Maid",
+      "verified": false
+    }
+  ]
+}

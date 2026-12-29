@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "symboli_rudolf",
+  "species": "horse",
+  "name": "Symboli Rudolf",
+  "layer": "appearance",
+  "reviewed": false,
+  "confidence": "medium",
+  "sex": "stallion",
+  "breed": "thoroughbred",
+  "born": 1981,
+  "died": 2011,
+  "colour": "bay",
+  "known_for": "The first unbeaten winner of the Japanese Triple Crown.",
+  "renown": "famous",
+  "sire": { "name": "Partholon" },
+  "dam": { "name": "Sweet Luna" },
+  "genotype": {
+    "agouti": ["A", "A"],
+    "dun": ["d2", "d2"],
+    "extension": ["E", "E"],
+    "sooty": ["S1", "s"]
+  },
+  "basis": {
+    "agouti": ["shown", "assumed"],
+    "dun": ["shown", "shown"],
+    "extension": ["shown", "assumed"],
+    "sooty": ["family", "assumed"]
+  },
+  "citations": [
+    {
+      "id": "wikipedia-symboli-rudolf",
+      "source": "other",
+      "label": "Wikipedia: Symboli Rudolf",
+      "url": "https://en.wikipedia.org/wiki/Symboli_Rudolf",
+      "verified": false
+    }
+  ]
+}
