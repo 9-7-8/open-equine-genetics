@@ -284,6 +284,28 @@ fn tests(db: &Database, t: &Value, out: &mut Vec<String>) {
     }
 }
 
+fn famous(db: &Database, out: &mut Vec<String>) {
+    out.push("== famous".to_string());
+    for h in db.famous_horses.values() {
+        out.push(format!(
+            "famous {} format={} layer={} confidence={} reviewed={} sex={} gelding={} breed={} work={} dam={} sire={} tested_by={} citations={}",
+            h.id, h.format, h.layer, h.confidence, h.reviewed, h.sex.as_str(), h.gelding,
+            h.breed.as_deref().unwrap_or("-"),
+            h.work.as_ref().map_or("-", |w| w.medium.as_str()),
+            h.dam.as_ref().and_then(|p| p.horse.as_deref()).unwrap_or("-"),
+            h.sire.as_ref().and_then(|p| p.horse.as_deref()).unwrap_or("-"),
+            join(&h.tested_by, ","),
+            h.citations.len()
+        ));
+        for (locus, p) in &h.genotype {
+            let b = &h.basis[locus];
+            out.push(format!("  {} {} {}/{}", locus, pair(p), b[0], b[1]));
+        }
+        let name = db.colour_name(&db.complete(&h.genotype, Some(h.sex)), "en");
+        out.push(format!("  name {}", name.as_deref().unwrap_or("-")));
+    }
+}
+
 fn main() {
     let root = std::env::args().nth(1).unwrap_or_else(|| "../..".to_string());
     let db = Database::load(&root).unwrap_or_else(|e| panic!("{e}"));
@@ -296,6 +318,9 @@ fn main() {
         let file = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let t: Value = serde_json::from_str(&file).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         tests(&db, &t, &mut out);
+    }
+    if !db.famous_horses.is_empty() {
+        famous(&db, &mut out);
     }
     let mut text = out.join("\n");
     text.push('\n');

@@ -512,6 +512,37 @@ static int tests(const oeg_database *db, const oeg_json *t)
     return 1;
 }
 
+/* The famous section: every record of horses/, in id order. 0 if out of memory. */
+static int famous(const oeg_database *db)
+{
+    size_t i, k;
+    printf("== famous\n");
+    for (i = 0; i < db->famous_horse_count; i++) {
+        const oeg_famous_horse *h = &db->famous_horses[i];
+        oeg_genotype genotype = { NULL, 0 };
+        char *name;
+        printf("famous %s format=%d layer=%s confidence=%s reviewed=%s sex=%s gelding=%s breed=%s work=%s dam=%s sire=%s tested_by=",
+               h->id, h->format, h->layer, h->confidence, h->reviewed ? "true" : "false", oeg_sex_name(h->sex),
+               h->gelding ? "true" : "false", h->breed != NULL ? h->breed : "-", h->work != NULL ? h->work->medium : "-",
+               h->dam != NULL && h->dam->horse != NULL ? h->dam->horse : "-",
+               h->sire != NULL && h->sire->horse != NULL ? h->sire->horse : "-");
+        print_list(h->tested_by, h->tested_by_count, ",");
+        printf(" citations=%lu\n", (unsigned long)h->citation_count);
+        for (k = 0; k < h->genotype.count; k++) {
+            printf("  %s ", h->genotype.pairs[k].locus);
+            print_pair(h->genotype.pairs[k].pair);
+            printf(" %s/%s\n", h->basis[2 * k], h->basis[2 * k + 1]);
+        }
+        if (!oeg_complete(db, &h->genotype, h->sex, &genotype))
+            return 0;
+        name = oeg_colour_name(db, &genotype, "en");
+        printf("  name %s\n", name != NULL ? name : "-");
+        oeg_string_free(name);
+        oeg_genotype_free(&genotype);
+    }
+    return 1;
+}
+
 int main(int argc, char **argv)
 {
     const char *root = argc > 1 ? argv[1] : "../..";
@@ -553,6 +584,8 @@ int main(int argc, char **argv)
             ok = tests(db, t);
             oeg_json_free(t);
         }
+        if (ok && db->famous_horse_count > 0)
+            ok = famous(db);
     }
     free(path);
     oeg_free(db);

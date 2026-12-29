@@ -1,4 +1,4 @@
-// Open Equine Genetics: a small reader for the genes/, breeds/ and names/ JSON files.
+// Open Equine Genetics: a small reader for the genes/, breeds/, names/ and horses/ JSON files.
 //
 // One header, C++17, standard library only. Copy it into your project.
 //
@@ -706,6 +706,41 @@ struct Strain {
     std::vector<GenotypeTable> pools;
 };
 
+// A parent of a famous horse: its name, and the id of its record in horses/ where it has one.
+struct Parent {
+    std::string name;
+    std::optional<std::string> horse;
+};
+
+// The work a fictional horse comes from.
+struct Work {
+    std::string title;
+    std::optional<std::string> creator;
+    std::optional<int> year;
+    std::string medium;  // "book", "film", "tv", "game" or "other"
+};
+
+// One record of horses/: a named horse's genotype, how each copy is known, and who it is.
+struct FamousHorse {
+    std::string id;
+    std::string name;
+    std::string layer;       // "tested", "appearance" or "fictional"
+    bool reviewed = false;   // whether the owner has checked this record
+    std::string confidence;  // "high", "medium" or "low": a judgement, not a measurement
+    std::string sex;         // "mare" or "stallion"; a gelding is a stallion, with gelding true
+    bool gelding = false;
+    std::map<std::string, std::pair<std::optional<std::string>, std::optional<std::string>>> genotype;  // sorted by locus id
+    std::map<std::string, std::pair<std::string, std::string>> basis;  // locus id -> how each copy is known
+    std::vector<Citation> citations;
+    Json raw;
+    int format = 1;
+    std::vector<std::string> aliases;
+    std::optional<std::string> breed;
+    std::optional<Work> work;
+    std::optional<Parent> sire, dam;
+    std::vector<std::string> tested_by;
+};
+
 struct Breed {
     std::string id;
     std::string name;
@@ -1114,6 +1149,52 @@ inline Breed breed(Json d) {
     return b;
 }
 
+inline FamousHorse famous_horse(Json d) {
+    FamousHorse h;
+    h.id = opt_str(d, "id").value_or("?");
+    const Json* format = d.find("format");
+    if (!format || format->type != Json::Type::number || format->number != 1)
+        throw std::runtime_error("horses/" + h.id + ".json: its format is not one this reader knows (1)");
+    h.name = str(d, "name");
+    h.layer = str(d, "layer");
+    h.reviewed = opt_bool(d, "reviewed", false);
+    h.confidence = str(d, "confidence");
+    h.sex = str(d, "sex");
+    h.gelding = opt_bool(d, "gelding", false);
+    const Json& genotype = at(d, "genotype");
+    if (genotype.type != Json::Type::object) throw std::runtime_error("horses/" + h.id + ".json: \"genotype\" is not an object");
+    for (std::size_t i = 0; i < genotype.keys.size(); ++i) h.genotype[genotype.keys[i]] = pair_of(genotype.values[i]);
+    const Json& basis = at(d, "basis");
+    if (basis.type != Json::Type::object) throw std::runtime_error("horses/" + h.id + ".json: \"basis\" is not an object");
+    for (std::size_t i = 0; i < basis.keys.size(); ++i) {
+        const Json& w = basis.values[i];
+        if (w.type != Json::Type::array || w.items.size() != 2 || w.items[0].type != Json::Type::string || w.items[1].type != Json::Type::string)
+            throw std::runtime_error("horses/" + h.id + ".json: basis \"" + basis.keys[i] + "\" is not two words");
+        h.basis[basis.keys[i]] = {w.items[0].string, w.items[1].string};
+    }
+    h.citations = citations(d);
+    h.aliases = strings(d, "aliases", true);
+    h.breed = opt_str(d, "breed");
+    if (const Json* w = d.find("work"); w && w->type == Json::Type::object) {
+        Work work;
+        work.title = str(*w, "title");
+        work.creator = opt_str(*w, "creator");
+        if (const Json* y = w->find("year"); y && y->type == Json::Type::number) work.year = static_cast<int>(y->number);
+        work.medium = str(*w, "medium");
+        h.work = std::move(work);
+    }
+    auto parent = [&](const char* role) -> std::optional<Parent> {
+        const Json* p = d.find(role);
+        if (!p || p->type != Json::Type::object) return std::nullopt;
+        return Parent{str(*p, "name"), opt_str(*p, "horse")};
+    };
+    h.sire = parent("sire");
+    h.dam = parent("dam");
+    h.tested_by = strings(d, "tested_by", true);
+    h.raw = std::move(d);
+    return h;
+}
+
 // Calls make(json) for every .json file in a folder, in file-name order. No folder: nothing.
 template <typename F>
 void read_dir(const std::filesystem::path& dir, F make) {
@@ -1161,8 +1242,9 @@ public:
     std::map<std::string, Gene> retired;    // kept so stored data can be read
     std::map<std::string, Breed> breeds;    // id -> Breed, sorted by id
     std::map<std::string, Json> names;      // language -> the names file
+    std::map<std::string, FamousHorse> famous_horses;  // id -> FamousHorse, sorted by id: the records of horses/
 
-    // Read every file in <root>/genes, <root>/breeds and <root>/names. root is the repository folder.
+    // Read every file in <root>/genes, <root>/breeds, <root>/names and <root>/horses. root is the repository folder.
     static Database load(const std::filesystem::path& root) {
         Database db;
         detail::read_dir(root / "genes", [&](detail::Json d) {
@@ -1180,6 +1262,11 @@ public:
             std::string language = detail::str(d, "language");
             db.names.insert_or_assign(language, std::move(d));
         });
+        detail::read_dir(root / "horses", [&](detail::Json d) {
+            FamousHorse h = detail::famous_horse(std::move(d));
+            std::string id = h.id;
+            db.famous_horses.insert_or_assign(id, std::move(h));
+        });
         return db;
     }
 
@@ -1192,6 +1279,12 @@ public:
     const Breed* breed(const std::string& id) const {
         auto it = breeds.find(id);
         return it == breeds.end() ? nullptr : &it->second;
+    }
+
+    // A record of horses/ by id, or nullptr. horse(h->genotype, h->sex) makes it a horse.
+    const FamousHorse* famous_horse(const std::string& id) const {
+        auto it = famous_horses.find(id);
+        return it == famous_horses.end() ? nullptr : &it->second;
     }
 
     // The locus that decides the sex, or nullptr on data without one.

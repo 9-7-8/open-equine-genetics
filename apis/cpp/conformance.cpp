@@ -282,6 +282,23 @@ static void tests(const oeg::Database& db, const Json& t, Report& r) {
     }
 }
 
+static void famous(const oeg::Database& db, Report& r) {
+    r.line("== famous");
+    for (const auto& [id, h] : db.famous_horses) {
+        r.line("famous " + id + " format=" + std::to_string(h.format) + " layer=" + h.layer + " confidence=" + h.confidence +
+               " reviewed=" + (h.reviewed ? "true" : "false") + " sex=" + h.sex + " gelding=" + (h.gelding ? "true" : "false") +
+               " breed=" + h.breed.value_or("-") + " work=" + (h.work ? h.work->medium : std::string("-")) +
+               " dam=" + (h.dam && h.dam->horse ? *h.dam->horse : std::string("-")) +
+               " sire=" + (h.sire && h.sire->horse ? *h.sire->horse : std::string("-")) +
+               " tested_by=" + join(h.tested_by) + " citations=" + std::to_string(h.citations.size()));
+        for (const auto& [locus, p] : h.genotype) {
+            const auto& b = h.basis.at(locus);
+            r.line("  " + locus + " " + pair(p) + " " + b.first + "/" + b.second);
+        }
+        r.line("  name " + db.colour_name(db.complete(h.genotype, h.sex)).value_or("-"));
+    }
+}
+
 int main(int argc, char** argv) {
     try {
         const std::filesystem::path root = argc > 1 ? argv[1] : "../..";
@@ -293,6 +310,7 @@ int main(int argc, char** argv) {
         const std::filesystem::path file = root / "apis" / "test-horses.json";
         std::error_code ec;
         if (std::filesystem::is_regular_file(file, ec)) tests(db, oeg::read_json(file), r);
+        if (!db.famous_horses.empty()) famous(db, r);
 #ifdef _WIN32
         _setmode(_fileno(stdout), _O_BINARY);
 #endif

@@ -1,4 +1,4 @@
-"""Open Equine Genetics: a small reader for the genes/, breeds/ and names/ JSON files.
+"""Open Equine Genetics: a small reader for the genes/, breeds/, names/ and horses/ JSON files.
 
 One file, standard library only, Python 3.8 or newer. Copy it into your project.
 
@@ -300,6 +300,35 @@ class Breed:
 
 
 @dataclass
+class Parent:
+    name: str
+    horse: Optional[str] = None      # the id of a record in horses/, where the parent has one
+
+
+@dataclass
+class FamousHorse:
+    """One record of horses/: a named horse's genotype, how each copy is known, and who it is."""
+    id: str
+    name: str
+    layer: str                       # "tested", "appearance" or "fictional"
+    reviewed: bool                   # whether the owner has checked this record
+    confidence: str                  # "high", "medium" or "low": a judgement, not a measurement
+    sex: str                         # MARE or STALLION (a gelding is a stallion; see gelding)
+    genotype: Dict[str, Pair]        # locus id -> pair, sorted by locus id; every other locus is wild type
+    basis: Dict[str, Tuple[str, str]]   # locus id -> how each copy is known, sorted by locus id
+    citations: List[Citation]
+    raw: dict = field(repr=False)
+    format: int = 1
+    aliases: List[str] = field(default_factory=list)
+    gelding: bool = False
+    breed: Optional[str] = None
+    work: Optional[dict] = None      # fictional layer: title, creator, year, medium
+    sire: Optional[Parent] = None
+    dam: Optional[Parent] = None
+    tested_by: List[str] = field(default_factory=list)
+
+
+@dataclass
 class Horse:
     sex: str                         # MARE or STALLION
     breed: Optional[str]
@@ -410,20 +439,23 @@ _REGIONS = {"whole": {"body", "legs", "hair"}, "body": {"body"}, "points": {"leg
 
 
 class Database:
-    def __init__(self, genes: Dict[str, Gene], breeds: Dict[str, Breed], names: Optional[Dict[str, dict]] = None):
+    def __init__(self, genes: Dict[str, Gene], breeds: Dict[str, Breed], names: Optional[Dict[str, dict]] = None,
+                 famous_horses: Optional[Dict[str, FamousHorse]] = None):
         self.all_genes = genes                                                    # id -> Gene, sorted by id, retired loci included
         self.genes = {i: g for i, g in genes.items() if g.retired is None}        # the loci in use
         self.retired = {i: g for i, g in genes.items() if g.retired is not None}  # kept so stored data can be read
         self.breeds = breeds    # id -> Breed, sorted by id
         self.names = names or {}    # language -> the names file
+        self.famous_horses = famous_horses or {}   # id -> FamousHorse, sorted by id
 
     @staticmethod
     def load(root: str) -> "Database":
-        """Read every file in <root>/genes, <root>/breeds and <root>/names. root is the repository folder."""
+        """Read every file in <root>/genes, <root>/breeds, <root>/names and <root>/horses. root is the repository folder."""
         genes = sorted((_gene(d) for d in _read_dir(os.path.join(root, "genes"))), key=lambda g: g.id)
         breeds = sorted((_breed(d) for d in _read_dir(os.path.join(root, "breeds"))), key=lambda b: b.id)
         names = {d["language"]: d for d in _read_dir(os.path.join(root, "names"))}
-        return Database({g.id: g for g in genes}, {b.id: b for b in breeds}, names)
+        famous = sorted((_famous_horse(d) for d in _read_dir(os.path.join(root, "horses"))), key=lambda h: h.id)
+        return Database({g.id: g for g in genes}, {b.id: b for b in breeds}, names, {h.id: h for h in famous})
 
     def gene(self, gene_id: str) -> Optional[Gene]:
         """A locus by id, retired or not."""
@@ -431,6 +463,10 @@ class Database:
 
     def breed(self, breed_id: str) -> Optional[Breed]:
         return self.breeds.get(breed_id)
+
+    def famous_horse(self, horse_id: str) -> Optional[FamousHorse]:
+        """A record of horses/ by id. db.horse(h.genotype, h.sex) makes it a horse; db.complete fills in the wild type."""
+        return self.famous_horses.get(horse_id)
 
     def sex_locus(self) -> Optional[Gene]:
         return next((g for g in self.genes.values() if g.inheritance == "sex_determining"), None)
@@ -912,4 +948,20 @@ def _breed(d: dict) -> Breed:
         raw=d,
         format=d["format"], reviewed=d.get("reviewed", False),
         country_code=[code] if isinstance(code, str) else list(code or []),
+    )
+
+
+def _famous_horse(d: dict) -> FamousHorse:
+    if d.get("format") != 1:
+        raise ValueError(f"horses/{d.get('id')}.json: format {d.get('format')!r} is not one this reader knows (1)")
+    parent = lambda p: Parent(p["name"], p.get("horse")) if p else None
+    return FamousHorse(
+        id=d["id"], name=d["name"], layer=d["layer"], reviewed=d["reviewed"], confidence=d["confidence"],
+        sex=d["sex"],
+        genotype={l: tuple(d["genotype"][l]) for l in sorted(d["genotype"])},
+        basis={l: tuple(d["basis"][l]) for l in sorted(d["basis"])},
+        citations=_citations(d),
+        raw=d,
+        format=d["format"], aliases=d.get("aliases", []), gelding=d.get("gelding", False), breed=d.get("breed"),
+        work=d.get("work"), sire=parent(d.get("sire")), dam=parent(d.get("dam")), tested_by=d.get("tested_by", []),
     )

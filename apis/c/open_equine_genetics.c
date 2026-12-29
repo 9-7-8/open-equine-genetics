@@ -974,6 +974,103 @@ static void read_breed(loader *L, const jval *d, oeg_breed *b)
     b->citations = read_citations(L, d, &b->citation_count);
 }
 
+static void read_famous_horse(loader *L, const jval *d, oeg_famous_horse *h)
+{
+    const jval *v, *genotype, *basis;
+    oeg_locus_pair *pairs;
+    const char **words;
+    size_t i, j, n;
+
+    v = jget(d, "format");
+    if (v == NULL || v->type != J_NUM || v->num != 1) {
+        if (v != NULL && v->type == J_NUM)
+            report(L, "%s/%s: format %g is not one this reader knows (1)", L->sub, L->file, v->num);
+        else
+            report(L, "%s/%s: no format this reader knows (1)", L->sub, L->file);
+        return;
+    }
+    h->raw = d;
+    h->format = 1;
+    h->id = req_str(L, d, "id");
+    h->name = req_str(L, d, "name");
+    h->layer = req_str(L, d, "layer");
+    h->reviewed = req_bool(L, d, "reviewed");
+    h->confidence = req_str(L, d, "confidence");
+    v = jget(d, "sex");
+    if (v != NULL && v->type == J_STR && strcmp(v->str, "mare") == 0)
+        h->sex = OEG_MARE;
+    else if (v != NULL && v->type == J_STR && strcmp(v->str, "stallion") == 0)
+        h->sex = OEG_STALLION;
+    else
+        report(L, "%s: \"sex\" is neither mare nor stallion", L->file);
+    h->gelding = opt_bool(d, "gelding", 0);
+    genotype = jget(d, "genotype");
+    basis = jget(d, "basis");
+    if (genotype == NULL || genotype->type != J_OBJ || basis == NULL || basis->type != J_OBJ) {
+        report(L, "%s: \"genotype\" or \"basis\" is missing", L->file);
+        return;
+    }
+    n = genotype->count;
+    pairs = (oeg_locus_pair *)lalloc(L, n * sizeof *pairs);
+    words = (const char **)lalloc(L, 2 * n * sizeof *words);
+    if (pairs == NULL || words == NULL)
+        return;
+    for (i = 0; i < n; i++) {
+        /* insertion by locus id, so the genotype is sorted */
+        const char *locus = genotype->keys[i];
+        oeg_pair p = read_pair(L, &genotype->items[i]);
+        const jval *w = jget(basis, locus);
+        const char *w0 = "", *w1 = "";
+        if (w == NULL || w->type != J_ARR || w->count != 2 || w->items[0].type != J_STR || w->items[1].type != J_STR)
+            report(L, "%s: basis \"%s\" is not two words", L->file, locus);
+        else {
+            w0 = w->items[0].str;
+            w1 = w->items[1].str;
+        }
+        for (j = i; j > 0 && strcmp(pairs[j - 1].locus, locus) > 0; j--) {
+            pairs[j] = pairs[j - 1];
+            words[2 * j] = words[2 * j - 2];
+            words[2 * j + 1] = words[2 * j - 1];
+        }
+        pairs[j].locus = locus;
+        pairs[j].pair = p;
+        words[2 * j] = w0;
+        words[2 * j + 1] = w1;
+    }
+    h->genotype.pairs = pairs;
+    h->genotype.count = n;
+    h->basis = (const char *const *)words;
+    h->aliases = str_list(L, d, "aliases", &h->alias_count);
+    h->breed = opt_str(d, "breed");
+    v = jget(d, "work");
+    if (v != NULL && v->type == J_OBJ) {
+        oeg_work *w = (oeg_work *)lalloc(L, sizeof *w);
+        if (w == NULL)
+            return;
+        w->title = req_str(L, v, "title");
+        w->creator = opt_str(v, "creator");
+        w->year = (int)opt_num(v, "year", 0);
+        w->medium = req_str(L, v, "medium");
+        h->work = w;
+    }
+    for (i = 0; i < 2; i++) {
+        v = jget(d, i == 0 ? "sire" : "dam");
+        if (v != NULL && v->type == J_OBJ) {
+            oeg_parent *p = (oeg_parent *)lalloc(L, sizeof *p);
+            if (p == NULL)
+                return;
+            p->name = req_str(L, v, "name");
+            p->horse = opt_str(v, "horse");
+            if (i == 0)
+                h->sire = p;
+            else
+                h->dam = p;
+        }
+    }
+    h->tested_by = str_list(L, d, "tested_by", &h->tested_by_count);
+    h->citations = read_citations(L, d, &h->citation_count);
+}
+
 static void read_names(loader *L, const jval *d, const jval **out)
 {
     req_str(L, d, "language");
@@ -1174,6 +1271,7 @@ done:
 static void read_gene_cb(loader *L, const jval *d, void *out) { read_gene(L, d, (oeg_gene *)out); }
 static void read_breed_cb(loader *L, const jval *d, void *out) { read_breed(L, d, (oeg_breed *)out); }
 static void read_names_cb(loader *L, const jval *d, void *out) { read_names(L, d, (const jval **)out); }
+static void read_famous_horse_cb(loader *L, const jval *d, void *out) { read_famous_horse(L, d, (oeg_famous_horse *)out); }
 
 static int cmp_genes(const void *x, const void *y)
 {
@@ -1185,6 +1283,11 @@ static int cmp_breeds(const void *x, const void *y)
     return strcmp(((const oeg_breed *)x)->id, ((const oeg_breed *)y)->id);
 }
 
+static int cmp_famous_horses(const void *x, const void *y)
+{
+    return strcmp(((const oeg_famous_horse *)x)->id, ((const oeg_famous_horse *)y)->id);
+}
+
 oeg_database *oeg_load(const char *root, char *err, size_t errlen)
 {
     loader L;
@@ -1192,6 +1295,7 @@ oeg_database *oeg_load(const char *root, char *err, size_t errlen)
     oeg_gene *genes = NULL;
     oeg_breed *breeds = NULL;
     const jval **names = NULL;
+    oeg_famous_horse *famous = NULL;
     memset(&L, 0, sizeof L);
     L.err = err;
     L.errlen = errlen;
@@ -1204,6 +1308,9 @@ oeg_database *oeg_load(const char *root, char *err, size_t errlen)
             breeds = (oeg_breed *)read_dir(&L, root, "breeds", 0, sizeof(oeg_breed), &db->breed_count, read_breed_cb);
         if (!L.failed)
             names = (const jval **)read_dir(&L, root, "names", 1, sizeof(const jval *), &db->names_count, read_names_cb);
+        if (!L.failed)
+            famous = (oeg_famous_horse *)read_dir(&L, root, "horses", 1, sizeof(oeg_famous_horse), &db->famous_horse_count,
+                                                  read_famous_horse_cb);
         if (!L.failed) {
             /* The loci in use and the retired ones are kept apart; both stay in all_genes. */
             const oeg_gene **in_use = (const oeg_gene **)lalloc(&L, db->all_gene_count * sizeof *in_use);
@@ -1211,6 +1318,8 @@ oeg_database *oeg_load(const char *root, char *err, size_t errlen)
             size_t i;
             qsort(genes, db->all_gene_count, sizeof *genes, cmp_genes);
             qsort(breeds, db->breed_count, sizeof *breeds, cmp_breeds);
+            if (db->famous_horse_count > 0)
+                qsort(famous, db->famous_horse_count, sizeof *famous, cmp_famous_horses);
             if (in_use != NULL && retired != NULL) {
                 for (i = 0; i < db->all_gene_count; i++) {
                     if (genes[i].retired)
@@ -1224,6 +1333,7 @@ oeg_database *oeg_load(const char *root, char *err, size_t errlen)
             db->retired = (const oeg_gene *const *)retired;
             db->breeds = breeds;
             db->names = (const oeg_json *const *)names;
+            db->famous_horses = famous;
         }
     }
     if (L.failed) {
@@ -1249,6 +1359,23 @@ void oeg_free(oeg_database *db)
 }
 
 /* ---- Queries ---- */
+
+const oeg_famous_horse *oeg_famous_horse_find(const oeg_database *db, const char *id)
+{
+    size_t lo = 0, hi;
+    if (db == NULL || id == NULL)
+        return NULL;
+    hi = db->famous_horse_count;
+    while (lo < hi) {
+        size_t mid = lo + (hi - lo) / 2;
+        int c = strcmp(db->famous_horses[mid].id, id);
+        if (c == 0)
+            return &db->famous_horses[mid];
+        if (c < 0) lo = mid + 1;
+        else hi = mid;
+    }
+    return NULL;
+}
 
 static int same(const char *a, const char *b)
 {

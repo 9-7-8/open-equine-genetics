@@ -252,6 +252,19 @@ public class Conformance {
         }
     }
 
+    static void famous(OpenEquineGenetics.Database db, List<String> out) {
+        out.add("== famous");
+        for (var h : db.famousHorses().values()) {
+            out.add("famous " + h.id() + " format=" + h.format() + " layer=" + h.layer() + " confidence=" + h.confidence()
+                    + " reviewed=" + h.reviewed() + " sex=" + h.sex() + " gelding=" + h.gelding()
+                    + " breed=" + or(h.breed()) + " work=" + (h.work() == null ? "-" : or((String) h.work().get("medium")))
+                    + " dam=" + (h.dam() == null ? "-" : or(h.dam().horse())) + " sire=" + (h.sire() == null ? "-" : or(h.sire().horse()))
+                    + " tested_by=" + join(h.testedBy(), ",") + " citations=" + h.citations().size());
+            h.genotype().forEach((locus, p) -> out.add("  " + locus + " " + p + " " + String.join("/", h.basis().get(locus))));
+            out.add("  name " + or(db.colourName(db.complete(h.genotype(), h.sex()))));
+        }
+    }
+
     public static void main(String[] args) throws IOException {
         Path root = Path.of(args.length > 0 ? args[0] : "../..");
         var db = OpenEquineGenetics.Database.load(root);
@@ -261,6 +274,7 @@ public class Conformance {
         frequencies(db, out);
         Path tests = root.resolve("apis").resolve("test-horses.json");
         if (Files.isRegularFile(tests)) tests(db, obj(OpenEquineGenetics.readJson(tests)), out);
+        if (!db.famousHorses().isEmpty()) famous(db, out);
         System.out.write((String.join("\n", out) + "\n").getBytes(StandardCharsets.UTF_8));
         System.out.flush();
     }

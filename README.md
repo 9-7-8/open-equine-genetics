@@ -1,8 +1,8 @@
 # Open Equine Genetics
 
 Real horse genetics as plain JSON, for any game, app or study that wants it: 66 loci
-(coat colour, white patterns, size, health) and 121 natural breeds. One file per gene, one
-file per breed. Any language with a JSON parser can read it, and there are ready-made
+(coat colour, white patterns, size, health), 121 natural breeds and 270 famous horses
+with their genes worked out. One file per gene, one file per breed, one file per horse. Any language with a JSON parser can read it, and there are ready-made
 readers for five.
 
 ## Start here
@@ -121,6 +121,12 @@ A breed file ([breeds/arabian.json](breeds/arabian.json)) holds the breed's gene
 the same shape as a frequency table, and optional strains whose pools replace the
 breed's at some loci. Every field is described in [knowledge/format.txt](knowledge/format.txt).
 
+A famous horse ([horses/seabiscuit.json](horses/seabiscuit.json)) lists only the loci that
+differ from the wild type, each with a `basis` saying how each copy is known (`tested`,
+`family`, `shown`, `breed` or `assumed`), and a `confidence` of `high`, `medium` or `low`
+for the record as a whole. Most of these horses lived before colour tests, so read the
+basis before trusting a copy: an `assumed` one is a guess you may change.
+
 Allele ids and their order are permanent: new alleles are appended, never renamed,
 reordered or removed, so a horse you save today still reads tomorrow.
 
@@ -131,12 +137,13 @@ reordered or removed, so a horse you save today still reads tomorrow.
 | `genes/` | 66 loci in use, one JSON file each: 43 published, 23 abstracted. Eight retired loci keep their files so that old data can be read. |
 | `names/` | Whole-horse colour names ("buckskin", "grey (born bay)") as rules over what shows on a horse. |
 | `breeds/` | 121 natural breeds, one JSON file each: gene pools and estimated 1-10 scores. |
+| `horses/` | 270 famous horses (Seabiscuit, Black Beauty, Spirit, American Pharoah, ...), one JSON file each: a genotype ready to use, how each gene copy is known, and a confidence. In three layers: `tested` (a published DNA test of that horse; 3), `appearance` (a real horse whose colour is recorded; 252) and `fictional` (books, films and games; 15). None has been reviewed by the maintainer yet. |
 | `apis/` | Readers in Python, Java, Rust, C++ and C, with examples. |
 | `knowledge/format.txt` | The file format, field by field, and the rules a change must keep. |
 | `knowledge/known-issues.txt` | What is known to be wrong, unproven or still being researched. |
 | `knowledge/science/` | A science note per gene. A secondary source. |
 | `knowledge/` | Everything else a maintainer needs; start at `knowledge/START-HERE.txt`. |
-| `schema/` | The shape of a gene, breed and names file as JSON Schema (draft 2020-12), for validating in any language. |
+| `schema/` | The shape of a gene, breed, names and horse file as JSON Schema (draft 2020-12), for validating in any language. |
 | `tools/` | The checks, each `node tools/<name>` (Node 22+, no packages): `validate.mjs` (the rules of the format), `check-schema.mjs` (every file against its schema), `check-ids.mjs` (no id removed, renamed or reordered since a tagged version). They run on every push and pull request. |
 
 ## Licence

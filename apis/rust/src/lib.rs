@@ -1,4 +1,4 @@
-//! Open Equine Genetics: a small reader for the genes/, breeds/ and names/ JSON files.
+//! Open Equine Genetics: a small reader for the genes/, breeds/, names/ and horses/ JSON files.
 //!
 //! ```no_run
 //! use open_equine_genetics::Database;
@@ -723,6 +723,62 @@ impl Breed {
     }
 }
 
+/// A parent of a famous horse: its name, and the id of its record in horses/ where it has one.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Parent {
+    pub name: String,
+    pub horse: Option<String>,
+}
+
+/// The work a fictional horse comes from.
+#[derive(Debug, Clone, Deserialize)]
+pub struct Work {
+    pub title: String,
+    pub creator: Option<String>,
+    pub year: Option<i64>,
+    /// "book", "film", "tv", "game" or "other"
+    pub medium: String,
+}
+
+/// One record of horses/: a named horse's genotype, how each copy is known, and who it is.
+#[derive(Debug, Clone, Deserialize)]
+pub struct FamousHorse {
+    pub id: String,
+    pub name: String,
+    /// "tested", "appearance" or "fictional"
+    pub layer: String,
+    /// whether the owner has checked this record
+    pub reviewed: bool,
+    /// "high", "medium" or "low": a judgement, not a measurement
+    pub confidence: String,
+    /// a gelding is a stallion, with gelding true
+    #[serde(skip, default = "mare")]
+    pub sex: Sex,
+    #[serde(default)]
+    pub gelding: bool,
+    /// locus id -> pair, sorted by locus id; every locus not listed is the wild type
+    pub genotype: Genotype,
+    /// locus id -> how each copy is known
+    pub basis: BTreeMap<String, [String; 2]>,
+    #[serde(default)]
+    pub citations: Vec<Citation>,
+    pub format: i64,
+    #[serde(default)]
+    pub aliases: Vec<String>,
+    pub breed: Option<String>,
+    pub work: Option<Work>,
+    pub sire: Option<Parent>,
+    pub dam: Option<Parent>,
+    #[serde(default)]
+    pub tested_by: Vec<String>,
+    #[serde(skip)]
+    pub raw: Value,
+}
+
+fn mare() -> Sex {
+    Sex::Mare
+}
+
 #[derive(Debug, Clone)]
 pub struct Horse {
     pub sex: Sex,
@@ -967,10 +1023,12 @@ pub struct Database {
     pub breeds: BTreeMap<String, Breed>,
     /// language -> the names file
     pub names: BTreeMap<String, Value>,
+    /// id -> FamousHorse, sorted by id: the records of horses/
+    pub famous_horses: BTreeMap<String, FamousHorse>,
 }
 
 impl Database {
-    /// Read every file in <root>/genes, <root>/breeds and <root>/names. root is the repository folder.
+    /// Read every file in <root>/genes, <root>/breeds, <root>/names and <root>/horses. root is the repository folder.
     pub fn load(root: impl AsRef<Path>) -> Result<Database, LoadError> {
         let root = root.as_ref();
         let mut all_genes = BTreeMap::new();
@@ -1007,11 +1065,23 @@ impl Database {
             let language = raw.get("language").and_then(Value::as_str).ok_or_else(|| err(&path, "no \"language\""))?;
             names.insert(language.to_string(), raw);
         }
+        let mut famous_horses = BTreeMap::new();
+        for (path, raw) in read_dir(&root.join("horses"))? {
+            check_format(&path, &raw, &[1])?;
+            let mut horse: FamousHorse = serde_json::from_value(raw.clone()).map_err(|e| err(&path, e))?;
+            horse.sex = match raw.get("sex").and_then(Value::as_str) {
+                Some("mare") => Sex::Mare,
+                Some("stallion") => Sex::Stallion,
+                _ => return Err(err(&path, "\"sex\" is neither mare nor stallion")),
+            };
+            horse.raw = raw;
+            famous_horses.insert(horse.id.clone(), horse);
+        }
         let in_use = |used: bool| -> BTreeMap<String, Gene> {
             all_genes.iter().filter(|(_, g)| g.retired.is_none() == used).map(|(k, g)| (k.clone(), g.clone())).collect()
         };
         let (genes, retired) = (in_use(true), in_use(false));
-        Ok(Database { genes, retired, all_genes, breeds, names })
+        Ok(Database { genes, retired, all_genes, breeds, names, famous_horses })
     }
 
     /// A locus by id, retired or not.
@@ -1021,6 +1091,11 @@ impl Database {
 
     pub fn breed(&self, id: &str) -> Option<&Breed> {
         self.breeds.get(id)
+    }
+
+    /// A record of horses/ by id. db.horse(&h.genotype, Some(h.sex), rng) makes it a horse.
+    pub fn famous_horse(&self, id: &str) -> Option<&FamousHorse> {
+        self.famous_horses.get(id)
     }
 
     /// The locus that decides the sex, if the data has one.

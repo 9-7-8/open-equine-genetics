@@ -163,6 +163,19 @@ def tests(db, t, out):
         seed_lines(db, foal.horse, out)
 
 
+def famous(db, out):
+    out.append("== famous")
+    for h in db.famous_horses.values():
+        out.append(f"famous {h.id} format={h.format} layer={h.layer} confidence={h.confidence}"
+                   f" reviewed={'true' if h.reviewed else 'false'} sex={h.sex} gelding={'true' if h.gelding else 'false'}"
+                   f" breed={h.breed or '-'} work={h.work['medium'] if h.work else '-'}"
+                   f" dam={(h.dam.horse if h.dam else None) or '-'} sire={(h.sire.horse if h.sire else None) or '-'}"
+                   f" tested_by={join(h.tested_by)} citations={len(h.citations)}")
+        for locus, p in h.genotype.items():
+            out.append(f"  {locus} {pair(p)} {h.basis[locus][0]}/{h.basis[locus][1]}")
+        out.append(f"  name {db.colour_name(db.complete(h.genotype, h.sex)) or '-'}")
+
+
 def main(root):
     db = Database.load(root)
     out = []
@@ -173,6 +186,8 @@ def main(root):
     if os.path.isfile(path):
         with open(path, encoding="utf-8") as f:
             tests(db, json.load(f), out)
+    if db.famous_horses:
+        famous(db, out)
     sys.stdout.buffer.write(("\n".join(out) + "\n").encode("utf-8"))
 
 

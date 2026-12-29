@@ -1,5 +1,5 @@
 /*
- * Open Equine Genetics: a small reader for the genes/, breeds/ and names/ JSON files.
+ * Open Equine Genetics: a small reader for the genes/, breeds/, names/ and horses/ JSON files.
  *
  * One file, Java 17 or newer, no dependencies. Copy it into your project (add a
  * package line if you use packages).
@@ -346,6 +346,19 @@ public final class OpenEquineGenetics {
         }
     }
 
+    /** A parent of a famous horse: its name, and horse, the id of its record in horses/ (null where it has none). */
+    public record Parent(String name, String horse) {}
+
+    /** One record of horses/: a named horse's genotype, how each copy is known, and who it is.
+     *  layer is "tested", "appearance" or "fictional"; confidence "high", "medium" or "low" (a judgement,
+     *  not a measurement); sex MARE or STALLION (a gelding is a stallion, with gelding true). genotype and
+     *  basis are sorted by locus id; every locus not listed is the wild type. work is null except on the
+     *  fictional layer; sire and dam are null where the file gives none. */
+    public record FamousHorse(String id, String name, String layer, boolean reviewed, String confidence, String sex,
+                              Map<String, Pair> genotype, Map<String, List<String>> basis, List<Citation> citations,
+                              Map<String, Object> raw, int format, List<String> aliases, boolean gelding, String breed,
+                              Map<String, Object> work, Parent sire, Parent dam, List<String> testedBy) {}
+
     /** Draw one pair from a table, or null if its percents total 0. rng returns a number in [0, 1). */
     public static Pair sample(GenotypeTable table, DoubleSupplier rng) {
         double total = 0.0;
@@ -493,12 +506,18 @@ public final class OpenEquineGenetics {
         private final Map<String, Gene> retired;
         private final Map<String, Breed> breeds;
         private final Map<String, Map<String, Object>> names;
+        private final Map<String, FamousHorse> famousHorses;
 
         public Database(Map<String, Gene> genes, Map<String, Breed> breeds) {
             this(genes, breeds, Map.of());
         }
 
         public Database(Map<String, Gene> genes, Map<String, Breed> breeds, Map<String, Map<String, Object>> names) {
+            this(genes, breeds, names, Map.of());
+        }
+
+        public Database(Map<String, Gene> genes, Map<String, Breed> breeds, Map<String, Map<String, Object>> names,
+                        Map<String, FamousHorse> famousHorses) {
             Map<String, Gene> inUse = new TreeMap<>(), out = new TreeMap<>();
             for (Gene g : genes.values()) (g.retired() == null ? inUse : out).put(g.id(), g);
             this.allGenes = Collections.unmodifiableMap(new TreeMap<>(genes));
@@ -506,6 +525,17 @@ public final class OpenEquineGenetics {
             this.retired = Collections.unmodifiableMap(out);
             this.breeds = Collections.unmodifiableMap(new TreeMap<>(breeds));
             this.names = Collections.unmodifiableMap(new HashMap<>(names));
+            this.famousHorses = Collections.unmodifiableMap(new TreeMap<>(famousHorses));
+        }
+
+        /** id -> FamousHorse, sorted by id: the records of horses/. */
+        public Map<String, FamousHorse> famousHorses() {
+            return famousHorses;
+        }
+
+        /** A record of horses/ by id, or null. horse(h.genotype(), h.sex()) makes it a horse. */
+        public FamousHorse famousHorse(String horseId) {
+            return famousHorses.get(horseId);
         }
 
         /** id -> Gene, sorted by id: the loci in use. */
@@ -533,7 +563,7 @@ public final class OpenEquineGenetics {
             return names;
         }
 
-        /** Read every file in root/genes, root/breeds and root/names. root is the repository folder. */
+        /** Read every file in root/genes, root/breeds, root/names and root/horses. root is the repository folder. */
         public static Database load(Path root) {
             Map<String, Gene> genes = new TreeMap<>();
             for (Map<String, Object> d : readDir(root.resolve("genes"))) {
@@ -547,7 +577,12 @@ public final class OpenEquineGenetics {
             }
             Map<String, Map<String, Object>> names = new HashMap<>();
             for (Map<String, Object> d : readDir(root.resolve("names"))) names.put((String) d.get("language"), d);
-            return new Database(genes, breeds, names);
+            Map<String, FamousHorse> famous = new TreeMap<>();
+            for (Map<String, Object> d : readDir(root.resolve("horses"))) {
+                FamousHorse h = parseFamousHorse(d);
+                famous.put(h.id(), h);
+            }
+            return new Database(genes, breeds, names, famous);
         }
 
         /** A locus by id, retired or not. */
@@ -1343,6 +1378,29 @@ public final class OpenEquineGenetics {
                 (String) d.get("description"), obj(d.get("scores")), Collections.unmodifiableList(pools),
                 Collections.unmodifiableList(strains), citations(d), d,
                 (int) num(d.get("format")), Boolean.TRUE.equals(d.get("reviewed")), Collections.unmodifiableList(codes));
+    }
+
+    private static FamousHorse parseFamousHorse(Map<String, Object> d) {
+        Object f = d.get("format");
+        if (!(f instanceof Number n && n.doubleValue() == 1)) {
+            throw new IllegalArgumentException("horses/" + d.get("id") + ".json: format " + text(f)
+                    + " is not one this reader knows (1)");
+        }
+        Map<String, Pair> genotype = new TreeMap<>();
+        obj(d.get("genotype")).forEach((locus, p) -> genotype.put(locus, new Pair((String) list(p).get(0), (String) list(p).get(1))));
+        Map<String, List<String>> basis = new TreeMap<>();
+        obj(d.get("basis")).forEach((locus, w) -> basis.put(locus, strings(w)));
+        return new FamousHorse((String) d.get("id"), (String) d.get("name"), (String) d.get("layer"),
+                Boolean.TRUE.equals(d.get("reviewed")), (String) d.get("confidence"), (String) d.get("sex"),
+                Collections.unmodifiableMap(genotype), Collections.unmodifiableMap(basis), citations(d), d, 1,
+                strings(d.get("aliases")), Boolean.TRUE.equals(d.get("gelding")), (String) d.get("breed"),
+                d.get("work") instanceof Map ? obj(d.get("work")) : null, parent(d.get("sire")), parent(d.get("dam")),
+                strings(d.get("tested_by")));
+    }
+
+    private static Parent parent(Object o) {
+        if (!(o instanceof Map)) return null;
+        return new Parent((String) obj(o).get("name"), (String) obj(o).get("horse"));
     }
 
     @SuppressWarnings("unchecked")

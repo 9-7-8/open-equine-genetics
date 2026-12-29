@@ -1,5 +1,5 @@
 /*
- * Open Equine Genetics: a small reader for the genes/, breeds/ and names/ JSON files.
+ * Open Equine Genetics: a small reader for the genes/, breeds/, names/ and horses/ JSON files.
  *
  * C99, standard library only. Copy this file and open_equine_genetics.c into your project.
  *
@@ -278,6 +278,49 @@ typedef struct {
     const oeg_json *raw;
 } oeg_breed;
 
+/* A parent of a famous horse: its name, and the id of its record in horses/ (NULL where
+   it has none). */
+typedef struct {
+    const char *name;
+    const char *horse;
+} oeg_parent;
+
+/* The work a fictional horse comes from. */
+typedef struct {
+    const char *title;
+    const char *creator;        /* NULL where not given */
+    int year;                   /* 0 where not given */
+    const char *medium;         /* "book", "film", "tv", "game" or "other" */
+} oeg_work;
+
+typedef enum { OEG_MARE, OEG_STALLION, OEG_ANY_SEX } oeg_sex;
+
+/* One record of horses/: a named horse's genotype, how each copy is known, and who it is.
+   Every locus not in genotype is the wild type. */
+typedef struct {
+    const char *id;
+    const char *name;
+    int format;                 /* 1 */
+    const char *layer;          /* "tested", "appearance" or "fictional" */
+    int reviewed;               /* 1 if the owner has checked this record */
+    const char *confidence;     /* "high", "medium" or "low": a judgement, not a measurement */
+    oeg_sex sex;                /* OEG_MARE or OEG_STALLION; a gelding is a stallion */
+    int gelding;
+    oeg_genotype genotype;      /* sorted by locus id */
+    const char *const *basis;   /* how each copy is known: basis[2*i] and basis[2*i+1] for genotype.pairs[i] */
+    const char *const *aliases;
+    size_t alias_count;
+    const char *breed;          /* NULL where not given */
+    const oeg_work *work;       /* NULL except on the fictional layer */
+    const oeg_parent *sire;     /* NULL where not given */
+    const oeg_parent *dam;
+    const char *const *tested_by;   /* citation ids that report the test */
+    size_t tested_by_count;
+    const oeg_citation *citations;
+    size_t citation_count;
+    const oeg_json *raw;
+} oeg_famous_horse;
+
 typedef struct oeg_database {
     const oeg_gene *const *genes;       /* the loci in use, sorted by id */
     size_t gene_count;
@@ -289,6 +332,8 @@ typedef struct oeg_database {
     size_t breed_count;
     const oeg_json *const *names;       /* the names files, in file name order */
     size_t names_count;
+    const oeg_famous_horse *famous_horses;  /* the records of horses/, sorted by id */
+    size_t famous_horse_count;
     void *internal;
 } oeg_database;
 
@@ -334,8 +379,7 @@ typedef struct {
     const char *pheomelanin;    /* "whole", "body" or "absent" */
 } oeg_pigment;
 
-/* OEG_ANY_SEX, where a call takes a sex, means none is stated. */
-typedef enum { OEG_MARE, OEG_STALLION, OEG_ANY_SEX } oeg_sex;
+/* OEG_ANY_SEX, where a call takes a sex, means none is stated (oeg_sex is declared above). */
 
 /* One seed value of a horse: what each of its two copies carries. */
 typedef struct {
@@ -366,7 +410,7 @@ typedef double (*oeg_rng)(void *state);
 
 /* ---- The database ---- */
 
-/* Read every file in <root>/genes, <root>/breeds and <root>/names. root is the repository
+/* Read every file in <root>/genes, <root>/breeds, <root>/names and <root>/horses. root is the repository
    folder. On failure returns NULL and writes a message to err. */
 oeg_database *oeg_load(const char *root, char *err, size_t errlen);
 void oeg_free(oeg_database *db);
@@ -374,6 +418,10 @@ void oeg_free(oeg_database *db);
 /* A locus by id, retired or not; a breed by id. NULL if there is none. */
 const oeg_gene *oeg_gene_find(const oeg_database *db, const char *id);
 const oeg_breed *oeg_breed_find(const oeg_database *db, const char *id);
+
+/* A record of horses/ by id, or NULL. oeg_horse_make(db, &h->genotype, h->sex, ...) makes
+   it a horse. */
+const oeg_famous_horse *oeg_famous_horse_find(const oeg_database *db, const char *id);
 
 /* The locus that says mare or stallion, or NULL if the data has none. */
 const oeg_gene *oeg_sex_locus(const oeg_database *db);

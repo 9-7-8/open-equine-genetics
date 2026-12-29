@@ -13,7 +13,7 @@ guide for all. None is required: the data is plain JSON, and any JSON parser can
 | C | [c/](c/) | C99, nothing else (one `.h`, one `.c`) | see [c/README.md](c/README.md) |
 
 Each reader takes the path of this repository's root folder (the one holding `genes/`,
-`breeds/` and `names/`) and reads every file in those folders. It reads gene formats 2
+`breeds/`, `names/` and `horses/`) and reads every file in those folders. It reads gene formats 2
 and 3 and breed formats 1 and 2 (every file here is now gene format 3 or breed format 2;
 the older ones are those of the tagged version v0.1.0) ([knowledge/format.txt](../knowledge/format.txt)) and refuses a file
 whose format number it does not know. The Python reader is the reference: where this
@@ -43,6 +43,15 @@ in Java); what they do is the same.
 | `gene.separation(other)` | How often this locus and another are split apart when a copy is passed on, in per cent; 50 where the file states no linkage. |
 | `breed.format`, `breed.reviewed`, `breed.country_code` | The breed file's format number; whether the owner has checked the file (false on a format 1 file); its ISO 3166-1 alpha-2 country codes as a list, empty where the file gives none (`countryCode` in Java, `country_codes` with a count in C). |
 | `breed.pool(locus, strain)` | The breed's gene pool at a locus: the strain's, if the strain has its own there, else the breed's. |
+
+### Famous horses
+
+| Call | What it gives |
+| --- | --- |
+| `db.famous_horses`, `db.famous_horse(id)` | Every record of `horses/`, sorted by id; one by id, or nothing (`famousHorses`, `famousHorse` in Java; `oeg_famous_horse_find` in C). |
+| `h.genotype`, `h.basis` | The record's pairs, sorted by locus id, and how each copy is known (`tested`, `family`, `shown`, `breed`, `assumed`). Every locus not listed is the wild type: `db.complete(h.genotype, h.sex)` fills it in, `db.horse(h.genotype, h.sex, rng)` makes a horse to breed from. |
+| `h.layer`, `h.confidence`, `h.reviewed` | `tested`, `appearance` or `fictional`; `high`, `medium` or `low`; whether the owner has checked the record. |
+| `h.sex`, `h.gelding`, `h.breed`, `h.work`, `h.sire`, `h.dam`, `h.tested_by`, `h.aliases`, `h.citations`, `h.format`, `h.raw` | The rest of the record. A gelding is a stallion with `gelding` true. `work` (title, creator, year, medium) only on the fictional layer; a parent is a name and, where the parent has a record here, its id. |
 
 ### One horse
 
@@ -259,6 +268,10 @@ cross <test id> sex=<mare|stallion> nonviable=<loci or ->
   sire <locus> <a>/<b>
   foal <locus> <a>/<b>
   seed ...
+== famous
+famous <id> format=<n> layer=<word> confidence=<word> reviewed=<true|false> sex=<mare|stallion> gelding=<true|false> breed=<id or -> work=<medium or -> dam=<horse id or -> sire=<horse id or -> tested_by=<ids, comma-separated, or -> citations=<count>
+  <locus> <a>/<b> <basis>/<basis>
+  name <colour name or ->
 ```
 
 - **core.** Every locus in id order, retired ones included. One `outcome` line for each
@@ -292,3 +305,6 @@ cross <test id> sex=<mare|stallion> nonviable=<loci or ->
     (`db.horse` of the test horse named, as a mare), then the sire (as a stallion), then
     the foal (`db.cross`, `phased` as given, default true). The `dam`, `sire` and `foal`
     lines are the loci of `show`, in that order; then the foal's seed values.
+- **famous**: printed only if `horses/` holds a record. Every record in id order: its
+  loci in id order with the two basis words, then the colour name of
+  `complete(genotype, sex)`.

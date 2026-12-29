@@ -1,6 +1,6 @@
 # Open Equine Genetics for Rust
 
-A small reader for the `genes/`, `breeds/` and `names/` JSON files. One library crate,
+A small reader for the `genes/`, `breeds/`, `names/` and `horses/` JSON files. One library crate,
 `open-equine-genetics`. It needs two crates from crates.io: `serde` with its `derive`
 feature, and `serde_json` with its `preserve_order` feature (which brings in `indexmap`),
 plus what those two depend on; Cargo fetches them all. The calls are the same as in
